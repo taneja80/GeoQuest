@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 {% block title %}{{ country.name }}{% endblock %}
 
 {% block head_extra %}
@@ -9,343 +10,288 @@
 <style>
 .detail-two-col {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 28px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  gap: 24px;
   align-items: start;
 }
-@media (max-width: 900px) {
-  .detail-two-col {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
+.detail-sidebar-sticky {
+  position: sticky;
+  top: 84px;
 }
-.hero-flag-container {
-  position: relative;
-  display: inline-block;
-  flex-shrink: 0;
+@media (max-width: 960px) {
+  .detail-two-col { grid-template-columns: 1fr; }
+  .detail-sidebar-sticky { position: static; }
 }
-.hero-flag-container img {
-  border-radius: 50%;
-  width: 150px;
-  height: 150px;
-  object-fit: cover;
-  box-shadow: var(--glow-primary);
-  border: 3px solid var(--primary);
-  transition: transform var(--transition), border-color var(--transition);
-}
-.hero-flag-container img:hover {
-  transform: scale(1.06) rotate(3deg);
-  border-color: var(--accent);
-  box-shadow: var(--glow-accent);
-}
-.flag-tooltip {
-  position: absolute;
-  top: 105%;
-  left: 50%;
-  transform: translateX(-50%) translateY(10px);
-  background: rgba(10, 14, 26, 0.96);
-  border: 1.5px solid var(--primary);
-  box-shadow: var(--glow-primary);
-  border-radius: var(--radius-md);
-  padding: 10px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: max-content;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 100;
-  backdrop-filter: blur(8px);
-}
-.hero-flag-container:hover .flag-tooltip {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-.flag-tooltip span {
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--text);
+.country-hero {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
 }
 #mini-map {
+  height: 300px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
   position: relative;
   z-index: 1;
+}
+.minimap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 .back-btn-container {
   display: flex;
   justify-content: center;
-  margin-top: 40px;
+  margin-top: 32px;
 }
 </style>
 {% endblock %}
 
 {% block content %}
 <div class="animate-fade">
-    <!-- Hero Header -->
+    <!-- Hero Header with Rectangular 3:2 Flag Frame -->
     <div class="country-hero">
-        <div class="hero-flag-container">
-            {% if country.flag_url_svg %}
-            <img src="{{ country.flag_url_svg }}" alt="Flag of {{ country.name }}">
-            {% elif country.flag_url_png %}
-            <img src="{{ country.flag_url_png }}" alt="Flag of {{ country.name }}">
-            {% endif %}
-            <div class="flag-tooltip">
-                {% if country.capital %}<span>🏙️ {{ country.capital }}</span>{% endif %}
-                {% if country.continent_name %}<span>🌍 {{ country.continent_name }}</span>{% endif %}
-                {% if country.driving_side %}<span>🚗 Drives {{ country.driving_side | title }}</span>{% endif %}
-                {% if country.landlocked is not none %}
-                <span>{{ '🏝️ Landlocked' if country.landlocked else '🌊 Has Coastline' }}</span>
-                {% endif %}
-            </div>
-        </div>
-        <div class="country-hero-text">
-            <span class="section-label">{{ country.continent_name or 'World' }}</span>
-            <h1>{{ country.name }}</h1>
+        {% if country.flag_url_svg or country.flag_url_png %}
+        <img src="{{ country.flag_url_svg or country.flag_url_png }}"
+             alt="Flag of {{ country.name }}"
+             class="hero-flag-rect">
+        {% endif %}
+        <div class="country-hero-text" style="flex:1; min-width:240px;">
+            <span class="section-label">{{ icon('globe', 13) }} {{ country.continent_name or 'World' }}{% if country.subregion %} · {{ country.subregion }}{% endif %}</span>
+            <h1 style="margin:2px 0 4px;">{{ country.name }}</h1>
             {% if country.native_name and country.native_name != country.name %}
-            <p style="font-size: 1.3rem; font-weight: 700; color: var(--accent); margin: 2px 0 0; font-style: italic; letter-spacing: 0.5px;">{{ country.native_name }}</p>
+            <p style="font-size: 1.08rem; font-weight: 600; color: var(--primary); margin: 0;">{{ country.native_name }}</p>
             {% endif %}
             {% if country.official_name and country.official_name != country.name %}
-            <p class="official-name">{{ country.official_name }}</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 2px 0 0;">{{ country.official_name }}</p>
             {% endif %}
             {% if country.historic_name %}
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 4px 0 0; font-style: italic;">Historically known as <span style="color: var(--primary); font-weight: 600;">{{ country.historic_name }}</span></p>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin: 4px 0 0;">Historically known as <strong>{{ country.historic_name }}</strong></p>
             {% endif %}
-            <div style="margin-top: 14px; display:flex; flex-wrap:wrap; gap:6px;">
-                {% if country.capital %}<span class="badge">🏙️ {{ country.capital }}</span>{% endif %}
-                {% if country.region %}<span class="badge">📍 {{ country.region }}</span>{% endif %}
-                {% if country.driving_side %}<span class="badge">🚗 Drives {{ country.driving_side }}</span>{% endif %}
+            <div style="margin-top: 12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                {% if country.capital %}<span class="badge">{{ icon('pin', 13) }} {{ country.capital }}</span>{% endif %}
+                {% if country.driving_side %}<span class="badge">Drives {{ country.driving_side | title }}</span>{% endif %}
                 {% if country.landlocked is not none %}
-                <span class="badge">{{ '🏝️ Landlocked' if country.landlocked else '🌊 Has Coastline' }}</span>
+                <span class="badge">{{ icon('waves' if not country.landlocked else 'mountain', 13) }} {{ 'Landlocked' if country.landlocked else 'Coastline' }}</span>
                 {% endif %}
-                <button type="button" id="flashcard-toggle" class="btn btn-secondary" style="padding: 5px 14px; font-size: 0.78rem;">
-                    🧠 Study Flashcard Mode
+                <button type="button" id="flashcard-toggle" class="btn btn-ghost btn-sm">
+                    {{ icon('target', 14) }} Study Flashcard Mode
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Main Two-Column Layout -->
-    <div class="detail-two-col">
-        <!-- Left Column: Statistics Dashboard & Facts -->
-        <div>
-            <!-- Infographics Statistics Dashboard -->
-            <div class="infographic-row">
-                <!-- Population -->
-                <div class="infographic-tile">
-                    <span class="infographic-icon">👥</span>
-                    <div class="infographic-value">{{ "{:,}".format(country.population) if country.population else 'N/A' }}</div>
-                    <div class="infographic-label">Population</div>
-                </div>
-                <!-- Land Area -->
-                <div class="infographic-tile">
-                    <span class="infographic-icon">📐</span>
-                    <div class="infographic-value">{{ "{:,.0f}".format(country.area) if country.area else 'N/A' }} km²</div>
-                    <div class="infographic-label">Land Area</div>
-                </div>
-            </div>
-
-            <!-- Wealth & Development Dashboard (Collapsible Advanced Stats — Verified Official Data Only) -->
-            {% if country.gdp_billion_usd or country.gdp_ppp_billion_usd or country.gdp_per_capita_usd or country.undp_hdi or country.forest_area_pct is not none or country.urban_pop_pct is not none or country.life_expectancy is not none %}
-            <details class="detail-card mb-4" {% if active_reading_level == 'scholar' %}open{% endif %}>
-                <summary style="cursor: pointer; font-size: 1.1rem; font-weight: 800; color: var(--primary); list-style: none;">
-                    📈 Advanced Stats — World Bank &amp; UNDP (click to expand)
-                </summary>
-                <div class="detail-grid" style="margin: 14px 0 0; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
-                    {% if country.gdp_billion_usd %}
-                    <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; text-align: center;">
-                        <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Nominal GDP {% if country.gdp_year %}({{ country.gdp_year }}){% endif %}</div>
-                        <div style="font-size: 1.3rem; font-weight: 800; color: var(--primary); margin: 4px 0;">${{ "{:,.2f}".format(country.gdp_billion_usd) }}B</div>
-                        {% if country.gdp_ranking %}<div style="font-size: 0.72rem; color: var(--accent); font-weight: 800;">Rank #{{ country.gdp_ranking }}</div>{% endif %}
-                    </div>
-                    {% endif %}
-                    {% if country.gdp_ppp_billion_usd %}
-                    <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; text-align: center;">
-                        <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">GDP (PPP)</div>
-                        <div style="font-size: 1.3rem; font-weight: 800; color: var(--primary); margin: 4px 0;">${{ "{:,.2f}".format(country.gdp_ppp_billion_usd) }}B</div>
-                        <div style="font-size: 0.7rem; color: var(--text-muted);">Intl. $</div>
-                    </div>
-                    {% endif %}
-                    {% if country.gdp_per_capita_usd %}
-                    <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; text-align: center;">
-                        <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">GDP per Capita</div>
-                        <div style="font-size: 1.3rem; font-weight: 800; color: var(--primary); margin: 4px 0;">${{ "{:,}".format(country.gdp_per_capita_usd) }}</div>
-                    </div>
-                    {% endif %}
-                    {% if country.undp_hdi %}
-                    <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; text-align: center;">
-                        <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">UNDP HDI {% if country.hdi_year %}({{ country.hdi_year }}){% endif %}</div>
-                        <div style="font-size: 1.3rem; font-weight: 800; color: var(--primary); margin: 4px 0;">{{ "%.3f"|format(country.undp_hdi) }}</div>
-                        {% if country.hdi_ranking %}<div style="font-size: 0.72rem; color: var(--accent); font-weight: 800;">Rank #{{ country.hdi_ranking }}</div>{% endif %}
-                    </div>
-                    {% endif %}
-                    {% if country.forest_area_pct is not none %}
-                    <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; text-align: center;">
-                        <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">🌲 Forest Cover</div>
-                        <div style="font-size: 1.3rem; font-weight: 800; color: var(--success); margin: 4px 0;">{{ "%.1f"|format(country.forest_area_pct) }}%</div>
-                    </div>
-                    {% endif %}
-                    {% if country.urban_pop_pct is not none %}
-                    <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; text-align: center;">
-                        <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">🏙️ Urban Pop.</div>
-                        <div style="font-size: 1.3rem; font-weight: 800; color: var(--primary); margin: 4px 0;">{{ "%.1f"|format(country.urban_pop_pct) }}%</div>
-                    </div>
-                    {% endif %}
-                    {% if country.life_expectancy is not none %}
-                    <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; text-align: center;">
-                        <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">❤️ Life Expectancy</div>
-                        <div style="font-size: 1.3rem; font-weight: 800; color: var(--primary); margin: 4px 0;">{{ "%.1f"|format(country.life_expectancy) }} yrs</div>
-                    </div>
-                    {% endif %}
-                </div>
-            </details>
+    <!-- 4-Card KPI Strip -->
+    <div class="kpi-strip-4">
+        <div class="kpi-card">
+            <span class="kpi-label">Capital</span>
+            <span class="kpi-value" style="font-size:1.1rem;">{{ country.capital or 'N/A' }}</span>
+            <span class="kpi-sub">{{ country.region or 'World' }}</span>
+        </div>
+        <div class="kpi-card">
+            <span class="kpi-label">Population{% if country.population_year %} ({{ country.population_year }}){% endif %}</span>
+            <span class="kpi-value mono">{{ "{:,}".format(country.population) if country.population else 'N/A' }}</span>
+            <span class="kpi-sub">{% if country.population_ranking %}Global Rank #{{ country.population_ranking }}{% else %}World Bank / Open Data{% endif %}</span>
+        </div>
+        <div class="kpi-card">
+            <span class="kpi-label">Land Area</span>
+            <span class="kpi-value mono">{{ "{:,.0f}".format(country.area) if country.area else 'N/A' }} km²</span>
+            <span class="kpi-sub">{% if country.area_ranking %}Global Rank #{{ country.area_ranking }}{% else %}sq km{% endif %}</span>
+        </div>
+        <div class="kpi-card">
+            {% if country.undp_hdi %}
+            <span class="kpi-label">UNDP HDI ({{ country.hdi_year or '2023' }})</span>
+            <span class="kpi-value mono">{{ "%.3f"|format(country.undp_hdi) }}</span>
+            <span class="kpi-sub">{% if country.hdi_ranking %}Rank #{{ country.hdi_ranking }}{% endif %}{% if country.gdp_per_capita_usd %} · ${{ "{:,}".format(country.gdp_per_capita_usd) }}/cap{% endif %}</span>
+            {% elif country.gdp_per_capita_usd %}
+            <span class="kpi-label">GDP per Capita</span>
+            <span class="kpi-value mono">${{ "{:,}".format(country.gdp_per_capita_usd) }}</span>
+            <span class="kpi-sub">{% if country.gdp_year %}World Bank {{ country.gdp_year }}{% else %}Official USD{% endif %}</span>
+            {% else %}
+            <span class="kpi-label">Coordinates</span>
+            <span class="kpi-value mono" style="font-size:0.95rem;">
+                {% if country.latitude is not none and country.longitude is not none %}
+                {{ "%.1f"|format(country.latitude|abs) }}°{{ "N" if country.latitude >= 0 else "S" }}, {{ "%.1f"|format(country.longitude|abs) }}°{{ "E" if country.longitude >= 0 else "W" }}
+                {% else %}N/A{% endif %}
+            </span>
+            <span class="kpi-sub">Center Point</span>
             {% endif %}
+        </div>
+    </div>
 
-            <!-- Geography, Rivers & Mountains Card -->
-            {% if country.provinces_states or country.major_rivers or country.major_mountains or country.geographic_features or country.climate %}
+    <!-- Horizontal Latitude Band Ruler SVG -->
+    {% if country.latitude is not none %}
+    {% set clamped_lat = [[-90, country.latitude]|max, 90]|min %}
+    {% set pin_x = ((clamped_lat + 90) / 180.0 * 760) + 20 %}
+    <div class="lat-ruler-card" role="region" aria-label="Latitude position relative to global circles">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:0.8rem;">
+            <strong style="display:inline-flex; align-items:center; gap:6px;">{{ icon('compass', 14) }} Latitude Band Position</strong>
+            <span class="mono" style="color:var(--primary);">
+                {{ "%.4f"|format(country.latitude|abs) }}° {{ "N" if country.latitude >= 0 else "S" }} ·
+                {% if country.latitude|abs <= 23.4366 %}Tropical Zone
+                {% elif country.latitude|abs <= 66.5634 %}Temperate Zone
+                {% else %}Polar Zone{% endif %}
+            </span>
+        </div>
+        <svg viewBox="0 0 800 54" width="100%" height="54" role="img" aria-label="Latitude band ruler from 90 South to 90 North">
+            <!-- Polar S, Temperate S, Tropics, Temperate N, Polar N -->
+            <rect x="20" y="18" width="99" height="14" rx="2" fill="#64748b" opacity="0.5"/>
+            <rect x="119" y="18" width="182" height="14" fill="#38bdf8" opacity="0.45"/>
+            <rect x="301" y="18" width="198" height="14" fill="#f59e0b" opacity="0.55"/>
+            <rect x="499" y="18" width="182" height="14" fill="#38bdf8" opacity="0.45"/>
+            <rect x="681" y="18" width="99" height="14" rx="2" fill="#64748b" opacity="0.5"/>
+            <!-- Equator line -->
+            <line x1="400" y1="12" x2="400" y2="38" stroke="var(--accent)" stroke-width="2"/>
+            <!-- Country marker -->
+            <circle cx="{{ pin_x }}" cy="25" r="7" fill="var(--primary)" stroke="#ffffff" stroke-width="2"/>
+            <!-- Labels -->
+            <text x="20" y="48" class="diag-label" font-size="9">90° S</text>
+            <text x="119" y="48" text-anchor="middle" class="diag-label" font-size="9">66.6° S</text>
+            <text x="301" y="48" text-anchor="middle" class="diag-label" font-size="9">23.4° S</text>
+            <text x="400" y="48" text-anchor="middle" class="diag-label" font-size="9" font-weight="700">Equator 0°</text>
+            <text x="499" y="48" text-anchor="middle" class="diag-label" font-size="9">23.4° N</text>
+            <text x="681" y="48" text-anchor="middle" class="diag-label" font-size="9">66.6° N</text>
+            <text x="780" y="48" text-anchor="end" class="diag-label" font-size="9">90° N</text>
+        </svg>
+    </div>
+    {% endif %}
+
+    <!-- Main Two-Column Balanced Layout -->
+    <div class="detail-two-col">
+        <!-- Left Column -->
+        <div>
+            <!-- Geography, Landforms & Unique Features Card (hidden when all country fields are NULL) -->
+            {% if country.provinces_states or country.major_rivers or country.major_mountains or country.geographic_features or country.unique_geographic_features or country.climate %}
             <div class="detail-card mb-4">
-                <h2>🏔️ Geography & Natural Wonders</h2>
+                <h2>{{ icon('mountain', 20) }} Geography &amp; Natural Wonders</h2>
+                {% if country.unique_geographic_features %}
+                <div class="science-callout" style="margin-bottom:14px;">
+                    <h4>Unique Geographic Highlight</h4>
+                    <p>{{ country.unique_geographic_features }}</p>
+                </div>
+                {% endif %}
                 {% if country.provinces_states %}
-                <p style="margin-bottom: 8px;"><strong>States & Provinces:</strong> <span style="color: var(--text);">{{ country.provinces_states }}</span></p>
+                <p style="margin-bottom: 8px;"><strong>States &amp; Provinces:</strong> <span style="color: var(--text);">{{ country.provinces_states }}</span></p>
                 {% endif %}
                 {% if country.major_rivers %}
-                <p style="margin-bottom: 8px;"><strong>Major Rivers:</strong> <span style="color: var(--text);">🌊 {{ country.major_rivers }}</span></p>
+                <p style="margin-bottom: 8px;"><strong>Major Rivers:</strong> <span style="color: var(--text);">{{ country.major_rivers }}</span></p>
                 {% endif %}
                 {% if country.major_mountains %}
-                <p style="margin-bottom: 8px;"><strong>Major Mountains & Peaks:</strong> <span style="color: var(--text);">🏔️ {{ country.major_mountains }}</span></p>
+                <p style="margin-bottom: 8px;"><strong>Major Mountains &amp; Peaks:</strong> <span style="color: var(--text);">{{ country.major_mountains }}</span></p>
                 {% endif %}
                 {% if country.geographic_features %}
-                <p style="margin-bottom: 8px;"><strong>Physical Features:</strong> <span style="color: var(--text);">🌋 {{ country.geographic_features }}</span></p>
+                <p style="margin-bottom: 8px;"><strong>Physical Features:</strong> <span style="color: var(--text);">{{ country.geographic_features }}</span></p>
                 {% endif %}
                 {% if country.climate %}
-                <p><strong>Climate & Weather:</strong> <span style="color: var(--text-muted); font-style: italic;">{{ country.climate }}</span></p>
+                <p><strong>Climate &amp; Weather:</strong> <span style="color: var(--text-muted);">{{ country.climate }}</span></p>
                 {% endif %}
             </div>
             {% endif %}
 
-            <!-- Cultural & Fun Card -->
-            {% if country.demonyms or country.languages or country.state_religion or country.major_religions or country.national_animal or country.national_bird or country.national_sport or country.famous_animals or country.fun_facts or country.trivia %}
+            <!-- Economy, Resources & Agriculture (hidden when all country fields are NULL) -->
+            {% set has_wb_sectors = (country.gdp_agri_pct is not none or country.gdp_industry_pct is not none or country.gdp_services_pct is not none) %}
+            {% if has_wb_sectors or country.arable_land_pct is not none or country.renewable_energy_pct is not none or country.natural_resource_rent_pct is not none or country.natural_resources or country.agricultural_products or country.economic_highlights or country.key_industries or country.key_cities or country.exports or country.imports or country.currencies %}
             <div class="detail-card mb-4">
-                <h2>🎭 Culture & National Symbols</h2>
-                {% if country.demonyms %}
-                <p style="margin-bottom: 12px;"><strong>People called:</strong> <span class="pill-badge neon-pink" style="margin-left: 6px;">{{ country.demonyms }}</span></p>
-                {% endif %}
-                
-                {% if country.languages %}
-                <p style="margin-bottom: 8px;"><strong>Languages Spoken:</strong></p>
-                <div style="margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 4px;">
-                    {% for code, name in country.languages.items() %}
-                    <span class="pill-badge {% if loop.index0 % 3 == 0 %}neon-green{% elif loop.index0 % 3 == 1 %}neon-pink{% else %}neon-blue{% endif %}">{{ name }}</span>
-                    {% endfor %}
-                </div>
-                {% endif %}
+                <h2>{{ icon('briefcase', 20) }} Economy &amp; Money</h2>
 
-                {% if country.state_religion or country.major_religions %}
-                <p style="margin-bottom: 8px;"><strong>🕌 Religion & Beliefs:</strong></p>
-                <div style="margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
-                    {% if country.state_religion %}
-                    <span class="badge" style="background: rgba(247,201,72,0.12); border-color: rgba(247,201,72,0.3); color: var(--accent); margin: 0;">🕌 State Religion: {{ country.state_religion }}</span>
-                    {% endif %}
-                    {% if country.major_religions %}
-                    <span class="badge" style="background: rgba(99,202,183,0.12); border-color: rgba(99,202,183,0.3); color: var(--primary); margin: 0;">📊 Practiced: {{ country.major_religions }}</span>
-                    {% endif %}
-                </div>
-                {% endif %}
-
-                {% if country.national_animal or country.national_bird or country.national_sport %}
-                <p style="margin-bottom: 8px;"><strong>🦁 National Symbols:</strong></p>
-                <div style="margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
-                    {% if country.national_animal %}
-                    <span class="badge" style="background: rgba(247,201,72,0.12); border-color: rgba(247,201,72,0.3); color: var(--accent); margin: 0;">🐾 Animal: {{ country.national_animal }}</span>
-                    {% endif %}
-                    {% if country.national_bird %}
-                    <span class="badge" style="background: rgba(255,107,138,0.12); border-color: rgba(255,107,138,0.3); color: var(--accent2); margin: 0;">🦅 Bird: {{ country.national_bird }}</span>
-                    {% endif %}
-                    {% if country.national_sport %}
-                    <span class="badge" style="background: rgba(99,202,183,0.12); border-color: rgba(99,202,183,0.3); color: var(--primary); margin: 0;">🎮 Sport: {{ country.national_sport }}</span>
-                    {% endif %}
-                </div>
-                {% endif %}
-
-                {% if country.famous_animals %}
-                <p style="margin-bottom: 10px;"><strong>Famous Wildlife:</strong> <span style="color: var(--text);">{{ country.famous_animals }} 🐾</span></p>
-                {% endif %}
-                
-                {% if country.fun_facts %}
-                <p><strong>Fun Fact:</strong> <span style="color: var(--text-muted); font-style: italic;">"{{ country.fun_facts }}"</span> 🤯</p>
-                {% elif country.trivia %}
-                <p><strong>Trivia:</strong> <span style="color: var(--text-muted); font-style: italic;">"{{ country.trivia }}"</span></p>
-                {% endif %}
-            </div>
-            {% endif %}
-
-            {% if country.hello_phrase %}
-            <!-- Say Hello Card -->
-            <div class="detail-card mb-4" style="text-align: center;">
-                <h2>👋 Say Hello in {{ country.hello_language or country.name }}</h2>
-                <div style="margin: 24px 0;">
-                    <div style="font-size: 2.8rem; font-weight: 900; color: var(--primary); margin-bottom: 8px; letter-spacing: 1px;" id="helloPhrase">
-                        {{ country.hello_phrase }}
+                {% if has_wb_sectors %}
+                {% set agri = country.gdp_agri_pct or 0 %}
+                {% set ind = country.gdp_industry_pct or 0 %}
+                {% set svc = country.gdp_services_pct or 0 %}
+                {% set total_s = (agri + ind + svc) if (agri + ind + svc) > 0 else 100 %}
+                <div style="margin-bottom:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem;">
+                        <strong>GDP Sector Breakdown</strong>
+                        <span class="mono" style="font-size:0.74rem; color:var(--text-muted);">World Bank{% if country.economy_data_year %} ({{ country.economy_data_year }}){% endif %}</span>
                     </div>
-                    <div style="font-size: 1rem; color: var(--accent); font-style: italic; font-weight: 600; margin-bottom: 4px;">
-                        [ {{ country.hello_pronunciation }} ]
+                    <div class="sector-bar" role="img" aria-label="Agriculture {{ '%.1f'|format(agri) }}%, Industry {{ '%.1f'|format(ind) }}%, Services {{ '%.1f'|format(svc) }}%">
+                        <span class="seg-agri" style="width: {{ (agri / total_s * 100)|round(1) }}%;" title="Agriculture {{ '%.1f'|format(agri) }}%"></span>
+                        <span class="seg-ind" style="width: {{ (ind / total_s * 100)|round(1) }}%;" title="Industry {{ '%.1f'|format(ind) }}%"></span>
+                        <span class="seg-svc" style="width: {{ (svc / total_s * 100)|round(1) }}%;" title="Services {{ '%.1f'|format(svc) }}%"></span>
                     </div>
-                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 20px;">
-                        {{ country.hello_language }}
+                    <div class="sector-legend mono">
+                        <span><i class="dot-agri"></i> Agriculture: {{ "%.1f"|format(agri) }}%</span>
+                        <span><i class="dot-ind"></i> Industry: {{ "%.1f"|format(ind) }}%</span>
+                        <span><i class="dot-svc"></i> Services: {{ "%.1f"|format(svc) }}%</span>
                     </div>
-                    <button onclick="speakHello()" id="speakBtn"
-                        style="display: inline-flex; align-items: center; gap: 8px;
-                               padding: 12px 28px; border-radius: 99px;
-                               background: linear-gradient(135deg, var(--primary), #4ecaaf);
-                               color: var(--bg-deep); border: none;
-                               font-size: 0.95rem; font-weight: 800;
-                               cursor: pointer; transition: all 0.2s;
-                               box-shadow: 0 4px 16px rgba(99,202,183,0.3);">
-                        <span style="font-size: 1.2rem;">🔊</span> Listen
-                    </button>
                 </div>
-            </div>
-            {% endif %}
+                {% endif %}
 
-            <!-- Economic Details -->
-            {% if country.key_industries or country.key_cities or country.exports or country.imports or country.currencies %}
-            <div class="detail-card mb-4">
-                <h2>💰 Economy & Money</h2>
+                {% if country.arable_land_pct is not none or country.renewable_energy_pct is not none or country.natural_resource_rent_pct is not none %}
+                <div class="grid-3-compact" style="margin-bottom:16px;">
+                    {% if country.arable_land_pct is not none %}
+                    <div class="mini-info-box">
+                        <span class="kpi-label">Arable Land</span>
+                        <div class="kpi-value mono" style="font-size:1.1rem;">{{ "%.1f"|format(country.arable_land_pct) }}%</div>
+                        <span class="kpi-sub">of land area</span>
+                    </div>
+                    {% endif %}
+                    {% if country.renewable_energy_pct is not none %}
+                    <div class="mini-info-box">
+                        <span class="kpi-label">Renewable Energy</span>
+                        <div class="kpi-value mono" style="font-size:1.1rem;">{{ "%.1f"|format(country.renewable_energy_pct) }}%</div>
+                        <span class="kpi-sub">of final energy</span>
+                    </div>
+                    {% endif %}
+                    {% if country.natural_resource_rent_pct is not none %}
+                    <div class="mini-info-box">
+                        <span class="kpi-label">Resource Rents</span>
+                        <div class="kpi-value mono" style="font-size:1.1rem;">{{ "%.1f"|format(country.natural_resource_rent_pct) }}%</div>
+                        <span class="kpi-sub">of GDP</span>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                {% if country.economic_highlights %}
+                <p style="margin-bottom:10px;"><strong>Economic Profile:</strong> <span style="color:var(--text);">{{ country.economic_highlights }}</span></p>
+                {% endif %}
+                {% if country.natural_resources %}
+                <p style="margin-bottom:8px;"><strong>Core Natural Resources &amp; Materials:</strong> <span style="color:var(--text);">{{ country.natural_resources }}</span></p>
+                {% endif %}
+                {% if country.agricultural_products %}
+                <p style="margin-bottom:8px;"><strong>Key Agricultural Products:</strong> <span style="color:var(--text);">{{ country.agricultural_products }}</span></p>
+                {% endif %}
                 {% if country.key_industries %}
-                <p style="margin-bottom: 8px;"><strong>Key Industries:</strong> <span style="color: var(--text);">{{ country.key_industries }}</span></p>
+                <p style="margin-bottom:8px;"><strong>Key Industries:</strong> <span style="color: var(--text);">{{ country.key_industries }}</span></p>
                 {% endif %}
                 {% if country.key_cities %}
                 <p style="margin-bottom: 8px;"><strong>Major Cities:</strong> <span style="color: var(--text);">{{ country.key_cities }}</span></p>
                 {% endif %}
 
                 {% if country.exports or country.imports %}
-                <div class="detail-grid" style="margin: 14px 0; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div class="study-split-2col" style="margin: 14px 0; gap: 12px;">
                     {% if country.exports %}
-                    <div style="background: rgba(99,202,183,0.03); border: 1px solid rgba(99,202,183,0.15); border-radius: var(--radius-sm); padding: 14px;">
-                        <strong style="color: var(--primary); display: block; margin-bottom: 6px;">📤 Major Exports</strong>
-                        <span style="font-size: 0.9rem; color: var(--text);">{{ country.exports }}</span>
+                    <div class="mini-info-box">
+                        <strong style="color: var(--primary); display: block; margin-bottom: 4px;">Major Exports</strong>
+                        <span>{{ country.exports }}</span>
                     </div>
                     {% endif %}
                     {% if country.imports %}
-                    <div style="background: rgba(255,107,138,0.03); border: 1px solid rgba(255,107,138,0.15); border-radius: var(--radius-sm); padding: 14px;">
-                        <strong style="color: var(--accent2); display: block; margin-bottom: 6px;">📥 Major Imports</strong>
-                        <span style="font-size: 0.9rem; color: var(--text);">{{ country.imports }}</span>
+                    <div class="mini-info-box">
+                        <strong style="color: var(--accent); display: block; margin-bottom: 4px;">Major Imports</strong>
+                        <span>{{ country.imports }}</span>
                     </div>
                     {% endif %}
                 </div>
                 {% endif %}
-                
+
                 {% if country.currencies %}
-                <p style="margin-top: 14px; margin-bottom: 8px;"><strong>Official Currencies:</strong></p>
-                <div style="display: flex; flex-direction: column; gap: 10px;">
+                <p style="margin-top: 12px; margin-bottom: 8px;"><strong>Official Currencies:</strong></p>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
                     {% for code, details in country.currencies.items() %}
-                    <div class="currency-item">
+                    <div class="currency-item" style="flex:1; min-width:180px;">
                         <div class="currency-circle">{{ details.symbol or '$' }}</div>
                         <div>
                             <div class="currency-name">{{ details.name }}</div>
-                            <div class="currency-code">{{ code }}</div>
+                            <div class="currency-code mono">{{ code }}</div>
                         </div>
                     </div>
                     {% endfor %}
@@ -354,142 +300,213 @@
             </div>
             {% endif %}
 
-            <!-- Geographic Context Card -->
-            <div class="detail-card">
-                <h2>🗺️ Geographic Context</h2>
-                <p><strong>Continent:</strong>
-                    {% if country.continent_name %}
-                    <a href="{{ url_for('main.continent_detail', name=country.continent_name) }}" style="font-weight: 700;">{{ country.continent_name }}</a>
-                    {% else %}
-                    N/A
+            <!-- Collapsible Advanced World Bank & UNDP Stats -->
+            {% if country.gdp_billion_usd or country.gdp_ppp_billion_usd or country.forest_area_pct is not none or country.urban_pop_pct is not none or country.life_expectancy is not none %}
+            <details class="detail-card mb-4" {% if active_reading_level == 'scholar' %}open{% endif %}>
+                <summary style="cursor: pointer; font-size: 1rem; font-weight: 700; color: var(--primary);">
+                    {{ icon('chart', 16) }} Additional World Bank &amp; UNDP Indicators
+                </summary>
+                <div class="kpi-strip-4" style="margin-bottom:0;">
+                    {% if country.gdp_billion_usd %}
+                    <div class="kpi-card">
+                        <span class="kpi-label">Nominal GDP{% if country.gdp_year %} ({{ country.gdp_year }}){% endif %}</span>
+                        <span class="kpi-value mono">${{ "{:,.2f}".format(country.gdp_billion_usd) }}B</span>
+                        {% if country.gdp_ranking %}<span class="kpi-sub">Rank #{{ country.gdp_ranking }}</span>{% endif %}
+                    </div>
                     {% endif %}
-                </p>
-                <p style="margin-top: 6px;"><strong>Region:</strong> {{ country.region or 'N/A' }}</p>
-                <p style="margin-top: 6px;"><strong>Subregion:</strong> {{ country.subregion or 'N/A' }}</p>
-                {% if country.latitude is not none and country.longitude is not none %}
-                <p style="margin-top: 6px;"><strong>Center Coordinates:</strong> {{ "%.4f"|format(country.latitude|abs) }}°{{ " N" if country.latitude >= 0 else " S" }}, {{ "%.4f"|format(country.longitude|abs) }}°{{ " E" if country.longitude >= 0 else " W" }}</p>
-                {% endif %}
-                {% if country.area %}
-                <p style="margin-top: 6px;"><strong>Area:</strong> {{ "{:,.0f}".format(country.area) }} km² <span style="color: var(--text-muted); font-size: 0.82rem;">({{ "{:,.0f}".format(country.area / 2.58999) }} sq mi)</span></p>
-                {% endif %}
-                {% if country.latitude is not none %}
-                <p style="margin-top: 6px;"><strong>Climate Zone:</strong>
-                    {% if country.latitude|abs <= 23.4366 %}
-                    🌴 Tropics <span style="color: var(--text-muted); font-size: 0.82rem;">(between Tropic of Cancer & Capricorn)</span>
-                    {% elif country.latitude|abs <= 66.5634 %}
-                    🌤️ Temperate <span style="color: var(--text-muted); font-size: 0.82rem;">({{ "N" if country.latitude >= 0 else "S" }} temperate zone)</span>
-                    {% else %}
-                    ❄️ Polar <span style="color: var(--text-muted); font-size: 0.82rem;">({{ "Arctic" if country.latitude >= 0 else "Antarctic" }} circle)</span>
+                    {% if country.forest_area_pct is not none %}
+                    <div class="kpi-card">
+                        <span class="kpi-label">Forest Cover</span>
+                        <span class="kpi-value mono">{{ "%.1f"|format(country.forest_area_pct) }}%</span>
+                        <span class="kpi-sub">of land area</span>
+                    </div>
                     {% endif %}
-                </p>
+                    {% if country.urban_pop_pct is not none %}
+                    <div class="kpi-card">
+                        <span class="kpi-label">Urban Pop.</span>
+                        <span class="kpi-value mono">{{ "%.1f"|format(country.urban_pop_pct) }}%</span>
+                        <span class="kpi-sub">living in cities</span>
+                    </div>
+                    {% endif %}
+                    {% if country.life_expectancy is not none %}
+                    <div class="kpi-card">
+                        <span class="kpi-label">Life Expectancy</span>
+                        <span class="kpi-value mono">{{ "%.1f"|format(country.life_expectancy) }} yrs</span>
+                        <span class="kpi-sub">at birth</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </details>
+            {% endif %}
+
+            <!-- Culture & Languages Card -->
+            {% if country.demonyms or country.languages or country.national_animal or country.national_bird or country.national_sport or country.famous_animals or country.fun_facts or country.trivia %}
+            <div class="detail-card mb-4">
+                <h2>{{ icon('users', 20) }} Culture &amp; National Identity</h2>
+                {% if country.demonyms %}
+                <p style="margin-bottom: 10px;"><strong>Demonym:</strong> <span class="badge">{{ country.demonyms }}</span></p>
                 {% endif %}
-                {% if country.timezones %}
-                <p style="margin-top: 6px;"><strong>🕐 Time Zones:</strong></p>
-                <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px;">
-                    {% for tz in country.timezones %}
-                    <span class="badge" style="font-size: 0.75rem;">{{ tz }}</span>
+                {% if country.languages %}
+                <p style="margin-bottom: 6px;"><strong>Languages Spoken:</strong></p>
+                <div style="margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px;">
+                    {% for code, name in country.languages.items() %}
+                    <span class="badge">{{ name }}</span>
                     {% endfor %}
                 </div>
                 {% endif %}
-                {% if country.start_of_week %}
-                <p style="margin-top: 6px;"><strong>Start of Week:</strong> {{ country.start_of_week | title }}</p>
+                {% if country.national_animal or country.national_bird or country.national_sport %}
+                <div style="margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px;">
+                    {% if country.national_animal %}<span class="badge">National Animal: {{ country.national_animal }}</span>{% endif %}
+                    {% if country.national_bird %}<span class="badge">National Bird: {{ country.national_bird }}</span>{% endif %}
+                    {% if country.national_sport %}<span class="badge">National Sport: {{ country.national_sport }}</span>{% endif %}
+                </div>
+                {% endif %}
+                {% if country.famous_animals %}
+                <p style="margin-bottom: 8px;"><strong>Notable Wildlife:</strong> <span style="color: var(--text);">{{ country.famous_animals }}</span></p>
+                {% endif %}
+                {% if country.fun_facts %}
+                <p><strong>Key Note:</strong> <span style="color: var(--text-muted);">{{ country.fun_facts }}</span></p>
+                {% elif country.trivia %}
+                <p><strong>Summary:</strong> <span style="color: var(--text-muted);">{{ country.trivia }}</span></p>
                 {% endif %}
             </div>
+            {% endif %}
+
+            {% if country.hello_phrase %}
+            <div class="detail-card mb-4" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+                <div>
+                    <span class="kpi-label">Greeting in {{ country.hello_language or country.name }}</span>
+                    <div style="font-size: 1.8rem; font-weight: 700; color: var(--primary); margin: 2px 0;" id="helloPhrase">{{ country.hello_phrase }}</div>
+                    <div class="mono" style="font-size: 0.85rem; color: var(--text-muted);">[ {{ country.hello_pronunciation }} ]</div>
+                </div>
+                <button type="button" onclick="speakHello()" id="speakBtn" class="btn btn-ghost">Listen</button>
+            </div>
+            {% endif %}
+
+            <!-- Geographic Context Card -->
+            <div class="detail-card mb-4">
+                <h2>{{ icon('compass', 20) }} Geographic Coordinates &amp; Time</h2>
+                <dl class="inspector-dl">
+                    <dt>Continent</dt>
+                    <dd>{% if country.continent_name %}<a href="{{ url_for('main.continent_detail', name=country.continent_name) }}">{{ country.continent_name }}</a>{% else %}N/A{% endif %}</dd>
+                    <dt>Region</dt><dd>{{ country.region or 'N/A' }}{% if country.subregion %} / {{ country.subregion }}{% endif %}</dd>
+                    {% if country.latitude is not none and country.longitude is not none %}
+                    <dt>Coordinates</dt>
+                    <dd class="mono">{{ "%.4f"|format(country.latitude|abs) }}°{{ " N" if country.latitude >= 0 else " S" }}, {{ "%.4f"|format(country.longitude|abs) }}°{{ " E" if country.longitude >= 0 else " W" }}</dd>
+                    {% endif %}
+                    {% if country.area %}
+                    <dt>Area</dt>
+                    <dd class="mono">{{ "{:,.0f}".format(country.area) }} km² ({{ "{:,.0f}".format(country.area / 2.58999) }} sq mi)</dd>
+                    {% endif %}
+                    {% if country.start_of_week %}
+                    <dt>Start of Week</dt><dd>{{ country.start_of_week | title }}</dd>
+                    {% endif %}
+                    {% if country.timezones %}
+                    <dt>Time Zones</dt>
+                    <dd style="display:flex; flex-wrap:wrap; gap:4px;">
+                        {% for tz in country.timezones %}<span class="tag-chip mono">{{ tz }}</span>{% endfor %}
+                    </dd>
+                    {% endif %}
+                </dl>
+            </div>
+
+            <!-- Explicitly Labeled REGIONAL CONTEXT Card (only when continent matches verified_regions.json) -->
+            {% if regional_profile %}
+            <div class="detail-card regional-context-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:4px;">
+                    <h2 style="margin:0;">{{ icon('layers', 18) }} Regional Context ({{ regional_profile.scope_label }})</h2>
+                    <span class="source-chip mono">{{ regional_profile.source }} · {{ regional_profile.as_of }}</span>
+                </div>
+                <p class="regional-disclaimer">
+                    Broader geological, climate, and economic patterns for <strong>{{ regional_profile.scope_label }}</strong> — shown separately from {{ country.name }}-specific data.
+                </p>
+                <dl class="inspector-dl">
+                    <dt>Geology &amp; Plates</dt><dd>{{ regional_profile.geology_tectonics }}</dd>
+                    <dt>Signature Landforms</dt><dd>{{ regional_profile.signature_landforms }}</dd>
+                    <dt>Regional Resources</dt><dd>{{ regional_profile.core_resources }}</dd>
+                    <dt>Agricultural Staples</dt><dd>{{ regional_profile.agricultural_staples }}</dd>
+                    <dt>Climate Drivers</dt><dd>{{ regional_profile.climate_drivers }}</dd>
+                </dl>
+            </div>
+            {% endif %}
         </div>
 
-        <!-- Right Column: Interactive Map & Borders & Resources -->
-        <div>
-            <!-- Leaflet Interactive Mini-map Card -->
+        <!-- Sticky Right Sidebar -->
+        <aside class="detail-sidebar-sticky">
             <div class="country-minimap-card mb-4">
-                <h3 style="margin-bottom: 12px; font-family: 'Outfit'; font-weight: 700; color: var(--primary);">📍 Interactive Location</h3>
+                <div class="minimap-head">
+                    <h3 style="margin:0; font-size:1rem; display:inline-flex; align-items:center; gap:6px;">{{ icon('map', 16) }} Location Map</h3>
+                    {% if country.latitude is not none and country.longitude is not none %}
+                    <div style="display:flex; gap:4px;">
+                        <button type="button" class="filter-chip active" id="mm-atlas-btn" style="padding:3px 8px; font-size:0.72rem;">Atlas</button>
+                        <button type="button" class="filter-chip" id="mm-terrain-btn" style="padding:3px 8px; font-size:0.72rem;">Terrain</button>
+                    </div>
+                    {% endif %}
+                </div>
                 {% if country.latitude is not none and country.longitude is not none %}
                 <div id="mini-map"></div>
-                <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-top: 10px;">
-                    <span>Lat: {{ "%.4f"|format(country.latitude) }}°</span>
-                    <span>Lng: {{ "%.4f"|format(country.longitude) }}°</span>
+                <div class="mono" style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-top: 8px;">
+                    <span>Lat: {{ "%.4f"|format(country.latitude|abs) }}° {{ "N" if country.latitude >= 0 else "S" }}</span>
+                    <span>Lng: {{ "%.4f"|format(country.longitude|abs) }}° {{ "E" if country.longitude >= 0 else "W" }}</span>
                 </div>
                 {% else %}
-                <div style="height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--bg-deep); border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.06); text-align: center; padding: 20px;">
-                    <span style="font-size: 3rem; margin-bottom: 12px;">🗺️</span>
-                    <p style="font-size: 0.9rem; color: var(--text-muted);">Coordinates not available for mapping.</p>
+                <div style="height: 240px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); border-radius:var(--radius-sm);">
+                    <p style="font-size:0.9rem;">Coordinates not available.</p>
                 </div>
                 {% endif %}
             </div>
 
-            <!-- Borders Showcase Card -->
             <div class="detail-card mb-4">
-                <h2>🤝 Bordering Countries</h2>
+                <h3>{{ icon('compass', 16) }} Bordering Countries</h3>
                 {% if border_countries %}
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">Click a bordering country to view its profile:</p>
-                <div class="borders-grid">
+                <div class="borders-grid" style="margin-top:10px;">
                     {% for border in border_countries %}
                     <a href="{{ url_for('main.country_detail', name=border.name) }}" class="border-badge">
                         {% if border.flag_url_svg or border.flag_url_png %}
-                        <img src="{{ border.flag_url_svg or border.flag_url_png }}" alt="{{ border.name }} flag" class="border-flag-circle">
-                        {% else %}
-                        <span class="border-flag-circle" style="display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); font-size: 0.6rem;">🗺️</span>
+                        <img src="{{ border.flag_url_svg or border.flag_url_png }}" alt="{{ border.name }} flag" style="width:20px; height:14px; object-fit:cover; border-radius:2px;">
                         {% endif %}
                         <span>{{ border.name }}</span>
                     </a>
                     {% endfor %}
                 </div>
                 {% else %}
-                <!-- Cozy ocean island card -->
-                <div style="text-align: center; padding: 24px; background: rgba(99,202,183,0.04); border: 1.5px dashed rgba(99,202,183,0.25); border-radius: var(--radius-md); margin-top: 10px;">
-                    <span style="font-size: 2.8rem; display: block; margin-bottom: 8px;">🏝️</span>
-                    <strong style="color: var(--primary); display: block; font-size: 1rem; margin-bottom: 4px;">Cozy Ocean Island</strong>
-                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0;">This country has no land borders. It is completely surrounded by pristine waters!</p>
+                <div style="padding: 16px; border: 1px dashed var(--border); border-radius: var(--radius-sm); margin-top: 10px;">
+                    <strong style="display:block; margin-bottom:4px; color:var(--text);">Island Nation — No Land Borders</strong>
+                    <p style="font-size: 0.84rem;">Surrounded completely by ocean or sea; maritime routes connect it to neighboring countries.</p>
                 </div>
                 {% endif %}
             </div>
 
-            <!-- Resources & Links -->
             <div class="detail-card">
-                <h2>🔗 External Resources</h2>
-                <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
-                    {% if country.coat_of_arms_url_svg or country.coat_of_arms_url_png %}
-                    <div style="text-align: center; flex-shrink: 0;">
-                        <p style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 8px;">Coat of Arms</p>
-                        <img src="{{ country.coat_of_arms_url_svg or country.coat_of_arms_url_png }}"
-                            alt="Coat of Arms of {{ country.name }}"
-                            style="max-width: 90px; max-height: 90px; border-radius: 8px; border: 1px solid var(--border); padding: 8px; background: rgba(255,255,255,0.02); box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
-                    </div>
+                <h3>{{ icon('globe', 16) }} Reference Links</h3>
+                <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+                    <a href="{{ url_for('main.world_map') }}" class="btn btn-sm">{{ icon('layers', 14) }} Open Full World Atlas</a>
+                    {% if country.maps_osm %}
+                    <a href="{{ country.maps_osm }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">OpenStreetMap</a>
                     {% endif %}
-                    <div style="flex-grow: 1;">
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">Explore this country on external maps:</p>
-                        <div style="display: flex; flex-direction: column; gap: 8px;">
-                            {% if country.maps_google %}
-                            <a href="{{ country.maps_google }}" target="_blank" rel="noopener" class="action-btn" style="margin: 0; display: inline-flex; justify-content: center; width: 100%;">Google Maps 🗺️</a>
-                            {% endif %}
-                            {% if country.maps_osm %}
-                            <a href="{{ country.maps_osm }}" target="_blank" rel="noopener" class="action-btn" style="margin: 0; display: inline-flex; justify-content: center; width: 100%;">OpenStreetMap 📍</a>
-                            {% endif %}
-                        </div>
-                    </div>
+                    {% if country.maps_google %}
+                    <a href="{{ country.maps_google }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Google Maps</a>
+                    {% endif %}
                 </div>
             </div>
-        </div>
+        </aside>
     </div>
 
     <!-- Data Provenance Note -->
     <div class="provenance-note">
-        <span>📚 Sources:</span>
+        <span>Sources:</span>
         <span><a href="https://github.com/mledoze/countries" target="_blank" rel="noopener">mledoze/countries</a> + FlagCDN</span>
-        {% if country.population_year or country.gdp_year %}
-        <span>· <a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank Open Data</a> ({{ country.population_year or country.gdp_year }})</span>
+        {% if country.population_year or country.gdp_year or country.economy_data_year %}
+        <span>· <a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank Open Data v2</a> ({{ country.economy_data_year or country.population_year or country.gdp_year }})</span>
         {% endif %}
         {% if country.hdi_year %}
         <span>· <a href="https://hdr.undp.org/" target="_blank" rel="noopener">UNDP HDR</a> ({{ country.hdi_year }})</span>
         {% endif %}
         {% if country.facts_as_of %}
-        <span>· Curated facts as of {{ country.facts_as_of }}</span>
-        {% endif %}
-        {% if country.data_updated_at %}
-        <span>· Synced {{ country.data_updated_at.strftime('%Y-%m-%d') }}</span>
+        <span>· Curated profile as of {{ country.facts_as_of }}</span>
         {% endif %}
     </div>
 
-    <!-- Back Navigation -->
     <div class="back-btn-container">
         <a href="{{ url_for('main.list_countries') }}" class="btn btn-ghost">← Back to Countries</a>
     </div>
@@ -498,143 +515,125 @@
 
 {% block scripts_extra %}
 {% if country.latitude is not none and country.longitude is not none %}
-<!-- Leaflet JS -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        const lat = {{ country.latitude }};
-        const lng = {{ country.longitude }};
-        
-        // Custom dark styled mini-map
-        const map = L.map('mini-map', { 
-            zoomControl: false, 
-            attributionControl: false,
-            scrollWheelZoom: false,
-            doubleClickZoom: false,
-            boxZoom: false,
-            dragPan: false,
-            touchZoom: false
-        }).setView([lat, lng], 5);
-        
-        // CartoDB Dark Matter tiles for premium dark neon vibe
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-            maxZoom: 20
-        }).addTo(map);
-        
-        // Load actual Natural Earth border polygon if available; fall back to marker
-        const cca3 = {{ (country.cca3 or '') | tojson }};
-        const marker = L.circleMarker([lat, lng], {
-            radius: 6,
-            color: '#63cab7',
-            fillColor: '#0a0e1a',
-            fillOpacity: 0.9,
-            weight: 3
-        }).addTo(map);
+document.addEventListener("DOMContentLoaded", function() {
+    const lat = {{ country.latitude }};
+    const lng = {{ country.longitude }};
 
-        if (cca3) {
-            fetch(`/api/country-geojson/${encodeURIComponent(cca3)}`)
-                .then(r => r.ok ? r.json() : null)
-                .then(feature => {
-                    if (feature) {
-                        const layer = L.geoJSON(feature, {
-                            style: { color: '#63cab7', weight: 2, fillColor: '#63cab7', fillOpacity: 0.2 }
-                        }).addTo(map);
-                        map.fitBounds(layer.getBounds().pad(0.25), { animate: false });
-                    }
-                })
-                .catch(() => {});
+    // Pan/zoom unlocked for exploration; scrollWheelZoom off to avoid accidental scroll capture
+    const map = L.map('mini-map', {
+        zoomControl: true,
+        attributionControl: false,
+        scrollWheelZoom: false,
+        dragging: true,
+        touchZoom: true
+    }).setView([lat, lng], 4);
+
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const atlasLayer = L.tileLayer(
+        isDark
+            ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+            : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+        { maxZoom: 18 }
+    ).addTo(map);
+
+    const terrainLayer = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}',
+        { maxZoom: 8 }
+    );
+
+    const atlasBtn = document.getElementById('mm-atlas-btn');
+    const terrainBtn = document.getElementById('mm-terrain-btn');
+    if (atlasBtn && terrainBtn) {
+        atlasBtn.addEventListener('click', () => {
+            if (map.hasLayer(terrainLayer)) map.removeLayer(terrainLayer);
+            if (!map.hasLayer(atlasLayer)) atlasLayer.addTo(map);
+            atlasBtn.classList.add('active');
+            terrainBtn.classList.remove('active');
+        });
+        terrainBtn.addEventListener('click', () => {
+            if (map.hasLayer(atlasLayer)) map.removeLayer(atlasLayer);
+            if (!map.hasLayer(terrainLayer)) terrainLayer.addTo(map);
+            terrainBtn.classList.add('active');
+            atlasBtn.classList.remove('active');
+        });
+    }
+
+    // Nearby reference lines (Equator, Tropics, Polar Circles, Prime Meridian)
+    const refLats = [
+        [0, 'Equator 0°', '#f59e0b'],
+        [23.4366, 'Tropic of Cancer', '#d97706'],
+        [-23.4366, 'Tropic of Capricorn', '#d97706'],
+        [66.5634, 'Arctic Circle', '#38bdf8'],
+        [-66.5634, 'Antarctic Circle', '#38bdf8'],
+    ];
+    refLats.forEach(([rl, label, color]) => {
+        if (Math.abs(rl - lat) <= 18) {
+            L.polyline([[rl, -180], [rl, 180]], { color, weight: 1.5, dashArray: '5,4', opacity: 0.85 })
+                .bindTooltip(label, { sticky: true }).addTo(map);
         }
-
-        // Flashcard active-recall mode toggle
-        const fcBtn = document.getElementById('flashcard-toggle');
-        if (fcBtn) {
-            fcBtn.addEventListener('click', () => {
-                const container = document.querySelector('.country-hero-text');
-                if (!container) return;
-                const on = document.body.classList.toggle('flashcard-hidden');
-                fcBtn.textContent = on ? '👁️ Exit Flashcard Mode' : '🧠 Study Flashcard Mode';
-                document.querySelectorAll('.badge').forEach(b => {
-                    b.classList.add('recall-value');
-                    if (!on) b.classList.remove('revealed');
-                    b.onclick = () => b.classList.toggle('revealed');
-                });
-            });
-        }
-
-        // Standard Leaflet layout resolution inside flex containers
-        setTimeout(function() {
-            map.invalidateSize();
-        }, 200);
     });
+    if (Math.abs(lng) <= 18) {
+        L.polyline([[-85, 0], [85, 0]], { color: '#ef4444', weight: 1.5, dashArray: '5,4', opacity: 0.8 })
+            .bindTooltip('Prime Meridian 0°', { sticky: true }).addTo(map);
+    }
+
+    L.circleMarker([lat, lng], {
+        radius: 6, color: '#1e5f74', fillColor: '#38bdf8', fillOpacity: 0.9, weight: 2
+    }).addTo(map);
+
+    const cca3 = {{ (country.cca3 or '') | tojson }};
+    if (cca3) {
+        fetch(`/api/country-geojson/${encodeURIComponent(cca3)}`)
+            .then(r => r.ok ? r.json() : null)
+            .then(feature => {
+                if (feature) {
+                    const layer = L.geoJSON(feature, {
+                        style: { color: '#1e5f74', weight: 2, fillColor: '#38bdf8', fillOpacity: 0.22 }
+                    }).addTo(map);
+                    map.fitBounds(layer.getBounds().pad(0.25), { animate: false });
+                }
+            })
+            .catch(() => {});
+    }
+
+    const fcBtn = document.getElementById('flashcard-toggle');
+    if (fcBtn) {
+        fcBtn.addEventListener('click', () => {
+            const on = document.body.classList.toggle('flashcard-hidden');
+            fcBtn.textContent = on ? 'Exit Flashcard Mode' : 'Study Flashcard Mode';
+            document.querySelectorAll('.badge').forEach(b => {
+                b.classList.add('recall-value');
+                if (!on) b.classList.remove('revealed');
+                b.onclick = () => b.classList.toggle('revealed');
+            });
+        });
+    }
+
+    setTimeout(() => map.invalidateSize(), 200);
+});
 </script>
 {% endif %}
 
 {% if country.hello_phrase %}
 <script>
-// BCP-47 language code mapping for Web Speech API
 const LANG_CODES = {
-    'Arabic': 'ar', 'Bengali': 'bn', 'Mandarin Chinese': 'zh-CN', 'Croatian': 'hr',
-    'Czech': 'cs', 'Danish': 'da', 'Dutch': 'nl', 'English': 'en', 'Estonian': 'et',
-    'Filipino': 'fil', 'Finnish': 'fi', 'French': 'fr', 'Georgian': 'ka', 'German': 'de',
-    'Greek': 'el', 'Hebrew': 'he', 'Hindi': 'hi', 'Hungarian': 'hu', 'Icelandic': 'is',
-    'Indonesian': 'id', 'Irish': 'ga', 'Italian': 'it', 'Japanese': 'ja', 'Kazakh': 'kk',
-    'Khmer': 'km', 'Korean': 'ko', 'Lao': 'lo', 'Latvian': 'lv', 'Lithuanian': 'lt',
-    'Macedonian': 'mk', 'Malay': 'ms', 'Maltese': 'mt', 'Mongolian': 'mn', 'Nepali': 'ne',
-    'Norwegian': 'no', 'Pashto': 'ps', 'Persian': 'fa', 'Polish': 'pl', 'Portuguese': 'pt',
-    'Romanian': 'ro', 'Russian': 'ru', 'Serbian': 'sr', 'Sinhala': 'si', 'Slovak': 'sk',
-    'Slovene': 'sl', 'Somali': 'so', 'Spanish': 'es', 'Swahili': 'sw', 'Swedish': 'sv',
-    'Tamil': 'ta', 'Thai': 'th', 'Turkish': 'tr', 'Ukrainian': 'uk', 'Urdu': 'ur',
-    'Uzbek': 'uz', 'Vietnamese': 'vi', 'Amharic': 'am', 'Armenian': 'hy',
-    'Azerbaijani': 'az', 'Bosnian': 'bs', 'Bulgarian': 'bg', 'Burmese': 'my',
-    'Albanian': 'sq', 'Afrikaans': 'af', 'Zulu': 'zu', 'Xhosa': 'xh',
-    'Catalan': 'ca', 'Dari': 'fa-AF',
+    'Arabic': 'ar', 'Bengali': 'bn', 'Mandarin Chinese': 'zh-CN', 'Dutch': 'nl',
+    'English': 'en', 'French': 'fr', 'German': 'de', 'Greek': 'el', 'Hindi': 'hi',
+    'Indonesian': 'id', 'Italian': 'it', 'Japanese': 'ja', 'Korean': 'ko', 'Malay': 'ms',
+    'Polish': 'pl', 'Portuguese': 'pt', 'Russian': 'ru', 'Spanish': 'es', 'Swahili': 'sw',
+    'Swedish': 'sv', 'Thai': 'th', 'Turkish': 'tr', 'Ukrainian': 'uk', 'Vietnamese': 'vi',
 };
-
 function speakHello() {
-    const phrase = {{ country.hello_phrase | tojson }};
-    const lang = {{ country.hello_language | tojson }};
-    const btn = document.getElementById('speakBtn');
-
-    if (!('speechSynthesis' in window)) {
-        btn.innerHTML = '<span style="font-size:1.2rem">❌</span> Not supported';
-        return;
-    }
-
-    // Cancel any ongoing speech
+    if (!('speechSynthesis' in window)) return;
     speechSynthesis.cancel();
-
-    const utterance = new SpeechSynthesisUtterance(phrase);
-    const code = LANG_CODES[lang] || 'en';
-    utterance.lang = code;
-    utterance.rate = 0.8;
-    utterance.pitch = 1;
-
-    // Try to find a matching voice
-    const voices = speechSynthesis.getVoices();
-    const match = voices.find(v => v.lang.startsWith(code));
-    if (match) utterance.voice = match;
-
-    // Button animation
-    btn.innerHTML = '<span style="font-size:1.2rem">🔊</span> Speaking...';
-    btn.style.background = 'linear-gradient(135deg, var(--accent), #f0b429)';
-
-    utterance.onend = () => {
-        btn.innerHTML = '<span style="font-size:1.2rem">🔊</span> Listen';
-        btn.style.background = 'linear-gradient(135deg, var(--primary), #4ecaaf)';
-    };
-    utterance.onerror = () => {
-        btn.innerHTML = '<span style="font-size:1.2rem">🔊</span> Listen';
-        btn.style.background = 'linear-gradient(135deg, var(--primary), #4ecaaf)';
-    };
-
-    speechSynthesis.speak(utterance);
-}
-
-// Preload voices (some browsers load async)
-if ('speechSynthesis' in window) {
-    speechSynthesis.getVoices();
-    speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+    const u = new SpeechSynthesisUtterance({{ country.hello_phrase | tojson }});
+    const code = LANG_CODES[{{ country.hello_language | tojson }}] || 'en';
+    u.lang = code;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
 }
 </script>
 {% endif %}

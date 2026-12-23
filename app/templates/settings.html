@@ -44,8 +44,8 @@
         <div style="margin-bottom: 16px;">
             <label for="theme_pref" style="display:block; font-weight:700; margin-bottom:6px;">Color Theme</label>
             <select id="theme_pref" name="theme_pref">
-                <option value="dark" {% if user.theme_pref == 'dark' %}selected{% endif %}>Dark (Default)</option>
-                <option value="light" {% if user.theme_pref == 'light' %}selected{% endif %}>Light (Easy Daylight Reading)</option>
+                <option value="light" {% if user.theme_pref == 'light' %}selected{% endif %}>Paper Atlas (Light — Default)</option>
+                <option value="dark" {% if user.theme_pref == 'dark' %}selected{% endif %}>Deep Ocean Slate (Dark)</option>
                 <option value="high-contrast" {% if user.theme_pref == 'high-contrast' %}selected{% endif %}>High Contrast</option>
             </select>
         </div>

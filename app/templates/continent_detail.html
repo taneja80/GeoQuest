@@ -1,106 +1,84 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 {% block title %}{{ continent.name }}{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+{% endblock %}
 
 {% block content %}
 <div class="animate-fade">
-    {% set icons = {
-        'Africa': '🌍',
-        'Antarctica': '🧊',
-        'Asia': '🏯',
-        'Europe': '🗼',
-        'North America': '🗽',
-        'Oceania': '🦘',
-        'South America': '🌿'
-    } %}
-
-    <span class="section-label">🗺️ Continent</span>
-    <h1>{{ icons.get(continent.name, '🗺️') }} {{ continent.name }}</h1>
-    {% if continent.description %}
-    <p style="max-width: 680px; font-size: 1.05rem; margin: 12px 0 24px;">{{ continent.description }}</p>
-    {% endif %}
-
-    <!-- Geographic Stats Dashboard -->
-    <div class="infographic-row" style="margin-bottom: 28px;">
-        {% if continent.area_sq_km %}
-        <div class="infographic-tile">
-            <span class="infographic-icon">📐</span>
-            <div class="infographic-value">{{ "{:,.0f}".format(continent.area_sq_km) }} km²</div>
-            <div class="infographic-label">Total Area</div>
-        </div>
-        {% endif %}
-        {% if continent.population %}
-        <div class="infographic-tile">
-            <span class="infographic-icon">👥</span>
-            <div class="infographic-value">{{ "{:,.0f}".format(continent.population / 1000000) }}M</div>
-            <div class="infographic-label">Population</div>
-        </div>
-        {% endif %}
-        <div class="infographic-tile">
-            <span class="infographic-icon">🌐</span>
-            <div class="infographic-value">{{ countries|length }}</div>
-            <div class="infographic-label">Countries</div>
-        </div>
-        {% if continent.latitude is not none and continent.longitude is not none %}
-        <div class="infographic-tile">
-            <span class="infographic-icon">📍</span>
-            <div class="infographic-value" style="font-size: 1rem;">{{ "%.1f"|format(continent.latitude|abs) }}°{{ "N" if continent.latitude >= 0 else "S" }}, {{ "%.1f"|format(continent.longitude|abs) }}°{{ "E" if continent.longitude >= 0 else "W" }}</div>
-            <div class="infographic-label">Center Coordinates</div>
-        </div>
-        {% endif %}
-    </div>
-
-    <!-- Geographic Details Card -->
-    {% if continent.highest_point or continent.lowest_point or continent.timezones %}
-    <div class="detail-card mb-4">
-        <h2>🏔️ Geographic Details</h2>
-        {% if continent.highest_point %}
-        <p style="margin-bottom: 8px;"><strong>⛰️ Highest Point:</strong> {{ continent.highest_point }}</p>
-        {% endif %}
-        {% if continent.lowest_point %}
-        <p style="margin-bottom: 8px;"><strong>⬇️ Lowest Point:</strong> {{ continent.lowest_point }}</p>
-        {% endif %}
-        {% if continent.latitude is not none %}
-        <p style="margin-bottom: 8px;"><strong>🌡️ Climate Zone:</strong>
-            {% if continent.latitude|abs <= 23.4366 %}
-            🌴 Primarily Tropical
-            {% elif continent.latitude|abs <= 66.5634 %}
-            🌤️ Primarily Temperate
-            {% else %}
-            ❄️ Polar
+    <div class="page-head">
+        <div>
+            <span class="section-label">{{ icon('globe', 14) }} Continent</span>
+            <h1>{{ continent.name }}</h1>
+            {% if continent.description %}
+            <p class="page-subtitle">{{ continent.description }}</p>
             {% endif %}
-        </p>
-        {% endif %}
-        {% if continent.timezones %}
-        <p style="margin-bottom: 6px;"><strong>🕐 Time Zones:</strong></p>
-        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-            {% for tz in continent.timezones.split(', ') %}
-            <span class="badge" style="font-size: 0.75rem;">{{ tz }}</span>
-            {% endfor %}
+        </div>
+        <a href="{{ url_for('main.list_continents') }}" class="btn btn-ghost btn-sm">← All Continents</a>
+    </div>
+
+    <div class="kpi-strip-4">
+        <div class="kpi-card">
+            <span class="kpi-label">Total Area</span>
+            <span class="kpi-value mono">{{ "{:,.0f}".format(continent.area_sq_km) if continent.area_sq_km else 'N/A' }} km²</span>
+            <span class="kpi-sub">landmass</span>
+        </div>
+        <div class="kpi-card">
+            <span class="kpi-label">Population</span>
+            <span class="kpi-value mono">{{ "{:,.0f}".format(continent.population / 1000000) ~ 'M' if continent.population else 'N/A' }}</span>
+            <span class="kpi-sub">approx. total</span>
+        </div>
+        <div class="kpi-card">
+            <span class="kpi-label">Sovereign Nations</span>
+            <span class="kpi-value mono">{{ countries|length }}</span>
+            <span class="kpi-sub">in GeoQuest</span>
+        </div>
+        <div class="kpi-card">
+            <span class="kpi-label">Extreme Points</span>
+            <span class="kpi-value" style="font-size:0.9rem;">{{ continent.highest_point or 'N/A' }}</span>
+            <span class="kpi-sub">Low: {{ continent.lowest_point or 'N/A' }}</span>
+        </div>
+    </div>
+
+    <div class="study-split-2col" style="margin-bottom:24px;">
+        <div class="card" style="padding:14px;">
+            <div id="cont-map" class="embedded-atlas-map" style="height:290px;"></div>
+        </div>
+        {% if regional_profile %}
+        <div class="card regional-context-card" style="padding:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                <h2 style="margin:0; font-size:1.15rem;">{{ icon('layers', 16) }} Regional Geology &amp; Economy</h2>
+                <span class="source-chip mono">{{ regional_profile.source }} · {{ regional_profile.as_of }}</span>
+            </div>
+            <dl class="inspector-dl">
+                <dt>Geology &amp; Plates</dt><dd>{{ regional_profile.geology_tectonics }}</dd>
+                <dt>Signature Landforms</dt><dd>{{ regional_profile.signature_landforms }}</dd>
+                <dt>Core Resources</dt><dd>{{ regional_profile.core_resources }}</dd>
+                <dt>Agricultural Staples</dt><dd>{{ regional_profile.agricultural_staples }}</dd>
+                <dt>Climate Drivers</dt><dd>{{ regional_profile.climate_drivers }}</dd>
+            </dl>
         </div>
         {% endif %}
     </div>
-    {% endif %}
 
     <h2>Countries in {{ continent.name }}</h2>
     {% if countries %}
-    <ul class="card-grid">
+    <ul class="grid-4-fixed">
         {% for country in countries %}
-        <li>
-            <a href="{{ url_for('main.country_detail', name=country.name) }}">{{ country.name }}</a>
-            {% if country.flag_url_svg %}
-            <img src="{{ country.flag_url_svg }}" alt="Flag of {{ country.name }}">
-            {% elif country.flag_url_png %}
-            <img src="{{ country.flag_url_png }}" alt="Flag of {{ country.name }}">
-            {% endif %}
-            {% if country.capital %}
-            <span style="font-size:0.8rem; color:var(--text-muted);">🏙️ {{ country.capital }}</span>
-            {% endif %}
-            {% if country.area %}
-            <span style="font-size:0.72rem; color:var(--text-muted);">📐 {{ "{:,.0f}".format(country.area) }} km²</span>
-            {% endif %}
-            {% if country.population %}
-            <span style="font-size:0.72rem; color:var(--text-muted);">👥 {{ "{:,.0f}".format(country.population) }}</span>
-            {% endif %}
+        <li class="country-tile">
+            <a href="{{ url_for('main.country_detail', name=country.name) }}">
+                {% if country.flag_url_svg or country.flag_url_png %}
+                <img src="{{ country.flag_url_svg or country.flag_url_png }}" alt="Flag of {{ country.name }}" class="flag-frame-3x2">
+                {% endif %}
+            </a>
+            <a href="{{ url_for('main.country_detail', name=country.name) }}" class="country-tile-title">{{ country.name }}</a>
+            <span class="country-tile-sub">
+                {% if country.capital %}{{ country.capital }}{% endif %}
+                {% if country.population %} · {{ "{:,.1f}".format(country.population / 1000000) }}M{% endif %}
+            </span>
         </li>
         {% endfor %}
     </ul>
@@ -110,13 +88,43 @@
 
     {% if continent.data_source %}
     <div class="provenance-note">
-        <span>📚 Source: {{ continent.data_source }}</span>
-        {% if continent.as_of %}<span>· Data as of {{ continent.as_of }}</span>{% endif %}
+        <span>Source: {{ continent.data_source }}</span>
+        {% if continent.as_of %}<span>· As of {{ continent.as_of }}</span>{% endif %}
     </div>
     {% endif %}
-
-    <div class="flex-center mt-4">
-        <a href="{{ url_for('main.list_continents') }}" class="btn btn-ghost">← All Continents</a>
-    </div>
 </div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function() {
+  const lat = {{ continent.latitude if continent.latitude is not none else 20 }};
+  const lng = {{ continent.longitude if continent.longitude is not none else 0 }};
+  const map = L.map('cont-map', { center: [lat, lng], zoom: 3, scrollWheelZoom: false });
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  L.tileLayer(
+    isDark
+      ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+      : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+    { attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18 }
+  ).addTo(map);
+
+  const pts = [
+    {% for c in countries %}
+    {% if c.latitude is not none and c.longitude is not none %}
+    { name: {{ c.name | tojson }}, lat: {{ c.latitude }}, lng: {{ c.longitude }} },
+    {% endif %}
+    {% endfor %}
+  ];
+  pts.forEach(p => {
+    L.circleMarker([p.lat, p.lng], { radius: 4, fillColor: '#38bdf8', color: '#1e5f74', weight: 1, fillOpacity: 0.85 })
+      .bindTooltip(p.name).addTo(map);
+  });
+  if (pts.length > 1) {
+    map.fitBounds(pts.map(p => [p.lat, p.lng]), { padding: [24, 24], maxZoom: 4 });
+  }
+})();
+</script>
 {% endblock %}

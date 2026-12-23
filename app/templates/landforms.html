@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_diagrams.html" import render_diagram %}
+{% block title %}Visual Landforms Atlas{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+{% endblock %}
+
+{% block content %}
+<div class="animate-fade studio-page">
+    <div class="page-head">
+        <div>
+            <span class="section-label">{{ icon('island', 14) }} Visual Landforms Atlas</span>
+            <h1>Landforms, Coastlines &amp; Global Grid</h1>
+            <p class="page-subtitle">
+                Textbook cross-sections and real-world examples of lagoons, coral atolls, islands, archipelagos, straits, deltas, fjords, plateaus, and rain shadows.
+            </p>
+        </div>
+        <div class="page-head-actions">
+            <a href="{{ url_for('main.quiz', mode='practice', skill='landform_visual') }}" class="btn">
+                {{ icon('target', 16) }} Visual Landform Quiz
+            </a>
+            <a href="{{ url_for('main.world_map') }}" class="btn btn-ghost">
+                {{ icon('map', 16) }} Open World Atlas
+            </a>
+        </div>
+    </div>
+
+    <!-- Interactive Real-World Landforms Map -->
+    <section class="card" style="padding: 18px; margin-bottom: 24px;">
+        <div class="filter-chip-row" id="lf-filter-row" role="group" aria-label="Filter landform examples">
+            <button type="button" class="filter-chip active" data-cat="all">All Examples ({{ examples|length }})</button>
+            <button type="button" class="filter-chip" data-cat="lagoon">Lagoons &amp; Atolls</button>
+            <button type="button" class="filter-chip" data-cat="island">Islands &amp; Archipelagos</button>
+            <button type="button" class="filter-chip" data-cat="strait">Straits &amp; Isthmuses</button>
+            <button type="button" class="filter-chip" data-cat="delta">Deltas</button>
+            <button type="button" class="filter-chip" data-cat="fjord">Fjords</button>
+            <button type="button" class="filter-chip" data-cat="plateau_canyon">Plateaus, Canyons &amp; Rifts</button>
+        </div>
+        <div id="landforms-map" class="embedded-atlas-map" style="height: 360px;"></div>
+    </section>
+
+    <!-- 9 Illustrated Landform Cards (3-column equal-height grid) -->
+    <h2 style="margin-top: 8px;">How Key Landforms Work</h2>
+    <div class="grid-3-equal">
+        {% for item in guide %}
+        <article class="card landform-card" data-category="{{ item.category }}">
+            <div class="landform-diagram-wrap">
+                {{ render_diagram(item.key, show_labels=True) }}
+            </div>
+            <div class="landform-body">
+                <h3>{{ item.name }}</h3>
+                <p class="lf-def">{{ item.short_definition }}</p>
+                <dl class="lf-meta">
+                    <dt>How it forms</dt><dd>{{ item.how_it_forms }}</dd>
+                    <dt>Key distinction</dt><dd>{{ item.key_distinction }}</dd>
+                    <dt>Why it matters</dt><dd>{{ item.why_it_matters }}</dd>
+                </dl>
+            </div>
+            <div class="card-footer-pin">
+                <a href="{{ url_for('main.explore_feature', feature_type=(item.category + 's') if item.category in ('island', 'lagoon', 'strait', 'delta', 'fjord') else 'mountains') }}"
+                   class="btn btn-ghost btn-sm">
+                    Explore Examples {{ icon('arrow-right', 14) }}
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+
+    <!-- Real-World Catalog Table -->
+    {% if examples %}
+    <section class="card" style="margin-top: 28px;">
+        <h2 style="margin-top: 0;">Verified Real-World Examples</h2>
+        <div class="table-scroll">
+            <table class="atlas-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>Key Measure</th>
+                        <th>Source</th>
+                    </tr>
+                </thead>
+                <tbody id="lf-table-body">
+                    {% for ex in examples %}
+                    <tr data-cat="{{ ex.category }}">
+                        <td><strong>{{ ex.name }}</strong><br><small>{{ ex.formation_summary }}</small></td>
+                        <td><span class="tag-chip mono">{{ ex.category.replace('_', ' / ') }}</span></td>
+                        <td>{{ ex.location }}</td>
+                        <td class="mono">
+                            {% if ex.metric_value %}
+                                {{ ex.metric_label }}: {{ "{:,.1f}".format(ex.metric_value) if ex.metric_value % 1 else "{:,.0f}".format(ex.metric_value) }} {{ ex.metric_unit or '' }}
+                            {% else %}—{% endif %}
+                        </td>
+                        <td><small>{{ ex.data_source }} ({{ ex.as_of }})</small></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function () {
+  const EXAMPLES = [
+    {% for ex in examples %}
+    {% if ex.latitude is not none and ex.longitude is not none %}
+    {
+      name: {{ ex.name | tojson }},
+      category: {{ ex.category | tojson }},
+      location: {{ (ex.location or '') | tojson }},
+      lat: {{ ex.latitude }},
+      lng: {{ ex.longitude }},
+      summary: {{ (ex.formation_summary or ex.description or '') | tojson }},
+      metric: {{ ((ex.metric_label ~ ': ' ~ ex.metric_value ~ ' ' ~ (ex.metric_unit or '')) if ex.metric_value else '') | tojson }}
+    },
+    {% endif %}
+    {% endfor %}
+  ];
+
+  const COLORS = {
+    lagoon: '#06b6d4',
+    island: '#10b981',
+    strait: '#3b82f6',
+    delta: '#f59e0b',
+    fjord: '#818cf8',
+    plateau_canyon: '#ea580c',
+  };
+
+  const map = L.map('landforms-map', { center: [18, 12], zoom: 2, scrollWheelZoom: false, worldCopyJump: true });
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  L.tileLayer(
+    isDark
+      ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+      : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+    { attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 18 }
+  ).addTo(map);
+
+  // Subtle Equator reference line
+  L.polyline([[0, -180], [0, 180]], { color: '#f59e0b', weight: 1.5, dashArray: '6,5', opacity: 0.7 }).addTo(map);
+
+  const layerGroup = L.layerGroup().addTo(map);
+
+  function renderMarkers(cat) {
+    layerGroup.clearLayers();
+    const pts = [];
+    EXAMPLES.forEach(ex => {
+      if (cat !== 'all' && ex.category !== cat) return;
+      const color = COLORS[ex.category] || '#1e5f74';
+      const m = L.circleMarker([ex.lat, ex.lng], {
+        radius: 7, fillColor: color, color: '#ffffff', weight: 1.5, fillOpacity: 0.9,
+      });
+      const div = document.createElement('div');
+      const strong = document.createElement('strong');
+      strong.textContent = ex.name;
+      const loc = document.createElement('div');
+      loc.style.fontSize = '12px';
+      loc.textContent = ex.location + (ex.metric ? ' · ' + ex.metric : '');
+      const desc = document.createElement('p');
+      desc.style.fontSize = '12px';
+      desc.style.margin = '4px 0 0';
+      desc.textContent = ex.summary;
+      div.appendChild(strong);
+      div.appendChild(loc);
+      div.appendChild(desc);
+      m.bindPopup(div);
+      m.addTo(layerGroup);
+      pts.push([ex.lat, ex.lng]);
+    });
+    if (cat !== 'all' && pts.length > 0) {
+      map.fitBounds(pts, { padding: [36, 36], maxZoom: 5 });
+    } else if (cat === 'all') {
+      map.setView([18, 12], 2);
+    }
+  }
+
+  renderMarkers('all');
+
+  document.querySelectorAll('#lf-filter-row .filter-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#lf-filter-row .filter-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      renderMarkers(cat);
+      document.querySelectorAll('#lf-table-body tr').forEach(tr => {
+        tr.style.display = (cat === 'all' || tr.dataset.cat === cat) ? '' : 'none';
+      });
+      document.querySelectorAll('.landform-card').forEach(card => {
+        card.style.opacity = (cat === 'all' || card.dataset.category === cat) ? '1' : '0.45';
+      });
+    });
+  });
+})();
+</script>
+{% endblock %}

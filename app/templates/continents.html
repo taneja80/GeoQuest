@@ -1,31 +1,42 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 {% block title %}Continents{% endblock %}
 
 {% block content %}
 <div class="animate-fade">
-    <span class="section-label">🗺️ World Geography</span>
-    <h1>Explore Continents</h1>
-    <p style="margin-bottom: 28px;">Earth is divided into 7 continents — click one to explore all its countries.</p>
+    <div class="page-head">
+        <div>
+            <span class="section-label">{{ icon('globe', 14) }} World Geography</span>
+            <h1>Explore Continents</h1>
+            <p class="page-subtitle">Compare Earth’s 7 continents by landmass, population, tectonic setting, core resources, and sovereign nations.</p>
+        </div>
+    </div>
 
-    {% set icons = {
-        'Africa': '🌍',
-        'Antarctica': '🧊',
-        'Asia': '🏯',
-        'Europe': '🗼',
-        'North America': '🗽',
-        'Oceania': '🦘',
-        'South America': '🌿'
+    {% set c_icons = {
+        'Africa': 'globe',
+        'Antarctica': 'waves',
+        'Asia': 'mountain',
+        'Europe': 'landmark',
+        'North America': 'compass',
+        'Oceania': 'island',
+        'South America': 'tree'
     } %}
 
-    <div class="continents-grid">
+    <div class="grid-3-equal">
         {% for continent in continents %}
-        <a href="{{ url_for('main.continent_detail', name=continent.name) }}" class="continent-card">
-            <span class="icon">{{ icons.get(continent.name, '🗺️') }}</span>
-            <span class="name">{{ continent.name }}</span>
+        <article class="card" style="padding:20px; display:flex; flex-direction:column; gap:10px;">
+            <span class="icon-badge">{{ icon(c_icons.get(continent.name, 'globe'), 22) }}</span>
+            <h2 style="margin:0; font-size:1.2rem;">{{ continent.name }}</h2>
             {% if continent.description %}
-            <span class="desc">{{ continent.description[:90] }}...</span>
+            <p style="font-size:0.88rem; flex:1;">{{ continent.description }}</p>
             {% endif %}
-        </a>
+            <div class="card-footer-pin">
+                {% if continent.area_sq_km %}
+                <span class="tag-chip mono">{{ "{:,.0f}".format(continent.area_sq_km / 1000000) }}M km²</span>
+                {% endif %}
+                <a href="{{ url_for('main.continent_detail', name=continent.name) }}" class="btn btn-sm">Explore {{ icon('arrow-right', 14) }}</a>
+            </div>
+        </article>
         {% else %}
         <p>No continents available.</p>
         {% endfor %}

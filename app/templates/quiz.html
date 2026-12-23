@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_diagrams.html" import render_diagram %}
 {% block title %}Quiz — {{ mode_cfg.name if mode_cfg else 'Practice' }}{% endblock %}
 
 {% block content %}
@@ -78,25 +80,35 @@
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <input type="hidden" id="challenge-token" name="challenge_token" value="{{ question.challenge_token }}">
 
-            {% if question.image_url %}
-            <div style="text-align:center;">
-                <img src="{{ question.image_url }}" alt="{{ question.image_alt or 'Quiz image' }}"
-                     style="max-width:220px; border-radius:10px; border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,0.35); margin-bottom:20px;">
-            </div>
-            {% endif %}
-
-            <fieldset style="border:none; padding:0; margin:0;">
-                <legend id="question-text">{{ question.question }}</legend>
-
-                <div id="clue-box" class="clue-box" role="note" aria-live="polite" style="display:none;"></div>
-
-                <div class="quiz-options" id="quiz-options">
-                    {% for option in question.options %}
-                    <input type="radio" name="answer" value="{{ option }}" id="option_{{ loop.index }}" required>
-                    <label for="option_{{ loop.index }}" class="quiz-option-label">{{ option }}</label>
-                    {% endfor %}
+            {% set has_visual = (question.diagram_key or question.image_url) %}
+            <div class="{% if has_visual %}study-split-2col{% endif %}" style="{% if has_visual %}align-items:center; margin-bottom:14px;{% endif %}">
+                {% if question.diagram_key %}
+                <div>
+                    {{ render_diagram(question.diagram_key, show_labels=False) }}
+                    <p style="font-size:0.8rem; color:var(--text-muted); margin-top:6px; text-align:center;">
+                        {{ question.diagram_caption or 'Study this cross-section / diagram' }}
+                    </p>
                 </div>
-            </fieldset>
+                {% elif question.image_url %}
+                <div style="text-align:center;">
+                    <img src="{{ question.image_url }}" alt="{{ question.image_alt or 'Quiz image' }}"
+                         class="flag-frame-3x2" style="max-width:280px; margin:0 auto;">
+                </div>
+                {% endif %}
+
+                <fieldset style="border:none; padding:0; margin:0;">
+                    <legend id="question-text">{{ question.question }}</legend>
+
+                    <div id="clue-box" class="clue-box" role="note" aria-live="polite" style="display:none;"></div>
+
+                    <div class="quiz-options" id="quiz-options">
+                        {% for option in question.options %}
+                        <input type="radio" name="answer" value="{{ option }}" id="option_{{ loop.index }}" required>
+                        <label for="option_{{ loop.index }}" class="quiz-option-label">{{ option }}</label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+            </div>
 
             <div class="quiz-action-row">
                 <button type="button" class="btn btn-ghost hint-btn" id="hint-btn" style="font-size:0.88rem; padding:9px 18px;">

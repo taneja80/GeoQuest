@@ -34,7 +34,7 @@ class User(db.Model):
     show_on_leaderboard = db.Column(db.Boolean, default=False, nullable=False)
     profile_public = db.Column(db.Boolean, default=False, nullable=False)
     reading_level = db.Column(db.String(20), default='navigator', nullable=False)  # explorer | navigator | scholar
-    theme_pref = db.Column(db.String(20), default='dark', nullable=False)          # dark | light | high-contrast
+    theme_pref = db.Column(db.String(20), default='light', nullable=False)         # light | dark | high-contrast
     reduced_motion = db.Column(db.Boolean, default=False, nullable=False)
 
     achievements = relationship('UserAchievement', back_populates='user_relation', cascade='all, delete-orphan')
@@ -228,6 +228,15 @@ class Country(db.Model):
     population_ranking = db.Column(db.Integer, nullable=True)
     area_ranking = db.Column(db.Integer, nullable=True)
 
+    # Verified World Bank v2 economic structure, land, energy & resource indicators
+    gdp_agri_pct = db.Column(db.Float, nullable=True)
+    gdp_industry_pct = db.Column(db.Float, nullable=True)
+    gdp_services_pct = db.Column(db.Float, nullable=True)
+    arable_land_pct = db.Column(db.Float, nullable=True)
+    renewable_energy_pct = db.Column(db.Float, nullable=True)
+    natural_resource_rent_pct = db.Column(db.Float, nullable=True)
+    economy_data_year = db.Column(db.Integer, nullable=True)
+
     # Audited, source-cited curated data (NULL when uncurated — never fabricated)
     key_cities = db.Column(db.Text, nullable=True)
     key_industries = db.Column(db.Text, nullable=True)
@@ -245,6 +254,10 @@ class Country(db.Model):
     exports = db.Column(db.Text, nullable=True)
     imports = db.Column(db.Text, nullable=True)
     geographic_features = db.Column(db.Text, nullable=True)
+    natural_resources = db.Column(db.Text, nullable=True)
+    agricultural_products = db.Column(db.Text, nullable=True)
+    economic_highlights = db.Column(db.Text, nullable=True)
+    unique_geographic_features = db.Column(db.Text, nullable=True)
 
     # Native & historic names
     native_name = db.Column(db.String(255), nullable=True)
@@ -361,6 +374,25 @@ class Wonder(db.Model):
     latitude = db.Column(db.Float, nullable=True)
     longitude = db.Column(db.Float, nullable=True)
     year_built = db.Column(db.String(100), nullable=True)
+    description = db.Column(db.Text, nullable=True)
+    data_source = db.Column(db.String(200), nullable=True)
+    as_of = db.Column(db.String(40), nullable=True)
+
+
+class Landform(db.Model):
+    """Verified physical landform examples (lagoons, atolls, islands, straits, deltas, fjords, etc.)."""
+    __tablename__ = 'landform'
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(160), unique=True, nullable=False)
+    category = db.Column(db.String(40), nullable=False, index=True)
+    diagram_key = db.Column(db.String(40), nullable=True)
+    location = db.Column(db.String(200), nullable=True)
+    latitude = db.Column(db.Float, nullable=True)
+    longitude = db.Column(db.Float, nullable=True)
+    metric_label = db.Column(db.String(60), nullable=True)
+    metric_value = db.Column(db.Float, nullable=True)
+    metric_unit = db.Column(db.String(30), nullable=True)
+    formation_summary = db.Column(db.Text, nullable=True)
     description = db.Column(db.Text, nullable=True)
     data_source = db.Column(db.String(200), nullable=True)
     as_of = db.Column(db.String(40), nullable=True)

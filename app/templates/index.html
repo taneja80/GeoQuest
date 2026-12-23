@@ -1,65 +1,121 @@
 {% extends "base.html" %}
-{% block title %}Home{% endblock %}
+{% from "_icons.html" import icon %}
+{% from "_diagrams.html" import render_diagram %}
+{% block title %}Modern Atlas{% endblock %}
 
 {% block content %}
-<div class="hero-section animate-fade">
-    <span class="section-label">🌍 Geography Learning App</span>
-    <h1>Explore the World<br>with GeoQuest</h1>
-    <p class="subtitle">
-        Discover every country, continent, and natural wonder on Earth — then put your knowledge to the test!
-    </p>
-    <div class="hero-actions">
-        <a href="{{ url_for('main.learn_index') }}" class="btn">📚 Start Mini-Lessons</a>
-        <a href="{{ url_for('main.quiz', mode='practice') }}" class="btn btn-accent">🌱 Practice Quiz</a>
-        <a href="{{ url_for('main.list_countries') }}" class="btn btn-ghost">🌐 Explore Countries</a>
+<section class="hero-split animate-fade">
+    <div>
+        <span class="section-label">{{ icon('compass', 14) }} Interactive World Atlas</span>
+        <h1>Understand Earth,<br>Maps &amp; Global Systems</h1>
+        <p class="subtitle">
+            Explore {{ country_count or 194 }} sovereign nations with verified World Bank economic data, multi-layer cartographic overlays, landforms cross-sections, and Earth’s interior science.
+        </p>
+        <div class="hero-actions">
+            <a href="{{ url_for('main.world_map') }}" class="btn">{{ icon('layers', 16) }} Open World Atlas</a>
+            <a href="{{ url_for('main.earth_studio') }}" class="btn btn-accent">{{ icon('atom', 16) }} Earth Systems</a>
+            <a href="{{ url_for('main.quiz', mode='practice') }}" class="btn btn-ghost">{{ icon('target', 16) }} Practice Quiz</a>
+        </div>
+        <div class="hero-stats-inline">
+            <span><strong>{{ country_count or 194 }}</strong> Nations</span>
+            <span><strong>{{ continents|length or 7 }}</strong> Continents</span>
+            <span><strong>24</strong> Landform Examples</span>
+            <span><strong>8</strong> Visual Labs</span>
+            <span><strong>16</strong> Quiz Skills</span>
+        </div>
     </div>
-    <div class="stats-row">
-        <div class="stat-chip">🌐 <span>{{ country_count or '190+' }}</span> Countries</div>
-        <div class="stat-chip">🗺️ <span>{{ continents|length or 7 }}</span> Continents</div>
-        <div class="stat-chip">📚 <span>6</span> Concept Lessons</div>
-        <div class="stat-chip">🎮 <span>13+</span> Quiz Skills</div>
+    <div class="hero-globe-panel" aria-hidden="true">
+        {{ render_diagram('lat_lng_grid', show_labels=True) }}
     </div>
-</div>
+</section>
 
 <hr class="divider">
 
-<h2>Discover Continents</h2>
-<div class="continents-grid">
-    {% set icons = {
-        'Africa': '🌍',
-        'Antarctica': '🧊',
-        'Asia': '🏯',
-        'Europe': '🗼',
-        'North America': '🗽',
-        'Oceania': '🦘',
-        'South America': '🌿'
-    } %}
-    {% for continent in continents %}
-    <a href="{{ url_for('main.continent_detail', name=continent.name) }}" class="continent-card">
-        <span class="icon">{{ icons.get(continent.name, '🗺️') }}</span>
-        <span class="name">{{ continent.name }}</span>
-        <span class="desc">{{ continent.description[:80] }}...</span>
-    </a>
-    {% else %}
-    <p>No continents found. Please initialize the database.</p>
-    {% endfor %}
-</div>
+<section>
+    <div class="page-head" style="margin-bottom:14px;">
+        <h2 style="margin:0;">Explore by Continent</h2>
+        <a href="{{ url_for('main.list_continents') }}" class="btn btn-ghost btn-sm">Compare All {{ icon('arrow-right', 14) }}</a>
+    </div>
+    <div class="continents-strip-7">
+        {% set c_icons = {
+            'Africa': 'globe',
+            'Antarctica': 'waves',
+            'Asia': 'mountain',
+            'Europe': 'landmark',
+            'North America': 'compass',
+            'Oceania': 'island',
+            'South America': 'tree'
+        } %}
+        {% for continent in continents %}
+        <a href="{{ url_for('main.continent_detail', name=continent.name) }}" class="continent-tile">
+            <span style="color:var(--primary);">{{ icon(c_icons.get(continent.name, 'globe'), 24) }}</span>
+            <span>{{ continent.name }}</span>
+        </a>
+        {% else %}
+        <p>No continents found. Please initialize the database.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<hr class="divider">
+
+<section>
+    <div class="page-head" style="margin-bottom:14px;">
+        <h2 style="margin:0;">Visual Atlas &amp; Earth Science Studios</h2>
+    </div>
+    <div class="grid-3-equal">
+        <article class="card" style="padding:20px; display:flex; flex-direction:column; gap:10px;">
+            <span class="icon-badge">{{ icon('layers', 22) }}</span>
+            <h3>Multi-Layer World Atlas</h3>
+            <p style="font-size:0.9rem;">Switch between Paper, Dark, and Physical Relief basemaps with latitude/longitude graticules, climate zones, solar UTC HUD, and Ring of Fire overlays.</p>
+            <div class="card-footer-pin">
+                <a href="{{ url_for('main.world_map') }}" class="btn btn-sm">Launch Atlas {{ icon('arrow-right', 14) }}</a>
+            </div>
+        </article>
+        <article class="card" style="padding:20px; display:flex; flex-direction:column; gap:10px;">
+            <span class="icon-badge">{{ icon('island', 22) }}</span>
+            <h3>Visual Landforms Atlas</h3>
+            <p style="font-size:0.9rem;">Study coral atolls, lagoons, archipelagos, straits, isthmuses, deltas, fjords, plateaus, and rain shadows with crisp cross-sections and real sites.</p>
+            <div class="card-footer-pin">
+                <a href="{{ url_for('main.landforms_atlas') }}" class="btn btn-sm">Explore Landforms {{ icon('arrow-right', 14) }}</a>
+            </div>
+        </article>
+        <article class="card" style="padding:20px; display:flex; flex-direction:column; gap:10px;">
+            <span class="icon-badge">{{ icon('atom', 22) }}</span>
+            <h3>Earth Systems Studio</h3>
+            <p style="font-size:0.9rem;">Inspect Earth’s interior layers, the geodynamo &amp; rotation link, the 5-layer atmosphere slider, gas composition, and tectonic plate boundaries.</p>
+            <div class="card-footer-pin">
+                <a href="{{ url_for('main.earth_studio') }}" class="btn btn-sm">Open Studio {{ icon('arrow-right', 14) }}</a>
+            </div>
+        </article>
+    </div>
+</section>
 
 {% if random_countries %}
 <hr class="divider">
-<h2>✨ Featured Countries</h2>
-<ul class="card-grid">
-    {% for country in random_countries %}
-    <li>
-        <a href="{{ url_for('main.country_detail', name=country.name) }}">{{ country.name }}</a>
-        {% if country.flag_url_svg %}
-        <img src="{{ country.flag_url_svg }}" alt="Flag of {{ country.name }}">
-        {% elif country.flag_url_png %}
-        <img src="{{ country.flag_url_png }}" alt="Flag of {{ country.name }}">
-        {% endif %}
-        {% if country.capital %}<span style="font-size:0.82rem; color:var(--text-muted);">🏙️ {{ country.capital }}</span>{% endif %}
-    </li>
-    {% endfor %}
-</ul>
+<section>
+    <div class="page-head" style="margin-bottom:14px;">
+        <h2 style="margin:0;">Featured Countries</h2>
+        <a href="{{ url_for('main.list_countries') }}" class="btn btn-ghost btn-sm">Browse All {{ country_count }} {{ icon('arrow-right', 14) }}</a>
+    </div>
+    <ul class="grid-4-fixed">
+        {% for country in random_countries %}
+        <li class="country-tile">
+            <a href="{{ url_for('main.country_detail', name=country.name) }}">
+                {% if country.flag_url_svg %}
+                <img src="{{ country.flag_url_svg }}" alt="Flag of {{ country.name }}" class="flag-frame-3x2">
+                {% elif country.flag_url_png %}
+                <img src="{{ country.flag_url_png }}" alt="Flag of {{ country.name }}" class="flag-frame-3x2">
+                {% endif %}
+            </a>
+            <a href="{{ url_for('main.country_detail', name=country.name) }}" class="country-tile-title">{{ country.name }}</a>
+            <span class="country-tile-sub">
+                {% if country.capital %}{{ country.capital }}{% endif %}
+                {% if country.continent_name %} · {{ country.continent_name }}{% endif %}
+            </span>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
 {% endif %}
 {% endblock %}

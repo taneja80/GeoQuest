@@ -1,11 +1,12 @@
+{% from "_icons.html" import icon %}
 <!DOCTYPE html>
-<html lang="en" data-theme="{{ active_theme or 'dark' }}" class="{% if active_reduced_motion %}reduced-motion{% endif %}">
+<html lang="en" data-theme="{{ active_theme or 'light' }}" class="{% if active_reduced_motion %}reduced-motion{% endif %}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="GeoQuest — Learn real world geography with official data, interactive maps, bite-sized lessons, and kid-friendly quizzes.">
-    <title>{% block title %}GeoQuest{% endblock %} | GeoQuest</title>
+    <meta name="description" content="GeoQuest — Modern Atlas for middle-school geography, interactive maps, landforms, Earth systems, and official World Bank data.">
+    <title>{% block title %}GeoQuest{% endblock %} | GeoQuest Atlas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
@@ -16,78 +17,91 @@
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <nav aria-label="Main navigation">
-        <a href="{{ url_for('main.index') }}" class="nav-brand">🌍 GeoQuest</a>
+        <a href="{{ url_for('main.index') }}" class="nav-brand">{{ icon('globe', 20) }} GeoQuest</a>
 
         <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menus" aria-label="Toggle navigation menu">
-            ☰ Menu
+            Menu
         </button>
 
         <div class="nav-menus" id="nav-menus">
             <details class="nav-drop">
-                <summary>🌐 Explore</summary>
+                <summary>{{ icon('map', 16) }} Atlas</summary>
                 <div class="nav-drop-panel">
-                    <a href="{{ url_for('main.list_countries') }}">🌐 All Countries</a>
-                    <a href="{{ url_for('main.list_continents') }}">🗺️ Continents</a>
-                    <a href="{{ url_for('main.world_map') }}">📍 Interactive World Map</a>
+                    <a href="{{ url_for('main.world_map') }}">{{ icon('layers', 15) }} Interactive World Map</a>
+                    <a href="{{ url_for('main.list_countries') }}">{{ icon('globe', 15) }} All Countries</a>
+                    <a href="{{ url_for('main.list_continents') }}">{{ icon('compass', 15) }} Continents</a>
                     <hr>
-                    <a href="{{ url_for('main.explore_feature', feature_type='oceans') }}">🌊 Oceans</a>
-                    <a href="{{ url_for('main.explore_feature', feature_type='mountains') }}">⛰️ Mountains</a>
-                    <a href="{{ url_for('main.explore_feature', feature_type='rivers') }}">🏞️ Rivers</a>
-                    <a href="{{ url_for('main.explore_feature', feature_type='deserts') }}">🏜️ Deserts</a>
-                    <a href="{{ url_for('main.explore_feature', feature_type='forests') }}">🌲 Forests</a>
-                    <a href="{{ url_for('main.explore_feature', feature_type='volcanoes') }}">🌋 Volcanoes</a>
-                    <a href="{{ url_for('main.explore_feature', feature_type='wonders') }}">🏛️ Wonders</a>
+                    <a href="{{ url_for('main.landforms_atlas') }}">{{ icon('island', 15) }} Landforms Atlas</a>
+                    <a href="{{ url_for('main.explore_feature', feature_type='lagoons') }}">{{ icon('lagoon', 15) }} Lagoons &amp; Atolls</a>
+                    <a href="{{ url_for('main.explore_feature', feature_type='islands') }}">{{ icon('island', 15) }} Islands &amp; Archipelagos</a>
+                    <a href="{{ url_for('main.explore_feature', feature_type='straits') }}">{{ icon('waves', 15) }} Straits &amp; Isthmuses</a>
+                    <hr>
+                    <a href="{{ url_for('main.explore_feature', feature_type='oceans') }}">{{ icon('waves', 15) }} Oceans</a>
+                    <a href="{{ url_for('main.explore_feature', feature_type='mountains') }}">{{ icon('mountain', 15) }} Mountains</a>
+                    <a href="{{ url_for('main.explore_feature', feature_type='rivers') }}">{{ icon('river', 15) }} Rivers</a>
+                    <a href="{{ url_for('main.explore_feature', feature_type='deserts') }}">{{ icon('sun', 15) }} Deserts</a>
+                    <a href="{{ url_for('main.explore_feature', feature_type='forests') }}">{{ icon('tree', 15) }} Forests</a>
+                    <a href="{{ url_for('main.explore_feature', feature_type='volcanoes') }}">{{ icon('flame', 15) }} Volcanoes</a>
+                    <a href="{{ url_for('main.explore_feature', feature_type='wonders') }}">{{ icon('landmark', 15) }} Wonders</a>
+                </div>
+            </details>
+
+            <a href="{{ url_for('main.earth_studio') }}" class="nav-link">{{ icon('atom', 16) }} Earth Systems</a>
+
+            <details class="nav-drop">
+                <summary>{{ icon('book', 16) }} Learn &amp; Play</summary>
+                <div class="nav-drop-panel">
+                    <a href="{{ url_for('main.learn_index') }}">{{ icon('book', 15) }} Mini-Lessons &amp; Labs</a>
+                    <a href="{{ url_for('main.quiz', mode='practice') }}">{{ icon('target', 15) }} Quiz &amp; Practice</a>
+                    <a href="{{ url_for('main.daily_challenge') }}">{{ icon('clock', 15) }} Daily Challenge</a>
+                    <a href="{{ url_for('main.missions') }}">{{ icon('compass', 15) }} Learning Journeys</a>
+                    <hr>
+                    <a href="{{ url_for('main.map_quiz') }}">{{ icon('pin', 15) }} Map Quiz</a>
+                    <a href="{{ url_for('main.fact_match') }}">{{ icon('layers', 15) }} Fact Match</a>
+                    <a href="{{ url_for('main.comparison_quiz') }}">{{ icon('chart', 15) }} Comparisons</a>
+                    <a href="{{ url_for('main.two_truths') }}">{{ icon('search', 15) }} Two Truths &amp; a Lie</a>
                 </div>
             </details>
 
             <details class="nav-drop">
-                <summary>🎮 Learn &amp; Play</summary>
+                <summary>{{ icon('chart', 16) }} Progress</summary>
                 <div class="nav-drop-panel">
-                    <a href="{{ url_for('main.learn_index') }}">📚 Mini-Lessons (/learn)</a>
-                    <a href="{{ url_for('main.quiz') }}">🌱 Quiz &amp; Practice</a>
-                    <a href="{{ url_for('main.daily_challenge') }}">📅 Daily Challenge</a>
-                    <a href="{{ url_for('main.missions') }}">📖 Learning Journeys</a>
-                    <hr>
-                    <a href="{{ url_for('main.map_quiz') }}">📍 Map Quiz</a>
-                    <a href="{{ url_for('main.fact_match') }}">🔗 Fact Match</a>
-                    <a href="{{ url_for('main.comparison_quiz') }}">⚖️ Comparisons</a>
-                    <a href="{{ url_for('main.two_truths') }}">🔍 Two Truths &amp; a Lie</a>
+                    <a href="{{ url_for('main.progress_report') }}">{{ icon('chart', 15) }} Progress Report</a>
+                    <a href="{{ url_for('main.mastery') }}">{{ icon('target', 15) }} Country Mastery</a>
+                    <a href="{{ url_for('main.collection') }}">{{ icon('flag', 15) }} Passport Collection</a>
+                    <a href="{{ url_for('main.region_progress') }}">{{ icon('globe', 15) }} Regions Unlocked</a>
+                    <a href="{{ url_for('main.quiz_history') }}">{{ icon('clock', 15) }} Answer History</a>
+                    <a href="{{ url_for('main.leaderboard') }}">{{ icon('trophy', 15) }} Leaderboard</a>
                 </div>
             </details>
 
-            <details class="nav-drop">
-                <summary>📊 Progress</summary>
-                <div class="nav-drop-panel">
-                    <a href="{{ url_for('main.progress_report') }}">📊 Weekly Report</a>
-                    <a href="{{ url_for('main.mastery') }}">⭐ Country Mastery</a>
-                    <a href="{{ url_for('main.collection') }}">🃏 Card Collection</a>
-                    <a href="{{ url_for('main.region_progress') }}">🗺️ Region Explorer</a>
-                    <a href="{{ url_for('main.quiz_history') }}">📜 Quiz History</a>
-                    <a href="{{ url_for('main.leaderboard') }}">🏆 Leaderboard</a>
-                </div>
-            </details>
-
-            <a href="{{ url_for('main.about') }}" class="nav-link">ℹ️ About</a>
+            <a href="{{ url_for('main.about') }}" class="nav-link">{{ icon('info', 16) }} Sources</a>
 
             <div class="nav-spacer"></div>
 
+            <button type="button" class="theme-cycle-btn" id="theme-cycle-btn" title="Switch theme (Paper Atlas / Deep Ocean Slate / High Contrast)">
+                {% if active_theme == 'dark' %}{{ icon('moon', 14) }} Dark
+                {% elif active_theme == 'high-contrast' %}{{ icon('contrast', 14) }} Contrast
+                {% else %}{{ icon('sun', 14) }} Paper Atlas{% endif %}
+            </button>
+
             {% if current_user %}
-                <details class="nav-drop">
-                    <summary class="nav-user">👤 {{ current_user.safe_display_name }}</summary>
-                    <div class="nav-drop-panel nav-drop-right">
-                        <a href="{{ url_for('main.my_profile') }}">👤 My Profile</a>
-                        <a href="{{ url_for('main.settings') }}">⚙️ Settings &amp; Privacy</a>
-                        <a href="{{ url_for('main.parents_info') }}">👨‍👩‍👧 For Parents</a>
-                        <hr>
-                        <form method="POST" action="{{ url_for('main.logout') }}" class="nav-logout-form">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <button type="submit" class="nav-logout-btn">🚪 Log Out</button>
-                        </form>
-                    </div>
-                </details>
+            <details class="nav-drop">
+                <summary class="nav-user">{{ icon('shield', 15) }} {{ current_user.safe_display_name }}</summary>
+                <div class="nav-drop-panel nav-drop-right">
+                    <a href="{{ url_for('main.my_profile') }}">{{ icon('users', 15) }} My Profile</a>
+                    <a href="{{ url_for('main.settings') }}">{{ icon('settings', 15) }} Settings &amp; Privacy</a>
+                    <a href="{{ url_for('main.parents_info') }}">{{ icon('info', 15) }} For Parents &amp; Educators</a>
+                    <hr>
+                    <form method="POST" action="{{ url_for('main.logout') }}" class="nav-logout-form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="nav-logout-btn">Log Out</button>
+                    </form>
+                </div>
+            </details>
             {% else %}
-                <a href="{{ url_for('main.login') }}" class="nav-link">🔑 Log In</a>
-                <a href="{{ url_for('main.register') }}" class="nav-link nav-cta">🚀 Sign Up</a>
+            <a href="{{ url_for('main.login') }}" class="nav-link">Sign In</a>
+            <a href="{{ url_for('main.register') }}" class="nav-link nav-cta">Create Account</a>
             {% endif %}
         </div>
     </nav>
@@ -97,53 +111,72 @@
     </main>
 
     <footer>
-        <p>
-            GeoQuest &nbsp;·&nbsp; Real data from official public sources &nbsp;·&nbsp;
-            <a href="{{ url_for('main.about') }}">Sources &amp; About</a> &nbsp;·&nbsp;
-            <a href="{{ url_for('main.parents_info') }}">For Parents &amp; Teachers</a>
+        <p>GeoQuest Modern Atlas · Authoritative data from World Bank v2, UNDP HDR, NASA, USGS, NOAA &amp; Natural Earth</p>
+        <p style="margin-top:6px; font-size:0.8rem;">
+            <a href="{{ url_for('main.about') }}">Data Sources</a> ·
+            <a href="{{ url_for('main.parents_info') }}">Privacy &amp; Parents Guide</a> ·
+            <a href="{{ url_for('main.earth_studio') }}">Earth Systems</a> ·
+            <a href="{{ url_for('main.landforms_atlas') }}">Landforms Atlas</a>
         </p>
     </footer>
 
     <script>
-    window.CSRF_TOKEN = (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
-    window.REDUCED_MOTION = {{ 'true' if active_reduced_motion else 'false' }} ||
-        (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    window.csrfFetch = function(url, options) {
-        const opts = Object.assign({}, options || {});
-        const headers = Object.assign({}, opts.headers || {});
-        const method = (opts.method || 'GET').toUpperCase();
-        if (method !== 'GET' && method !== 'HEAD') {
-            headers['X-CSRFToken'] = window.CSRF_TOKEN;
-        }
-        opts.headers = headers;
-        return fetch(url, opts);
-    };
+      window.CSRF_TOKEN = {{ csrf_token() | tojson }};
+      window.REDUCED_MOTION = {{ (active_reduced_motion or false) | tojson }};
+      window.csrfFetch = function(url, options) {
+        options = options || {};
+        options.headers = Object.assign({}, options.headers || {}, {
+          'X-CSRFToken': window.CSRF_TOKEN
+        });
+        return fetch(url, options);
+      };
 
-    // Accessible dropdown closing + mobile toggle
-    (function() {
-        const toggle = document.getElementById('nav-toggle');
-        const menus = document.getElementById('nav-menus');
-        if (toggle && menus) {
-            toggle.addEventListener('click', function() {
-                const open = menus.classList.toggle('open');
-                toggle.setAttribute('aria-expanded', String(open));
-            });
+      // Mobile nav toggle
+      const navToggle = document.getElementById('nav-toggle');
+      const navMenus = document.getElementById('nav-menus');
+      if (navToggle && navMenus) {
+        navToggle.addEventListener('click', () => {
+          const open = navMenus.classList.toggle('open');
+          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+
+      // Close other <details> dropdowns when one opens, and close on Escape/outside click
+      const drops = Array.from(document.querySelectorAll('nav details.nav-drop'));
+      drops.forEach(d => {
+        d.addEventListener('toggle', () => {
+          if (d.open) drops.forEach(o => { if (o !== d) o.open = false; });
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('nav')) drops.forEach(d => d.open = false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          drops.forEach(d => d.open = false);
+          if (navMenus) { navMenus.classList.remove('open'); }
+          if (navToggle) { navToggle.setAttribute('aria-expanded', 'false'); }
         }
-        document.addEventListener('click', function(e) {
-            document.querySelectorAll('details.nav-drop[open]').forEach(function(d) {
-                if (!d.contains(e.target)) d.removeAttribute('open');
-            });
+      });
+
+      // 1-click Theme Cycler (Paper Atlas -> Deep Ocean Slate -> High Contrast)
+      const themeBtn = document.getElementById('theme-cycle-btn');
+      if (themeBtn) {
+        const ORDER = ['light', 'dark', 'high-contrast'];
+        const LABELS = { 'light': 'Paper Atlas', 'dark': 'Dark', 'high-contrast': 'Contrast' };
+        themeBtn.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme') || 'light';
+          const next = ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];
+          document.documentElement.setAttribute('data-theme', next);
+          themeBtn.textContent = LABELS[next];
+          window.csrfFetch('/preferences', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ theme_pref: next })
+          }).catch(() => {});
         });
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                document.querySelectorAll('details.nav-drop[open]').forEach(function(d) {
-                    d.removeAttribute('open');
-                });
-            }
-        });
-    })();
+      }
     </script>
-
     {% block scripts_extra %}{% endblock %}
 </body>
 </html>

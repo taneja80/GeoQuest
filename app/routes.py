@@ -16,7 +16,7 @@ from flask import (
     url_for,
 )
 
-from . import game_logic, geo_shapes
+from . import data_updater, earth_content, game_logic, geo_shapes
 from .learn_content import LEARN_TOPICS, get_topic
 from .models import (
     ActiveChallenge,
@@ -27,6 +27,7 @@ from .models import (
     DataSourceMeta,
     Desert,
     Forest,
+    Landform,
     MissionProgress,
     Mountain,
     Ocean,
@@ -122,7 +123,7 @@ def _reset_round_session():
 @main_bp.app_context_processor
 def inject_globals():
     user = get_current_user()
-    theme = user.theme_pref if user else session.get('theme_pref', 'dark')
+    theme = user.theme_pref if user else session.get('theme_pref', 'light')
     reduced_motion = user.reduced_motion if user else session.get('reduced_motion', False)
     reading_level = _active_reading_level(user)
     return {
@@ -144,11 +145,11 @@ def index():
         Country.query
         .filter((Country.flag_url_svg.isnot(None)) | (Country.flag_url_png.isnot(None)))
         .order_by(db.func.random())
-        .limit(3)
+        .limit(4)
         .all()
     )
-    if len(random_countries) < 3:
-        random_countries = Country.query.order_by(db.func.random()).limit(3).all()
+    if len(random_countries) < 4:
+        random_countries = Country.query.order_by(db.func.random()).limit(4).all()
     country_count = Country.query.count()
     return render_template(
         'index.html',
@@ -162,15 +163,38 @@ def index():
 def list_countries():
     page = request.args.get('page', 1, type=int)
     search_term = request.args.get('search', '').strip()
+    active_continent = request.args.get('continent', '').strip()
     query = Country.query
     if search_term:
         query = query.filter(Country.name.ilike(f'%{search_term}%'))
+    if active_continent:
+        query = query.filter(Country.continent_name == active_continent)
     countries_pagination = query.order_by(Country.name).paginate(page=page, per_page=20, error_out=False)
+    continents = Continent.query.order_by(Continent.name).all()
     return render_template(
         'countries.html',
         countries_pagination=countries_pagination,
         search_term=search_term,
+        active_continent=active_continent,
+        continents=continents,
     )
+
+
+def _resolve_regional_profile(continent_name=None, subregion=None):
+    if not continent_name:
+        return None
+    reg_data = data_updater.load_verified_regions() or {}
+    subregions = reg_data.get('subregions', {})
+    continents = reg_data.get('continents', {})
+    if subregion and subregion in subregions:
+        profile = dict(subregions[subregion])
+        profile['scope_label'] = subregion
+        return profile
+    if continent_name in continents:
+        profile = dict(continents[continent_name])
+        profile['scope_label'] = continent_name
+        return profile
+    return None
 
 
 @main_bp.route('/country/<name>')
@@ -182,6 +206,7 @@ def country_detail(name):
     wb_meta = DataSourceMeta.query.filter_by(source_key='world_bank').first()
     hdi_meta = DataSourceMeta.query.filter_by(source_key='undp_hdi').first()
     rc_meta = DataSourceMeta.query.filter_by(source_key='countries_dataset').first()
+    regional_profile = _resolve_regional_profile(country.continent_name, country.subregion)
     return render_template(
         'country_detail.html',
         country=country,
@@ -189,6 +214,7 @@ def country_detail(name):
         wb_meta=wb_meta,
         hdi_meta=hdi_meta,
         rc_meta=rc_meta,
+        regional_profile=regional_profile,
     )
 
 
@@ -202,10 +228,12 @@ def list_continents():
 def continent_detail(name):
     continent = Continent.query.filter_by(name=name).first_or_404()
     countries_in_continent = Country.query.filter_by(continent_name=name).order_by(Country.name).all()
+    regional_profile = _resolve_regional_profile(continent.name)
     return render_template(
         'continent_detail.html',
         continent=continent,
         countries=countries_in_continent,
+        regional_profile=regional_profile,
     )
 
 
@@ -222,21 +250,65 @@ def get_model_by_name(model_name_singular):
     return model_map.get(model_name_singular.lower())
 
 
+_LANDFORM_ROUTE_CATS = {
+    'islands': 'island',
+    'island': 'island',
+    'lagoons': 'lagoon',
+    'lagoon': 'lagoon',
+    'straits': 'strait',
+    'strait': 'strait',
+    'deltas': 'delta',
+    'delta': 'delta',
+    'fjords': 'fjord',
+    'fjord': 'fjord',
+    'plateaus': 'plateau_canyon',
+}
+
+
 @main_bp.route('/explore/<feature_type>')
 def explore_feature(feature_type):
+    ft_lower = feature_type.lower()
     items = []
-    if feature_type.endswith('oes'):
-        singular_name = feature_type[:-2]
-    elif feature_type.endswith('s'):
-        singular_name = feature_type[:-1]
+    if ft_lower in _LANDFORM_ROUTE_CATS:
+        cat = _LANDFORM_ROUTE_CATS[ft_lower]
+        items = Landform.query.filter_by(category=cat).order_by(Landform.name).all()
     else:
-        singular_name = feature_type
-    model_cls = get_model_by_name(singular_name)
-    if model_cls:
-        items = model_cls.query.order_by(model_cls.name).all()
-    else:
-        current_app.logger.warning('No model found for feature type: %s', feature_type)
+        if ft_lower.endswith('oes'):
+            singular_name = ft_lower[:-2]
+        elif ft_lower.endswith('s'):
+            singular_name = ft_lower[:-1]
+        else:
+            singular_name = ft_lower
+        model_cls = get_model_by_name(singular_name)
+        if model_cls:
+            items = model_cls.query.order_by(model_cls.name).all()
+        else:
+            current_app.logger.warning('No model found for feature type: %s', feature_type)
     return render_template('explore.html', items=items, feature_type=feature_type.capitalize())
+
+
+@main_bp.route('/earth')
+def earth_studio():
+    return render_template(
+        'earth.html',
+        layers=earth_content.EARTH_LAYERS,
+        geodynamo=earth_content.GEODYNAMO_FACTS,
+        atmosphere=earth_content.ATMOSPHERE_LAYERS,
+        gases=earth_content.ATMOSPHERE_GASES,
+        boundaries=earth_content.TECTONIC_BOUNDARIES,
+        sources=earth_content.EARTH_SOURCES,
+        last_reviewed=earth_content.EARTH_LAST_REVIEWED,
+    )
+
+
+@main_bp.route('/landforms')
+def landforms_atlas():
+    examples = Landform.query.order_by(Landform.category, Landform.name).all()
+    return render_template(
+        'landforms.html',
+        guide=earth_content.LANDFORM_GUIDE,
+        examples=examples,
+    )
 
 
 @main_bp.route('/map')
@@ -727,6 +799,8 @@ def quiz(mode='practice'):
         'question': question_data['question_text'],
         'image_url': question_data.get('image_url'),
         'image_alt': question_data.get('image_alt', 'Geography quiz visual clue'),
+        'diagram_key': question_data.get('diagram_key'),
+        'diagram_caption': question_data.get('diagram_caption'),
         'options': question_data['options'],
         'question_type': question_data.get('type', ''),
         'question_type_label': game_logic.QUESTION_TYPE_LABELS.get(question_data.get('type', ''), ''),
@@ -1456,6 +1530,73 @@ def api_country_geojson(cca3):
     if not feat:
         return jsonify({'error': 'Polygon not found'}), 404
     return jsonify(feat)
+
+
+@main_bp.route('/api/features')
+def api_features():
+    """Return verified physical features and landforms as a GeoJSON FeatureCollection."""
+    raw_types = request.args.get('type', '').strip().lower()
+    requested = {t.strip() for t in raw_types.split(',') if t.strip()} if raw_types else None
+
+    def _want(key):
+        return requested is None or key in requested
+
+    features = []
+
+    def _add(rows, category, metric_fn=None, subtitle_fn=None, diagram_key=None):
+        for r in rows:
+            if r.latitude is None or r.longitude is None:
+                continue
+            features.append({
+                'type': 'Feature',
+                'geometry': {
+                    'type': 'Point',
+                    'coordinates': [float(r.longitude), float(r.latitude)],
+                },
+                'properties': {
+                    'name': r.name,
+                    'category': category,
+                    'subtitle': subtitle_fn(r) if subtitle_fn else getattr(r, 'location', '') or '',
+                    'metric': metric_fn(r) if metric_fn else '',
+                    'description': getattr(r, 'formation_summary', None) or getattr(r, 'description', '') or '',
+                    'source': getattr(r, 'data_source', '') or '',
+                    'as_of': getattr(r, 'as_of', '') or '',
+                    'diagram_key': diagram_key or getattr(r, 'diagram_key', '') or '',
+                },
+            })
+
+    if _want('oceans'):
+        _add(Ocean.query.all(), 'oceans', lambda o: f'Avg {o.avg_depth_m:,} m deep' if o.avg_depth_m else '')
+    if _want('mountains'):
+        _add(Mountain.query.all(), 'mountains', lambda m: f'{m.elevation_m:,} m' if m.elevation_m else '')
+    if _want('rivers'):
+        _add(River.query.all(), 'rivers', lambda rv: f'{rv.length_km:,} km' if rv.length_km else '')
+    if _want('deserts'):
+        _add(Desert.query.all(), 'deserts', lambda d: f'{d.area_sq_km:,.0f} km²' if d.area_sq_km else '')
+    if _want('forests'):
+        _add(Forest.query.all(), 'forests', lambda f: f'{f.area_sq_km:,.0f} km²' if f.area_sq_km else '')
+    if _want('volcanoes'):
+        _add(Volcano.query.all(), 'volcanoes', lambda v: f'{v.elevation_m:,} m · {v.status or ""}'.strip(' ·') if v.elevation_m else (v.status or ''))
+    if _want('wonders'):
+        _add(Wonder.query.all(), 'wonders', lambda w: w.year_built or '')
+
+    landform_filters = {'islands': 'island', 'lagoons': 'lagoon', 'straits': 'strait', 'deltas': 'delta', 'fjords': 'fjord', 'plateaus': 'plateau_canyon'}
+    if _want('landforms'):
+        _add(
+            Landform.query.all(),
+            'landforms',
+            lambda lf: f'{lf.metric_label}: {lf.metric_value:,.0f} {lf.metric_unit or ""}'.strip() if lf.metric_value else '',
+        )
+    else:
+        for req_key, db_cat in landform_filters.items():
+            if _want(req_key):
+                _add(
+                    Landform.query.filter_by(category=db_cat).all(),
+                    req_key,
+                    lambda lf: f'{lf.metric_label}: {lf.metric_value:,.0f} {lf.metric_unit or ""}'.strip() if lf.metric_value else '',
+                )
+
+    return jsonify({'type': 'FeatureCollection', 'features': features})
 
 
 @main_bp.app_errorhandler(404)

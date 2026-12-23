@@ -1,0 +1,329 @@
+{# Reusable textbook-grade inline SVG diagrams (theme-aware via CSS variables).
+   Pass show_labels=False for quiz mode so diagram names do not give away answers! #}
+{% macro render_diagram(key, show_labels=True, cls='') -%}
+<svg class="gq-diagram {{ cls }}" viewBox="0 0 360 210" role="img"
+     aria-label="{{ key.replace('_', ' ').title() }} diagram" xmlns="http://www.w3.org/2000/svg">
+  {%- if key == 'lagoon_atoll' -%}
+    <rect width="360" height="210" rx="10" fill="var(--diag-sky, rgba(56,189,248,0.08))"/>
+    <!-- Deep ocean -->
+    <rect x="0" y="96" width="360" height="114" fill="var(--diag-water-deep, #134e6f)" opacity="0.92"/>
+    <!-- Shallow turquoise lagoon -->
+    <path d="M88 96 Q180 132 272 96 Z" fill="var(--diag-water-shallow, #38bdf8)" opacity="0.72"/>
+    <!-- Subsiding volcanic base -->
+    <path d="M118 210 L146 130 L180 116 L214 130 L242 210 Z" fill="#64748b"/>
+    <path d="M148 130 Q180 142 212 130 L226 168 L134 168 Z" fill="#d6c7a9"/>
+    <!-- Coral reef rims -->
+    <path d="M76 99 Q86 80 100 94 L112 136 L76 146 Z" fill="#e07a5f"/>
+    <path d="M260 94 Q274 80 284 99 L284 146 L248 136 Z" fill="#e07a5f"/>
+    <ellipse cx="90" cy="89" rx="14" ry="4" fill="#e9d8a6"/>
+    <ellipse cx="270" cy="89" rx="14" ry="4" fill="#e9d8a6"/>
+    <!-- Tiny palms -->
+    <path d="M90 86 L92 73 M92 73 Q85 70 83 76 M92 73 Q98 69 101 75" stroke="#2a9d8f" stroke-width="2" fill="none"/>
+    <path d="M270 86 L268 73 M268 73 Q261 70 259 76 M268 73 Q274 69 277 75" stroke="#2a9d8f" stroke-width="2" fill="none"/>
+    <!-- Water ripples -->
+    <path d="M15 104 Q32 100 50 104" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>
+    <path d="M308 104 Q326 100 344 104" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>
+    {% if show_labels %}
+      <text x="180" y="30" text-anchor="middle" class="diag-title">Lagoon &amp; Coral Atoll</text>
+      <text x="180" y="66" text-anchor="middle" class="diag-label">Shallow Central Lagoon</text>
+      <line x1="180" y1="71" x2="180" y2="104" stroke="var(--text)" stroke-width="1.1" stroke-dasharray="3,2"/>
+      <text x="58" y="64" text-anchor="middle" class="diag-label">Coral Rim</text>
+      <line x1="72" y1="70" x2="86" y2="88" stroke="var(--text)" stroke-width="1.1"/>
+      <text x="180" y="182" text-anchor="middle" class="diag-label-light">Subsided Volcanic Cone</text>
+    {% else %}
+      <text x="180" y="30" text-anchor="middle" class="diag-label">Cross-Section: Ring Reef &amp; Sheltered Water</text>
+    {% endif %}
+
+  {%- elif key == 'island_archipelago' -%}
+    <rect width="360" height="210" rx="10" fill="var(--diag-sky, rgba(56,189,248,0.08))"/>
+    <rect x="0" y="112" width="360" height="98" fill="var(--diag-water-deep, #134e6f)" opacity="0.92"/>
+    <!-- Seafloor subduction trench + volcanic arc chain -->
+    <path d="M0 164 L80 166 L108 190 L138 164 L360 160 L360 210 L0 210 Z" fill="#475569"/>
+    <!-- Three volcanic islands in an arc -->
+    <path d="M138 164 L168 92 L182 88 L202 164 Z" fill="#6b7280"/>
+    <path d="M158 112 L168 92 L182 88 L188 112 Z" fill="#2a9d8f"/>
+    <path d="M208 162 L232 98 L244 96 L262 162 Z" fill="#6b7280"/>
+    <path d="M224 113 L232 98 L244 96 L250 113 Z" fill="#2a9d8f"/>
+    <path d="M272 160 L296 76 L310 74 L334 160 Z" fill="#6b7280"/>
+    <path d="M286 112 L296 76 L310 74 L320 112 Z" fill="#2a9d8f"/>
+    <!-- Magma plume -->
+    <path d="M174 208 Q172 145 174 96" stroke="#f97316" stroke-width="4" stroke-dasharray="6,4" fill="none" opacity="0.85"/>
+    <path d="M238 208 Q236 145 238 102" stroke="#f97316" stroke-width="3.5" stroke-dasharray="6,4" fill="none" opacity="0.85"/>
+    <path d="M303 208 Q301 135 303 82" stroke="#f97316" stroke-width="4" stroke-dasharray="6,4" fill="none" opacity="0.85"/>
+    <!-- Wave crests -->
+    <path d="M16 112 Q30 107 44 112 T72 112 T100 112" stroke="#38bdf8" stroke-width="2" fill="none"/>
+    {% if show_labels %}
+      <text x="180" y="28" text-anchor="middle" class="diag-title">Volcanic Island Arc / Archipelago</text>
+      <text x="68" y="96" text-anchor="middle" class="diag-label">Ocean Trench</text>
+      <line x1="80" y1="102" x2="108" y2="180" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="242" y="54" text-anchor="middle" class="diag-label">Chain of Islands</text>
+      <text x="240" y="198" text-anchor="middle" class="diag-label-light">Magma Rising from Subduction</text>
+    {% else %}
+      <text x="180" y="28" text-anchor="middle" class="diag-label">Cross-Section: Chain of Peaks Above Sea Level</text>
+    {% endif %}
+
+  {%- elif key == 'peninsula_isthmus' -%}
+    <rect width="360" height="210" rx="10" fill="var(--diag-water-deep, #134e6f)"/>
+    <!-- Left half: Peninsula -->
+    <path d="M0 44 L86 44 Q138 48 134 108 Q132 160 88 164 Q58 162 56 122 L56 88 L0 88 Z" fill="#52796f"/>
+    <path d="M0 44 L86 44 Q138 48 134 108 Q132 160 88 164 Q58 162 56 122 L56 88 L0 88 Z" fill="none" stroke="#e9d8a6" stroke-width="3"/>
+    <!-- Divider -->
+    <line x1="180" y1="36" x2="180" y2="196" stroke="#ffffff" stroke-opacity="0.25" stroke-dasharray="4,4"/>
+    <!-- Right half: Isthmus -->
+    <path d="M180 42 L360 42 L360 88 Q296 92 288 106 Q296 122 360 124 L360 176 L180 176 L180 124 Q248 122 256 106 Q248 92 180 88 Z" fill="#84a98c"/>
+    <path d="M180 88 Q248 92 256 106 Q248 122 180 124" fill="none" stroke="#e9d8a6" stroke-width="2.5"/>
+    <path d="M360 88 Q296 92 288 106 Q296 122 360 124" fill="none" stroke="#e9d8a6" stroke-width="2.5"/>
+    {% if show_labels %}
+      <text x="90" y="24" text-anchor="middle" class="diag-title-light">Peninsula</text>
+      <text x="96" y="108" text-anchor="middle" class="diag-label-light">Water on</text>
+      <text x="96" y="122" text-anchor="middle" class="diag-label-light">3 sides</text>
+      <text x="270" y="24" text-anchor="middle" class="diag-title-light">Isthmus</text>
+      <text x="272" y="109" text-anchor="middle" class="diag-label-light">Land Bridge</text>
+      <text x="272" y="196" text-anchor="middle" class="diag-label-light">Joins 2 landmasses</text>
+    {% else %}
+      <text x="90" y="24" text-anchor="middle" class="diag-label-light">Top-Down View A</text>
+      <text x="270" y="24" text-anchor="middle" class="diag-label-light">Top-Down View B</text>
+    {% endif %}
+
+  {%- elif key == 'strait_channel' -%}
+    <rect width="360" height="210" rx="10" fill="var(--diag-water-deep, #134e6f)"/>
+    <!-- Two large landmasses flanking a narrow strait -->
+    <path d="M0 0 L360 0 L360 66 Q268 78 216 86 Q180 92 146 84 Q92 70 0 60 Z" fill="#6b8e78" stroke="#e9d8a6" stroke-width="3"/>
+    <path d="M0 156 Q96 146 148 134 Q182 126 216 134 Q270 146 360 158 L360 210 L0 210 Z" fill="#6b8e78" stroke="#e9d8a6" stroke-width="3"/>
+    <!-- Current / shipping arrow -->
+    <path d="M28 110 L328 110" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="10,6"/>
+    <polygon points="334,110 322,103 322,117" fill="#7dd3fc"/>
+    <polygon points="22,110 34,103 34,117" fill="#7dd3fc"/>
+    <!-- Small ship silhouette -->
+    <path d="M168 106 L192 106 L188 113 L172 113 Z" fill="#ffffff"/>
+    <rect x="176" y="100" width="8" height="6" fill="#f59e0b"/>
+    {% if show_labels %}
+      <text x="180" y="36" text-anchor="middle" class="diag-title-light">Strait / Channel</text>
+      <text x="180" y="178" text-anchor="middle" class="diag-label-light">Narrow Waterway Joining Two Larger Seas</text>
+      <text x="58" y="96" text-anchor="middle" class="diag-label-light">Sea A</text>
+      <text x="302" y="96" text-anchor="middle" class="diag-label-light">Sea B</text>
+    {% else %}
+      <text x="180" y="36" text-anchor="middle" class="diag-label-light">Top-Down Maritime Corridor</text>
+    {% endif %}
+
+  {%- elif key == 'delta_estuary' -%}
+    <rect width="360" height="210" rx="10" fill="var(--diag-water-deep, #134e6f)"/>
+    <!-- Land coast on left -->
+    <path d="M0 0 L150 0 L124 58 L142 105 L118 158 L144 210 L0 210 Z" fill="#52796f"/>
+    <!-- Sediment fan (delta) -->
+    <path d="M126 74 Q212 66 250 105 Q214 148 124 142 Z" fill="#d4a373"/>
+    <path d="M132 84 Q198 84 228 105 Q196 128 130 128 Z" fill="#6b9e78"/>
+    <!-- Main river & distributary branches -->
+    <path d="M0 106 L132 106" stroke="#38bdf8" stroke-width="14" fill="none"/>
+    <path d="M122 106 Q178 90 258 72" stroke="#38bdf8" stroke-width="5" fill="none"/>
+    <path d="M126 106 Q190 106 270 106" stroke="#38bdf8" stroke-width="6" fill="none"/>
+    <path d="M122 106 Q178 122 254 144" stroke="#38bdf8" stroke-width="5" fill="none"/>
+    {% if show_labels %}
+      <text x="180" y="26" text-anchor="middle" class="diag-title-light">River Delta</text>
+      <text x="56" y="92" text-anchor="middle" class="diag-label-light">River</text>
+      <text x="292" y="109" text-anchor="middle" class="diag-label-light">Open Sea</text>
+      <text x="200" y="182" text-anchor="middle" class="diag-label-light">Deposited Silt &amp; Distributaries</text>
+    {% else %}
+      <text x="180" y="26" text-anchor="middle" class="diag-label-light">Top-Down River Mouth Deposit</text>
+    {% endif %}
+
+  {%- elif key == 'fjord' -%}
+    <rect width="360" height="210" rx="10" fill="var(--diag-sky, rgba(56,189,248,0.08))"/>
+    <!-- Deep U-shaped carved canyon walls -->
+    <path d="M0 24 L92 30 L118 166 Q180 184 242 166 L268 30 L360 24 L360 210 L0 210 Z" fill="#64748b"/>
+    <!-- Snow caps -->
+    <path d="M0 24 L92 30 L80 48 L0 44 Z" fill="#e2e8f0"/>
+    <path d="M268 30 L360 24 L360 44 L280 48 Z" fill="#e2e8f0"/>
+    <!-- Flooded deep sea water inside U-valley -->
+    <path d="M104 98 L256 98 L242 166 Q180 184 118 166 Z" fill="var(--diag-water-deep, #134e6f)"/>
+    <line x1="104" y1="98" x2="256" y2="98" stroke="#7dd3fc" stroke-width="2"/>
+    <!-- Waterfall streak -->
+    <path d="M96 42 L106 98" stroke="#bae6fd" stroke-width="3" fill="none"/>
+    {% if show_labels %}
+      <text x="180" y="26" text-anchor="middle" class="diag-title">Fjord (U-Shaped Valley)</text>
+      <text x="180" y="138" text-anchor="middle" class="diag-label-light">Flooded by Sea</text>
+      <text x="50" y="112" text-anchor="middle" class="diag-label-light">Steep Cliff</text>
+      <text x="180" y="198" text-anchor="middle" class="diag-label-light">Carved by Ancient Glacier</text>
+    {% else %}
+      <text x="180" y="26" text-anchor="middle" class="diag-label">Cross-Section: Deep Flooded U-Valley</text>
+    {% endif %}
+
+  {%- elif key == 'plateau_canyon' -%}
+    <rect width="360" height="210" rx="10" fill="var(--diag-sky, rgba(56,189,248,0.08))"/>
+    <!-- Layered sedimentary plateau with deep canyon cut -->
+    <path d="M0 64 L132 64 L158 148 L202 148 L228 64 L360 64 L360 210 L0 210 Z" fill="#c27c54"/>
+    <path d="M0 92 L140 92 L146 112 L0 112 Z" fill="#a45c3a"/>
+    <path d="M220 92 L360 92 L360 112 L214 112 Z" fill="#a45c3a"/>
+    <path d="M0 132 L153 132 L158 148 L0 148 Z" fill="#7c4a32"/>
+    <path d="M207 132 L360 132 L360 148 L202 148 Z" fill="#7c4a32"/>
+    <path d="M0 168 L360 168 L360 210 L0 210 Z" fill="#5b3a2e"/>
+    <!-- River cutting at bottom of canyon -->
+    <rect x="158" y="144" width="44" height="10" rx="3" fill="#38bdf8"/>
+    {% if show_labels %}
+      <text x="180" y="28" text-anchor="middle" class="diag-title">Plateau &amp; Canyon</text>
+      <text x="68" y="54" text-anchor="middle" class="diag-label">Flat Plateau</text>
+      <text x="292" y="54" text-anchor="middle" class="diag-label">Rock Layers</text>
+      <text x="180" y="132" text-anchor="middle" class="diag-label">River</text>
+      <text x="180" y="194" text-anchor="middle" class="diag-label-light">Water Erosion Over Millions of Years</text>
+    {% else %}
+      <text x="180" y="28" text-anchor="middle" class="diag-label">Cross-Section: Uplifted Flatland &amp; Cut Gorge</text>
+    {% endif %}
+
+  {%- elif key == 'rain_shadow' -%}
+    <rect width="360" height="210" rx="10" fill="var(--diag-sky, rgba(56,189,248,0.08))"/>
+    <!-- Ocean left, mountain center, arid desert right -->
+    <rect x="0" y="152" width="110" height="58" fill="#1d6f96"/>
+    <path d="M98 152 L192 52 L286 156 L360 156 L360 210 L98 210 Z" fill="#64748b"/>
+    <path d="M98 152 L192 52 L192 156 L98 156 Z" fill="#4d7c60"/>
+    <path d="M192 156 L360 156 L360 210 L192 210 Z" fill="#d4a373"/>
+    <polygon points="172,73 192,52 212,73" fill="#f1f5f9"/>
+    <!-- Moist clouds & rain on windward left -->
+    <path d="M40 120 Q85 112 128 78" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-dasharray="5,4"/>
+    <circle cx="118" cy="64" r="14" fill="#94a3b8"/>
+    <circle cx="136" cy="60" r="17" fill="#94a3b8"/>
+    <circle cx="154" cy="66" r="12" fill="#94a3b8"/>
+    <path d="M122 82 L117 104 M136 80 L131 108 M150 82 L145 104" stroke="#38bdf8" stroke-width="2"/>
+    <!-- Dry sinking arrow right -->
+    <path d="M214 68 Q260 76 298 128" stroke="#f59e0b" stroke-width="2.5" fill="none" stroke-dasharray="5,4"/>
+    <polygon points="304,134 292,130 301,121" fill="#f59e0b"/>
+    {% if show_labels %}
+      <text x="180" y="26" text-anchor="middle" class="diag-title">Orographic Rain Shadow</text>
+      <text x="52" y="182" text-anchor="middle" class="diag-label-light">Ocean</text>
+      <text x="136" y="190" text-anchor="middle" class="diag-label-light">Windward (Wet)</text>
+      <text x="282" y="190" text-anchor="middle" class="diag-label-light">Leeward (Dry)</text>
+    {% else %}
+      <text x="180" y="26" text-anchor="middle" class="diag-label">Cross-Section: Moist Air Rising Over Range</text>
+    {% endif %}
+
+  {%- elif key == 'lat_lng_grid' -%}
+    <rect width="360" height="210" rx="10" fill="var(--diag-sky, rgba(56,189,248,0.08))"/>
+    <circle cx="180" cy="108" r="78" fill="#134e6f" stroke="var(--primary, #38bdf8)" stroke-width="2"/>
+    <!-- Latitude parallels -->
+    <line x1="102" y1="108" x2="258" y2="108" stroke="#f59e0b" stroke-width="2.4"/>
+    <path d="M110 78 Q180 86 250 78" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4,3" fill="none"/>
+    <path d="M110 138 Q180 130 250 138" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4,3" fill="none"/>
+    <path d="M138 46 Q180 54 222 46" stroke="#7dd3fc" stroke-width="1.3" stroke-dasharray="3,3" fill="none"/>
+    <path d="M138 170 Q180 162 222 170" stroke="#7dd3fc" stroke-width="1.3" stroke-dasharray="3,3" fill="none"/>
+    <!-- Longitude meridians -->
+    <line x1="180" y1="30" x2="180" y2="186" stroke="#f87171" stroke-width="2"/>
+    <ellipse cx="180" cy="108" rx="34" ry="78" stroke="#e2e8f0" stroke-opacity="0.45" stroke-width="1.1" fill="none"/>
+    <ellipse cx="180" cy="108" rx="60" ry="78" stroke="#e2e8f0" stroke-opacity="0.35" stroke-width="1.1" fill="none"/>
+    {% if show_labels %}
+      <text x="64" y="50" text-anchor="end" class="diag-label">Arctic 66.6°N</text>
+      <text x="98" y="82" text-anchor="end" class="diag-label">Cancer 23.4°N</text>
+      <text x="94" y="112" text-anchor="end" class="diag-label">Equator 0°</text>
+      <text x="98" y="142" text-anchor="end" class="diag-label">Capricorn 23.4°S</text>
+      <text x="266" y="42" text-anchor="start" class="diag-label">Prime Meridian 0°</text>
+      <line x1="182" y1="38" x2="262" y2="38" stroke="#f87171" stroke-width="1.1"/>
+      <text x="180" y="200" text-anchor="middle" class="diag-label">15° Longitude = 1 Hour Solar Time</text>
+    {% endif %}
+
+  {%- elif key == 'earth_interior' -%}
+    <rect width="360" height="210" rx="10" fill="var(--diag-space, #0b1220)"/>
+    <!-- Concentric interior wedge -->
+    <circle cx="152" cy="108" r="82" fill="#9a3412" stroke="#64748b" stroke-width="5"/>
+    <circle cx="152" cy="108" r="62" fill="#ea580c"/>
+    <circle cx="152" cy="108" r="42" fill="#f59e0b"/>
+    <circle cx="152" cy="108" r="19" fill="#fef08a"/>
+    <!-- Cutaway highlight triangle -->
+    <path d="M152 108 L152 26 A82 82 0 0 1 234 108 Z" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.7"/>
+    {% if show_labels %}
+      <line x1="208" y1="44" x2="246" y2="44" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="252" y="48" class="diag-label-light">Crust (5–70 km)</text>
+      <line x1="210" y1="76" x2="246" y2="76" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="252" y="80" class="diag-label-light">Mantle (~2,900 km)</text>
+      <line x1="191" y1="108" x2="246" y2="108" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="252" y="112" class="diag-label-light">Outer Core (Liquid)</text>
+      <line x1="166" y1="118" x2="246" y2="142" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="252" y="146" class="diag-label-light">Inner Core (Solid)</text>
+      <text x="152" y="202" text-anchor="middle" class="diag-label-light">~6,371 km to center</text>
+    {% endif %}
+
+  {%- elif key == 'geodynamo' -%}
+    <rect width="360" height="210" rx="10" fill="var(--diag-space, #0b1220)"/>
+    <!-- Solar wind incoming left -->
+    <path d="M12 68 Q46 72 78 92" stroke="#fbbf24" stroke-width="2" fill="none"/>
+    <path d="M12 108 L64 108" stroke="#fbbf24" stroke-width="2" fill="none"/>
+    <path d="M12 148 Q46 144 78 124" stroke="#fbbf24" stroke-width="2" fill="none"/>
+    <!-- Magnetosphere field lines -->
+    <path d="M180 62 C110 22, 76 194, 180 154" stroke="#38bdf8" stroke-width="1.8" fill="none"/>
+    <path d="M180 62 C250 22, 310 194, 180 154" stroke="#38bdf8" stroke-width="1.8" fill="none"/>
+    <path d="M180 66 C128 50, 108 166, 180 150" stroke="#7dd3fc" stroke-width="1.2" fill="none" stroke-dasharray="4,3"/>
+    <path d="M180 66 C232 50, 260 166, 180 150" stroke="#7dd3fc" stroke-width="1.2" fill="none" stroke-dasharray="4,3"/>
+    <!-- Planet + outer core -->
+    <circle cx="180" cy="108" r="38" fill="#1e3a5f" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="180" cy="108" r="21" fill="#f59e0b"/>
+    <circle cx="180" cy="108" r="9" fill="#fef08a"/>
+    <!-- Spin axis (geographic) vs magnetic pole -->
+    <line x1="180" y1="36" x2="180" y2="180" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="4,3"/>
+    <line x1="168" y1="42" x2="192" y2="174" stroke="#38bdf8" stroke-width="1.6"/>
+    {% if show_labels %}
+      <text x="44" y="54" text-anchor="middle" class="diag-label-light">Solar Wind</text>
+      <text x="278" y="42" text-anchor="middle" class="diag-label-light">Magnetosphere</text>
+      <text x="180" y="24" text-anchor="middle" class="diag-label-light">Geographic vs. Magnetic Axis</text>
+      <text x="278" y="182" text-anchor="middle" class="diag-label-light">Convection + Spin</text>
+      <text x="278" y="195" text-anchor="middle" class="diag-label-light">= Geodynamo</text>
+    {% endif %}
+
+  {%- elif key == 'plate_boundaries' -%}
+    <rect width="360" height="210" rx="10" fill="var(--diag-sky, rgba(56,189,248,0.08))"/>
+    <!-- Panel 1: Divergent -->
+    <g transform="translate(8,28)">
+      <rect width="108" height="148" rx="6" fill="rgba(15,23,42,0.12)"/>
+      <rect x="4" y="74" width="44" height="32" fill="#64748b"/>
+      <rect x="60" y="74" width="44" height="32" fill="#64748b"/>
+      <polygon points="48,106 54,68 60,106" fill="#f97316"/>
+      <path d="M18 64 L36 64 M18 64 L24 59 M90 64 L72 64 M90 64 L84 59" stroke="#38bdf8" stroke-width="2" fill="none"/>
+      {% if show_labels %}<text x="54" y="132" text-anchor="middle" class="diag-label">Divergent</text>{% endif %}
+    </g>
+    <!-- Panel 2: Convergent -->
+    <g transform="translate(126,28)">
+      <rect width="108" height="148" rx="6" fill="rgba(15,23,42,0.12)"/>
+      <path d="M4 76 L50 76 L72 114 L56 114 L38 88 L4 88 Z" fill="#475569"/>
+      <rect x="52" y="64" width="52" height="36" fill="#64748b"/>
+      <polygon points="68,64 78,40 88,64" fill="#9a3412"/>
+      <path d="M18 60 L38 60 M32 55 L38 60 L32 65" stroke="#f59e0b" stroke-width="2" fill="none"/>
+      {% if show_labels %}<text x="54" y="132" text-anchor="middle" class="diag-label">Convergent</text>{% endif %}
+    </g>
+    <!-- Panel 3: Transform -->
+    <g transform="translate(244,28)">
+      <rect width="108" height="148" rx="6" fill="rgba(15,23,42,0.12)"/>
+      <rect x="8" y="42" width="42" height="72" fill="#64748b"/>
+      <rect x="58" y="42" width="42" height="72" fill="#475569"/>
+      <line x1="54" y1="36" x2="54" y2="118" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,3"/>
+      <path d="M30 94 L30 58 M25 65 L30 58 L35 65" stroke="#e2e8f0" stroke-width="2" fill="none"/>
+      <path d="M78 58 L78 94 M73 87 L78 94 L83 87" stroke="#e2e8f0" stroke-width="2" fill="none"/>
+      {% if show_labels %}<text x="54" y="132" text-anchor="middle" class="diag-label">Transform</text>{% endif %}
+    </g>
+    {% if show_labels %}
+      <text x="180" y="18" text-anchor="middle" class="diag-title">Tectonic Plate Boundaries</text>
+      <text x="180" y="198" text-anchor="middle" class="diag-label">Slow motion (~2–10 cm/yr) drives earthquakes &amp; volcanoes</text>
+    {% endif %}
+
+  {%- elif key == 'atmosphere_layers' -%}
+    <rect width="360" height="210" rx="10" fill="#0b1220"/>
+    <!-- 5 concentric atmosphere bands -->
+    <rect x="16" y="12" width="328" height="32" rx="4" fill="#1e293b"/>
+    <rect x="16" y="46" width="328" height="34" rx="4" fill="#1e3a5f"/>
+    <rect x="16" y="82" width="328" height="34" rx="4" fill="#1d4e89"/>
+    <rect x="16" y="118" width="328" height="34" rx="4" fill="#2b6cb0"/>
+    <rect x="16" y="154" width="328" height="36" rx="4" fill="#38bdf8" fill-opacity="0.78"/>
+    <!-- Ozone ribbon inside stratosphere -->
+    <rect x="16" y="131" width="328" height="6" fill="#a78bfa" fill-opacity="0.65"/>
+    <!-- Earth curvature at bottom -->
+    <path d="M16 190 Q180 178 344 190 L344 204 L16 204 Z" fill="#2a9d8f"/>
+    {% if show_labels %}
+      <text x="28" y="32" class="diag-label-light">Exosphere (600+ km) — Satellites</text>
+      <text x="28" y="67" class="diag-label-light">Thermosphere (85–600 km) — Auroras &amp; ISS</text>
+      <text x="28" y="103" class="diag-label-light">Mesosphere (50–85 km) — Meteors burn up</text>
+      <text x="28" y="139" class="diag-label-light">Stratosphere (12–50 km) — Ozone Layer</text>
+      <text x="28" y="175" class="diag-label-light">Troposphere (0–12 km) — Weather &amp; Everest</text>
+    {% endif %}
+
+  {%- else -%}
+    <rect width="360" height="210" rx="10" fill="var(--diag-sky, rgba(56,189,248,0.08))"/>
+    <circle cx="180" cy="105" r="56" fill="none" stroke="var(--primary, #38bdf8)" stroke-width="2.5"/>
+    <text x="180" y="110" text-anchor="middle" class="diag-label">Geographic Diagram</text>
+  {%- endif -%}
+</svg>
+{%- endmacro %}

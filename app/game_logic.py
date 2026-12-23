@@ -114,6 +114,7 @@ QUIZ_MODES = {
 QUESTION_TYPES = [
     'capital', 'flag', 'population', 'area', 'continent', 'language', 'landlocked',
     'neighbors', 'border_hop', 'climate', 'timezone', 'density', 'physical',
+    'landform_visual', 'earth_systems', 'resources_economy',
 ]
 
 QUESTION_TYPE_LABELS = {
@@ -130,6 +131,9 @@ QUESTION_TYPE_LABELS = {
     'timezone': 'Time Zones',
     'density': 'Density & Scale',
     'physical': 'Landforms',
+    'landform_visual': 'Visual Landforms',
+    'earth_systems': 'Earth Systems & Core',
+    'resources_economy': 'Resources & Economy',
     'map_quiz': 'Map Reading',
     'fact_match': 'Fact Match',
     'two_truths': 'Fact Checking',
@@ -146,6 +150,9 @@ SKILL_TO_LEARN_SLUG = {
     'population': 'population-density',
     'area': 'population-density',
     'physical': 'landforms-people',
+    'landform_visual': 'borders-landlocked',
+    'earth_systems': 'earth-core-atmosphere',
+    'resources_economy': 'resources-global-economy',
     'continent': 'latitude-seasons',
 }
 
@@ -400,6 +407,8 @@ def build_explanation(q_data):
 
 def build_reasoning_clue(q_data):
     """Build a deductive geography clue (Step 1) that teaches how to reason out the answer."""
+    if q_data.get('clue_text'):
+        return q_data['clue_text']
     q_type = q_data.get('type', '')
     cid = q_data.get('country_id')
     country = db.session.get(Country, cid) if cid else None
@@ -1011,6 +1020,146 @@ def generate_physical_connection_quiz_question(rng=None):
     return None
 
 
+# ─── v3 Visual, Earth Systems & Economic Generators ───
+
+def generate_landform_visual_quiz_question(rng=None, tier_max=None):
+    """Visual SVG cross-section quiz: identify landforms from textbook diagrams."""
+    from .earth_content import LANDFORM_GUIDE
+    r = rng or random
+    guide = [g for g in LANDFORM_GUIDE if g['key'] != 'lat_lng_grid']
+    if not guide:
+        return None
+    item = r.choice(guide)
+    wrong = [g['name'] for g in guide if g['key'] != item['key']]
+    r.shuffle(wrong)
+    options = _build_options(item['name'], wrong[:3], ['River Delta', 'Fjord', 'Rain Shadow'], rng=r)
+    return {
+        'id': f'landform_visual_{item["key"]}',
+        'country_id': None,
+        'type': 'landform_visual',
+        'difficulty': 1,
+        'diagram_key': item['key'],
+        'diagram_caption': 'Study this geographic cross-section / top-down diagram.',
+        'question_text': 'Which geographic landform or process is shown in this diagram?',
+        'image_url': None,
+        'options': options,
+        'correct_answer': item['name'],
+        'clue_text': f'Clue: {item["short_definition"]}',
+        'explanation_text': f'{item["name"]}: {item["how_it_forms"]} {item["key_distinction"]}',
+    }
+
+
+def generate_earth_systems_quiz_question(rng=None, tier_max=None):
+    """Source-cited NASA/USGS/NOAA quiz on core, geodynamo, rotation, atmosphere & plate tectonics."""
+    from .earth_content import EARTH_QUIZ_BANK
+    r = rng or random
+    pool = [q for q in EARTH_QUIZ_BANK if (tier_max is None or q.get('difficulty', 1) <= tier_max)]
+    if not pool:
+        pool = list(EARTH_QUIZ_BANK)
+    if not pool:
+        return None
+    item = r.choice(pool)
+    opts = list(item['options'])
+    r.shuffle(opts)
+    return {
+        'id': f'earth_systems_{item["id"]}',
+        'country_id': None,
+        'type': 'earth_systems',
+        'difficulty': item.get('difficulty', 2),
+        'diagram_key': item.get('diagram_key'),
+        'diagram_caption': 'Reference diagram (NASA / USGS / NOAA).',
+        'question_text': item['question_text'],
+        'image_url': None,
+        'options': opts,
+        'correct_answer': item['correct_answer'],
+        'clue_text': item.get('clue_text'),
+        'explanation_text': item.get('explanation_text'),
+    }
+
+
+def generate_resources_economy_quiz_question(rng=None, target_country=None, continent_filter=None, tier_max=None):
+    """Analytical quiz grounded strictly in verified World Bank sector data & curated resources."""
+    r = rng or random
+    base_q = _base_country_query(continent_filter, tier_max)
+
+    # Prefer World Bank sector share question if data exists
+    sector_pool = [
+        c for c in base_q.filter(
+            Country.gdp_agri_pct.isnot(None),
+            Country.gdp_industry_pct.isnot(None),
+            Country.gdp_services_pct.isnot(None),
+        ).all()
+    ]
+    resource_pool = [
+        c for c in base_q.filter(Country.natural_resources.isnot(None)).all()
+    ]
+
+    choices = []
+    if sector_pool:
+        choices.append('sector')
+    if len(resource_pool) >= 4:
+        choices.append('resource')
+    if not choices:
+        return None
+
+    mode = r.choice(choices)
+    if mode == 'sector':
+        c = target_country if (target_country in sector_pool) else r.choice(sorted(sector_pool, key=lambda x: x.id))
+        shares = [
+            ('Services (Tertiary)', c.gdp_services_pct),
+            ('Industry & Manufacturing (Secondary)', c.gdp_industry_pct),
+            ('Agriculture, Forestry & Fishing (Primary)', c.gdp_agri_pct),
+        ]
+        shares.sort(key=lambda pair: pair[1], reverse=True)
+        # Avoid exact ties
+        if shares[0][1] == shares[1][1]:
+            return None
+        correct = shares[0][0]
+        opts = [p[0] for p in shares]
+        r.shuffle(opts)
+        yr = f' ({c.economy_data_year})' if c.economy_data_year else ''
+        return {
+            'id': f'resources_economy_sec_{c.id}',
+            'country_id': c.id,
+            'type': 'resources_economy',
+            'difficulty': 2,
+            'question_text': f'According to World Bank data{yr}, which economic sector contributes the largest share of {c.name}’s GDP?',
+            'image_url': c.flag_url_svg or c.flag_url_png,
+            'image_alt': f'Flag of {c.name}',
+            'options': opts,
+            'correct_answer': correct,
+            'clue_text': f'Clue: Compare primary (farming/extraction), secondary (manufacturing), and tertiary (finance, tech, trade) roles in {c.name}.',
+            'explanation_text': (
+                f'World Bank sector shares for {c.name}{yr}: '
+                f'Services {c.gdp_services_pct:.1f}%, Industry {c.gdp_industry_pct:.1f}%, Agriculture {c.gdp_agri_pct:.1f}%.'
+            ),
+        }
+
+    # Natural resources matching question
+    c = target_country if (target_country in resource_pool) else r.choice(sorted(resource_pool, key=lambda x: x.id))
+    primary_mat = c.natural_resources.split(',')[0].strip()
+    wrong_countries = [
+        o.name for o in sorted(resource_pool, key=lambda x: x.id)
+        if o.id != c.id and primary_mat.lower() not in (o.natural_resources or '').lower()
+    ]
+    if len(wrong_countries) < 3:
+        return None
+    r.shuffle(wrong_countries)
+    options = _build_options(c.name, wrong_countries[:3], ['Japan', 'Singapore', 'Switzerland'], rng=r)
+    return {
+        'id': f'resources_economy_res_{c.id}',
+        'country_id': c.id,
+        'type': 'resources_economy',
+        'difficulty': 2,
+        'question_text': f'Which of these countries is well known for the natural resource "{primary_mat}"?',
+        'image_url': None,
+        'options': options,
+        'correct_answer': c.name,
+        'clue_text': f'Clue: This country is located in {c.subregion or c.continent_name}.',
+        'explanation_text': f'{c.name}’s key natural resources include: {c.natural_resources}.',
+    }
+
+
 TYPE_GEN_MAP = {
     'capital': generate_capital_quiz_question,
     'flag': generate_flag_quiz_question,
@@ -1025,6 +1174,9 @@ TYPE_GEN_MAP = {
     'timezone': generate_timezone_quiz_question,
     'density': generate_density_scale_quiz_question,
     'physical': generate_physical_connection_quiz_question,
+    'landform_visual': generate_landform_visual_quiz_question,
+    'earth_systems': generate_earth_systems_quiz_question,
+    'resources_economy': generate_resources_economy_quiz_question,
 }
 
 STANDARD_GENERATORS = [
@@ -1044,6 +1196,9 @@ COMPREHENSION_GENERATORS = [
     generate_timezone_quiz_question,
     generate_density_scale_quiz_question,
     generate_physical_connection_quiz_question,
+    generate_landform_visual_quiz_question,
+    generate_earth_systems_quiz_question,
+    generate_resources_economy_quiz_question,
 ]
 
 ALL_GENERATORS = STANDARD_GENERATORS + COMPREHENSION_GENERATORS
@@ -1073,6 +1228,8 @@ def get_quiz_question(skill=None, reading_level='navigator', rng=None):
             generate_climate_hemisphere_quiz_question,
             generate_neighbor_quiz_question,
             generate_physical_connection_quiz_question,
+            generate_landform_visual_quiz_question,
+            generate_earth_systems_quiz_question,
         ]
     else:
         pool = ALL_GENERATORS

@@ -1,416 +1,222 @@
 {% extends "base.html" %}
-{% block title %}World Map{% endblock %}
+{% from "_icons.html" import icon %}
+{% block title %}Interactive World Atlas{% endblock %}
 
 {% block head_extra %}
-<!-- Leaflet CSS -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
 <style>
-  /* ── make the map fill the viewport under the nav ── */
   body { overflow: hidden; }
   footer { display: none; }
-
   .container {
-    width: 100%;
-    max-width: 100%;
-    padding: 0;
-    position: relative;
-    height: calc(100vh - var(--nav-height, 64px));
+    width: 100%; max-width: 100%; padding: 0; margin: 0;
+    position: relative; height: calc(100vh - var(--nav-height, 64px));
   }
+  #map { width: 100%; height: 100%; background: var(--bg-deep); }
 
-  /* ── Map canvas ── */
-  #map {
-    width: 100%;
-    height: 100%;
-    background: #0a0e1a;
-  }
-
-  /* ── Leaflet overrides ── */
-  .leaflet-container { background: #0a0e1a; font-family: 'Nunito', sans-serif; }
-  .leaflet-control-attribution {
-    background: rgba(10,14,26,0.75) !important;
-    color: #8a94a8 !important;
-    font-size: 10px !important;
-    backdrop-filter: blur(6px);
-  }
-  .leaflet-control-attribution a { color: #63cab7 !important; }
-  .leaflet-control-zoom a {
-    background: rgba(10,14,26,0.9) !important;
-    color: #e8edf5 !important;
-    border-color: rgba(255,255,255,0.1) !important;
-    backdrop-filter: blur(8px);
-  }
-  .leaflet-control-zoom a:hover { background: rgba(99,202,183,0.2) !important; color: #63cab7 !important; }
-
-  /* ── Custom tooltip ── */
-  .gq-tooltip {
-    background: rgba(10,14,26,0.92) !important;
-    border: 1px solid rgba(255,255,255,0.12) !important;
-    border-radius: 12px !important;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4) !important;
-    padding: 0 !important;
-    backdrop-filter: blur(12px);
-  }
-  .gq-tooltip::before { display: none !important; }
-  .gq-tip-inner {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 14px;
-  }
-  .tip-flag { width: 34px; height: 22px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(255,255,255,0.15); flex-shrink: 0; }
-  .gq-tip-inner strong { color: #e8edf5; font-size: 0.92rem; }
-  .gq-tip-inner small  { color: #8a94a8; font-size: 0.78rem; }
-
-  /* ── Search box ── */
+  /* Search box */
   #map-search-wrap {
-    position: absolute;
-    top: 16px; left: 16px;
-    z-index: 800;
-    width: 280px;
+    position: absolute; top: 14px; left: 14px; z-index: 800; width: 270px;
   }
-
   #map-search-input {
-    width: 100%;
-    max-width: 100%;
-    padding: 11px 16px 11px 38px;
-    background: rgba(10,14,26,0.88);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 12px;
-    color: #e8edf5;
-    font-size: 0.9rem;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 600;
-    backdrop-filter: blur(14px);
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%; padding: 9px 14px; border-radius: var(--radius-sm);
+    background: var(--bg-surface); border: 1px solid var(--border);
+    color: var(--text); font-size: 0.88rem; font-family: var(--font-body);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
   }
-  #map-search-input::placeholder { color: #6b7280; }
-  #map-search-input:focus {
-    border-color: rgba(99,202,183,0.5);
-    box-shadow: 0 0 0 3px rgba(99,202,183,0.12);
-  }
-
-  .search-icon {
-    position: absolute;
-    left: 12px; top: 50%;
-    transform: translateY(-50%);
-    color: #6b7280;
-    font-size: 1rem;
-    pointer-events: none;
-  }
-
   #map-search-results {
-    margin-top: 6px;
-    background: rgba(10,14,26,0.95);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 12px;
-    overflow: hidden;
-    backdrop-filter: blur(14px);
-    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    margin-top: 6px; background: var(--bg-surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); overflow: hidden; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
   }
-
   .sr-item {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 14px;
-    cursor: pointer;
-    transition: background 0.15s;
+    display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+    width: 100%; background: transparent; border: none; color: var(--text); cursor: pointer; text-align: left;
   }
-  .sr-item:hover { background: rgba(99,202,183,0.1); }
-  .sr-item + .sr-item { border-top: 1px solid rgba(255,255,255,0.06); }
-  .sr-flag { width: 28px; height: 18px; object-fit: cover; border-radius: 3px; border: 1px solid rgba(255,255,255,0.1); flex-shrink: 0; }
-  .sr-flag-ph { font-size: 1rem; flex-shrink: 0; }
-  .sr-name { color: #e8edf5; font-weight: 700; font-size: 0.88rem; flex: 1; }
-  .sr-cap  { color: #8a94a8; font-size: 0.78rem; }
+  .sr-item:hover { background: var(--bg-card-hover); }
+  .sr-flag { width: 24px; height: 16px; object-fit: cover; border-radius: 2px; border: 1px solid var(--border); }
+  .sr-name { font-weight: 600; font-size: 0.85rem; flex: 1; }
+  .sr-cap { font-size: 0.75rem; color: var(--text-muted); }
 
-  /* ── Continent filters ── */
+  /* Continent filter strip */
   #filter-bar {
-    position: absolute;
-    top: 16px; left: 50%;
-    transform: translateX(-50%);
-    z-index: 800;
-    display: flex; gap: 6px; flex-wrap: wrap;
-    justify-content: center;
-    max-width: calc(100vw - 360px);
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 800; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+    max-width: calc(100vw - 600px);
   }
-
   .gq-filter {
-    padding: 6px 13px;
-    border-radius: 99px;
-    border: 1px solid rgba(255,255,255,0.12);
-    background: rgba(10,14,26,0.88);
-    color: #8a94a8;
-    font-size: 0.75rem;
-    font-weight: 700;
-    font-family: 'Nunito', sans-serif;
-    cursor: pointer;
-    transition: all 0.2s;
-    backdrop-filter: blur(10px);
-    white-space: nowrap;
+    padding: 5px 11px; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600;
+    background: var(--bg-surface); color: var(--text); border: 1px solid var(--border);
+    cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
   }
-  .gq-filter:hover { background: rgba(255,255,255,0.08); color: #e8edf5; }
-  .gq-filter.active {
-    background: rgba(99,202,183,0.18);
-    border-color: rgba(99,202,183,0.5);
-    color: #63cab7;
-  }
+  .gq-filter.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+  html[data-theme="dark"] .gq-filter.active, html[data-theme="high-contrast"] .gq-filter.active { color: #09111C; }
 
-  /* ── Info panel (right side) ── */
+  /* Layers Drawer (Top Left under search) */
+  #layers-toggle-btn {
+    position: absolute; top: 62px; left: 14px; z-index: 810;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; font-size: 0.8rem; font-weight: 600;
+    background: var(--bg-surface); color: var(--text); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); cursor: pointer; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  }
+  #layers-panel {
+    position: absolute; top: 102px; left: 14px; z-index: 810; width: 270px;
+    max-height: calc(100vh - 230px); overflow-y: auto;
+    background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 14px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+    font-size: 0.82rem;
+  }
+  #layers-panel[hidden] { display: none; }
+  .lp-section { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .lp-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .lp-title {
+    font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px;
+  }
+  .lp-row { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; color: var(--text); }
+  .lp-swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .lp-basemaps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .bm-btn {
+    padding: 5px 4px; font-size: 0.72rem; font-weight: 600; border-radius: 4px;
+    background: var(--bg-deep); color: var(--text-muted); border: 1px solid var(--border); cursor: pointer;
+  }
+  .bm-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+  html[data-theme="dark"] .bm-btn.active, html[data-theme="high-contrast"] .bm-btn.active { color: #09111C; }
+
+  /* Live Coordinate & Solar-UTC HUD */
+  #coord-hud {
+    position: absolute; bottom: 16px; left: 14px; z-index: 800;
+    background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 7px 12px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--text);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  }
+  #coord-hud span.muted { color: var(--text-muted); }
+
+  /* Country Info Drawer (Right) */
   #info-panel {
-    position: absolute;
-    top: 0; right: 0;
-    width: 300px;
-    height: 100%;
-    background: rgba(8,12,22,0.93);
-    border-left: 1px solid rgba(255,255,255,0.08);
-    backdrop-filter: blur(20px);
-    z-index: 900;
-    transform: translateX(100%);
-    transition: transform 0.35s cubic-bezier(.4,0,.2,1);
-    display: flex; flex-direction: column;
-    overflow-y: auto;
+    position: absolute; top: 0; right: 0; width: 310px; height: 100%;
+    background: var(--bg-surface); border-left: 1px solid var(--border);
+    z-index: 900; transform: translateX(100%); transition: transform 0.25s ease;
+    overflow-y: auto; box-shadow: -8px 0 24px rgba(15, 23, 42, 0.18);
   }
   #info-panel.open { transform: translateX(0); }
-
   #panel-close {
-    position: absolute;
-    top: 14px; left: 14px;
-    width: 30px; height: 30px;
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 50%;
-    color: #8a94a8;
-    font-size: 1rem;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.2s;
-    z-index: 1;
-    line-height: 1;
-    font-family: 'Nunito', sans-serif;
+    position: absolute; top: 12px; right: 12px; width: 30px; height: 30px;
+    border-radius: var(--radius-sm); background: var(--bg-deep); color: var(--text);
+    border: 1px solid var(--border); cursor: pointer; font-size: 1rem; padding: 0;
   }
-  #panel-close:hover { background: rgba(248,113,113,0.2); color: #f87171; border-color: rgba(248,113,113,0.3); }
-
-  #panel-body {
-    padding: 52px 24px 32px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    text-align: center;
-  }
-
-  .panel-flag-wrap { margin-bottom: 4px; }
-  .panel-flag {
-    width: 160px; height: auto;
-    border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.12);
-    box-shadow: 0 8px 28px rgba(0,0,0,0.5);
-  }
-  .panel-flag-ph { font-size: 3.5rem; }
-
-  .panel-name {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: #e8edf5;
-    line-height: 1.15;
-  }
-
-  .panel-continent-tag {
-    display: inline-block;
-    padding: 4px 14px;
-    border-radius: 99px;
-    font-size: 0.78rem;
-    font-weight: 700;
-  }
-
-  .panel-stats {
-    width: 100%;
-    margin-top: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .pstat {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 10px;
-    padding: 10px 14px;
-    text-align: left;
-  }
-  .pstat-icon { font-size: 1.2rem; flex-shrink: 0; }
-  .pstat-label { font-size: 0.72rem; color: #6b7280; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
-  .pstat-val   { font-size: 0.95rem; color: #e8edf5; font-weight: 700; margin-top: 2px; }
-
+  #panel-body { padding: 48px 20px 28px; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; }
+  .panel-flag { width: 168px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+  .panel-name { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--text); }
+  .panel-continent-tag { padding: 3px 10px; border-radius: 4px; font-size: 0.74rem; font-weight: 600; font-family: var(--font-mono); }
+  .panel-stats { width: 100%; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+  .pstat { padding: 9px 12px; border-radius: var(--radius-sm); background: var(--bg-deep); border: 1px solid var(--border); }
+  .pstat-label { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); }
+  .pstat-val { font-weight: 700; font-size: 0.92rem; color: var(--text); }
   .panel-link-btn {
-    display: block;
-    width: 100%;
-    margin-top: 8px;
-    padding: 12px;
-    background: linear-gradient(135deg, #63cab7, #3fa898);
-    color: #0a0e1a;
-    font-weight: 800;
-    font-size: 0.95rem;
-    border-radius: 12px;
-    text-decoration: none;
-    transition: all 0.2s;
-    text-align: center;
+    width: 100%; text-align: center; padding: 10px 14px; border-radius: var(--radius-sm);
+    background: var(--primary); color: #ffffff !important; font-weight: 600; font-size: 0.88rem;
   }
-  .panel-link-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(99,202,183,0.4);
-    color: #0a0e1a;
-  }
+  html[data-theme="dark"] .panel-link-btn, html[data-theme="high-contrast"] .panel-link-btn { color: #09111C !important; }
 
-  /* ── Bottom stat bar ── */
-  #stat-bar {
-    position: absolute;
-    bottom: 16px; left: 50%;
-    transform: translateX(-50%);
-    z-index: 800;
-    display: flex; gap: 10px;
+  .gq-tooltip {
+    background: var(--bg-surface) !important; border: 1px solid var(--border) !important;
+    color: var(--text) !important; border-radius: 6px !important; padding: 0 !important;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2) !important;
   }
+  .gq-tooltip::before { display: none !important; }
+  .gq-tip-inner { display: flex; align-items: center; gap: 8px; padding: 8px 10px; }
+  .tip-flag { width: 28px; height: 18px; object-fit: cover; border-radius: 2px; border: 1px solid var(--border); }
+  .gq-tip-inner strong { color: var(--text); font-size: 0.85rem; }
+  .gq-tip-inner small { color: var(--text-muted); font-size: 0.74rem; }
 
-  .stat-chip-map {
-    padding: 7px 18px;
-    background: rgba(10,14,26,0.88);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 99px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #8a94a8;
-    backdrop-filter: blur(10px);
-    white-space: nowrap;
-  }
-  .stat-chip-map span { color: #63cab7; }
-
-  /* ── Legend ── */
-  #legend {
-    position: absolute;
-    bottom: 52px; left: 16px;
-    z-index: 800;
-    background: rgba(10,14,26,0.88);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 14px;
-    padding: 14px 16px;
-    backdrop-filter: blur(12px);
-    min-width: 150px;
-  }
-
-  #legend h4 {
-    font-size: 0.7rem;
-    font-weight: 800;
-    color: #6b7280;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    margin-bottom: 10px;
-  }
-
-  .leg-item {
-    display: flex; align-items: center; gap: 8px;
-    margin-bottom: 6px;
-  }
-  .leg-dot {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .leg-label { font-size: 0.78rem; color: #b0b8c8; font-weight: 600; }
-
-  /* ── Loading overlay ── */
   #map-status {
-    position: absolute;
-    inset: 0;
-    z-index: 850;
-    background: rgba(10,14,26,0.7);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #8a94a8;
-    font-size: 1rem;
-    font-weight: 700;
-    gap: 12px;
-    backdrop-filter: blur(4px);
+    position: absolute; inset: 0; z-index: 950; display: flex; align-items: center; justify-content: center;
+    background: var(--bg-deep); color: var(--text); font-weight: 600; font-size: 0.95rem;
   }
-
-  .spin {
-    width: 20px; height: 20px;
-    border: 2.5px solid rgba(99,202,183,0.3);
-    border-top-color: #63cab7;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
+  .graticule-label {
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--text-muted);
+    white-space: nowrap; pointer-events: none;
   }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* ── Responsive ── */
-  @media (max-width: 640px) {
-    #info-panel { width: 100%; top: auto; bottom: 0; height: 55%; border-left: none; border-top: 1px solid rgba(255,255,255,0.08); transform: translateY(100%); }
-    #info-panel.open { transform: translateY(0); }
-    #filter-bar { top: 8px; max-width: 100vw; padding: 0 8px; }
-    #map-search-wrap { top: 50px; width: calc(100vw - 32px); }
-    #legend { display: none; }
-    #stat-bar { bottom: 8px; }
+  @media (max-width: 900px) {
+    #filter-bar { display: none; }
+    #coord-hud { max-width: calc(100vw - 72px); font-size: 0.68rem; }
   }
 </style>
 {% endblock %}
 
 {% block content %}
-<div style="position:relative; width:100%; height:100%;">
+<div id="map" role="application" aria-label="Interactive multi-layer world atlas map"></div>
+<div id="map-status">Loading atlas data...</div>
 
-  <!-- Loading overlay -->
-  <div id="map-status">
-    <div class="spin"></div> Loading countries…
-  </div>
-
-  <!-- Map canvas -->
-  <div id="map"></div>
-
-  <!-- Search -->
-  <div id="map-search-wrap">
-    <span class="search-icon">🔍</span>
-    <input type="text" id="map-search-input" placeholder="Search country…" autocomplete="off">
+<!-- Search -->
+<div id="map-search-wrap">
+    <input type="text" id="map-search-input" placeholder="Search countries..." autocomplete="off" aria-label="Search countries on map">
     <div id="map-search-results" hidden></div>
-  </div>
-
-  <!-- Continent filters -->
-  <div id="filter-bar">
-    <div id="filter-wrap" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;"></div>
-  </div>
-
-  <!-- Info panel (right slide-in) -->
-  <div id="info-panel">
-    <button id="panel-close" onclick="closeInfoPanel()" title="Close">✕</button>
-    <div id="panel-body">
-      <p style="color:#6b7280; margin-top:40px;">Click a dot on the map to explore a country.</p>
-    </div>
-  </div>
-
-  <!-- Legend -->
-  <div id="legend">
-    <h4>Continents</h4>
-    <div id="legend-wrap"></div>
-    <div style="margin-top:12px; border-top: 1px solid rgba(255,255,255,0.07); padding-top:10px;">
-      <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-        <div style="width:10px;height:10px;border-radius:50%;background:#8a94a8; flex-shrink:0;"></div>
-        <span style="font-size:0.72rem;color:#6b7280;">Small pop.</span>
-      </div>
-      <div style="display:flex; align-items:center; gap:8px;">
-        <div style="width:18px;height:18px;border-radius:50%;background:#8a94a8; flex-shrink:0;"></div>
-        <span style="font-size:0.72rem;color:#6b7280;">Large pop.</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Stat bar -->
-  <div id="stat-bar">
-    <div class="stat-chip-map">🌐 <span id="stat-total">—</span> countries</div>
-    <div class="stat-chip-map">🗺️ <span id="stat-conts">—</span> continents</div>
-  </div>
-
 </div>
+
+<!-- Continent filters -->
+<div id="filter-bar"><div id="filter-wrap" style="display:flex; gap:6px;"></div></div>
+
+<!-- Layers Toggle & Panel -->
+<button type="button" id="layers-toggle-btn" aria-expanded="false" aria-controls="layers-panel">
+    {{ icon('layers', 15) }} Atlas Layers
+</button>
+<div id="layers-panel" hidden>
+    <div class="lp-section">
+        <div class="lp-title">Basemap</div>
+        <div class="lp-basemaps" role="group" aria-label="Select basemap">
+            <button type="button" class="bm-btn" data-bm="light">Paper</button>
+            <button type="button" class="bm-btn" data-bm="dark">Dark</button>
+            <button type="button" class="bm-btn" data-bm="terrain">Relief</button>
+        </div>
+    </div>
+
+    <div class="lp-section">
+        <div class="lp-title">Reference Grid &amp; Climate</div>
+        <label class="lp-row"><input type="checkbox" id="lyr-ref-lines" checked> Equator, Tropics &amp; Polar Circles</label>
+        <label class="lp-row"><input type="checkbox" id="lyr-graticule"> 15° Graticule &amp; Solar UTC</label>
+        <label class="lp-row"><input type="checkbox" id="lyr-climate-bands"> Climate Zone Bands</label>
+    </div>
+
+    <div class="lp-section">
+        <div class="lp-title">Atlas &amp; Landform Overlays</div>
+        <label class="lp-row"><input type="checkbox" id="lyr-countries" checked> <span class="lp-swatch" style="background:#38bdf8;"></span> Countries (<span id="stat-total">0</span>)</label>
+        <label class="lp-row"><input type="checkbox" class="feat-toggle" data-feat="oceans"> <span class="lp-swatch" style="background:#0284c7;"></span> Oceans</label>
+        <label class="lp-row"><input type="checkbox" class="feat-toggle" data-feat="mountains"> <span class="lp-swatch" style="background:#78716c;"></span> Mountains</label>
+        <label class="lp-row"><input type="checkbox" class="feat-toggle" data-feat="rivers"> <span class="lp-swatch" style="background:#0ea5e9;"></span> Rivers</label>
+        <label class="lp-row"><input type="checkbox" class="feat-toggle" data-feat="deserts"> <span class="lp-swatch" style="background:#d97706;"></span> Deserts</label>
+        <label class="lp-row"><input type="checkbox" class="feat-toggle" data-feat="forests"> <span class="lp-swatch" style="background:#16a34a;"></span> Forests</label>
+        <label class="lp-row"><input type="checkbox" class="feat-toggle" data-feat="volcanoes"> <span class="lp-swatch" style="background:#ef4444;"></span> Volcanoes &amp; Ring of Fire</label>
+        <label class="lp-row"><input type="checkbox" class="feat-toggle" data-feat="islands"> <span class="lp-swatch" style="background:#10b981;"></span> Islands &amp; Archipelagos</label>
+        <label class="lp-row"><input type="checkbox" class="feat-toggle" data-feat="lagoons"> <span class="lp-swatch" style="background:#06b6d4;"></span> Lagoons &amp; Coral Atolls</label>
+        <label class="lp-row"><input type="checkbox" class="feat-toggle" data-feat="straits"> <span class="lp-swatch" style="background:#3b82f6;"></span> Straits &amp; Isthmuses</label>
+        <label class="lp-row"><input type="checkbox" class="feat-toggle" data-feat="deltas"> <span class="lp-swatch" style="background:#eab308;"></span> River Deltas</label>
+        <label class="lp-row"><input type="checkbox" class="feat-toggle" data-feat="fjords"> <span class="lp-swatch" style="background:#818cf8;"></span> Glacial Fjords</label>
+        <label class="lp-row"><input type="checkbox" class="feat-toggle" data-feat="plateaus"> <span class="lp-swatch" style="background:#ea580c;"></span> Plateaus, Canyons &amp; Rifts</label>
+    </div>
+
+    <div class="lp-section" style="font-size:0.74rem; color:var(--text-muted);">
+        <span id="stat-conts">0</span> continents · <a href="{{ url_for('main.landforms_atlas') }}">Landforms Guide</a>
+    </div>
+</div>
+
+<!-- Live Coordinate & Solar-UTC HUD -->
+<div id="coord-hud" aria-live="off">
+    <span id="hud-lat">20.00° N</span>
+    <span id="hud-lng">10.00° E</span>
+    <span class="muted" id="hud-zone">Tropical</span>
+    <span class="muted" id="hud-utc">Solar UTC+1</span>
+</div>
+
+<!-- Right Info Panel -->
+<aside id="info-panel" aria-label="Selected country details">
+    <button type="button" id="panel-close" aria-label="Close panel">&times;</button>
+    <div id="panel-body"></div>
+</aside>
 {% endblock %}
 
 {% block scripts_extra %}

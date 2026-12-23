@@ -26,6 +26,7 @@ from .models import (
     Desert,
     Volcano,
     Wonder,
+    Landform,
     DataSourceMeta,
     utcnow,
 )
@@ -65,7 +66,23 @@ WORLD_BANK_INDICATORS = {
     'AG.LND.FRST.ZS': ('forest_area_pct', 'float1', None),
     'SP.URB.TOTL.IN.ZS': ('urban_pop_pct', 'float1', None),
     'SP.DYN.LE00.IN': ('life_expectancy', 'float1', None),
+    'NV.AGR.TOTL.ZS': ('gdp_agri_pct', 'float1', 'economy_data_year'),
+    'NV.IND.TOTL.ZS': ('gdp_industry_pct', 'float1', 'economy_data_year'),
+    'NV.SRV.TOTL.ZS': ('gdp_services_pct', 'float1', 'economy_data_year'),
+    'AG.LND.ARBL.ZS': ('arable_land_pct', 'float1', None),
+    'EG.FEC.RNEW.ZS': ('renewable_energy_pct', 'float1', None),
+    'NY.GDP.TOTL.RT.ZS': ('natural_resource_rent_pct', 'float1', None),
 }
+
+_REGIONS_CACHE = None
+
+
+def load_verified_regions():
+    """Load audited regional profiles from data/verified_regions.json (cached)."""
+    global _REGIONS_CACHE
+    if _REGIONS_CACHE is None:
+        _REGIONS_CACHE = _load_json('verified_regions.json') or {}
+    return _REGIONS_CACHE
 
 REST_COUNTRY_FIELD_BATCHES = [
     'name,cca2,cca3,capital,region,subregion,continents,population,area,flags',
@@ -446,6 +463,8 @@ def seed_verified_curated_facts():
         'provinces_states', 'major_rivers', 'major_mountains',
         'national_animal', 'national_sport', 'national_bird',
         'exports', 'imports', 'geographic_features',
+        'natural_resources', 'agricultural_products',
+        'economic_highlights', 'unique_geographic_features',
     )
 
     curated_count = 0
@@ -524,6 +543,7 @@ def seed_verified_features():
         'forests': Forest,
         'volcanoes': Volcano,
         'wonders': Wonder,
+        'landforms': Landform,
     }
     total = 0
     for key, model_cls in model_map.items():
@@ -583,6 +603,8 @@ def validate_no_fabricated_data():
     check_fields = (
         'provinces_states', 'major_rivers', 'major_mountains',
         'geographic_features', 'key_industries', 'exports', 'imports',
+        'natural_resources', 'agricultural_products',
+        'economic_highlights', 'unique_geographic_features',
     )
     for c in Country.query.all():
         for field in check_fields:

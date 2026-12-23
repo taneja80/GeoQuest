@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_diagrams.html" import render_diagram %}
+{% block title %}Earth Systems &amp; Geology Studio{% endblock %}
+
+{% block content %}
+<div class="animate-fade studio-page">
+    <div class="page-head">
+        <div>
+            <span class="section-label">{{ icon('atom', 14) }} Earth Systems Studio</span>
+            <h1>Inside Earth, Magnetism &amp; Atmosphere</h1>
+            <p class="page-subtitle">
+                Explore the physical engine behind continents, seasons, magnetic shielding, and the air we breathe.
+                <span class="source-chip mono">Source: {{ sources }} · Reviewed {{ last_reviewed }}</span>
+            </p>
+        </div>
+        <div class="page-head-actions">
+            <a href="{{ url_for('main.quiz', mode='practice', skill='earth_systems') }}" class="btn">
+                {{ icon('target', 16) }} Practice Earth Systems
+            </a>
+            <a href="{{ url_for('main.world_map') }}?layer=volcanoes" class="btn btn-ghost">
+                {{ icon('flame', 16) }} Ring of Fire Map
+            </a>
+        </div>
+    </div>
+
+    <!-- Section 1: Interactive Interior Cross-Section -->
+    <section class="card studio-section" aria-labelledby="interior-heading">
+        <div class="studio-section-head">
+            <h2 id="interior-heading">{{ icon('layers', 20) }} 1. Earth’s Interior Cross-Section</h2>
+            <p>Select any layer below (or click the diagram) to inspect its depth, composition, temperature, and role.</p>
+        </div>
+
+        <div class="study-split-2col">
+            <div class="interactive-core-wrap">
+                <svg viewBox="0 0 360 320" class="core-svg" role="group" aria-label="Interactive Earth interior layers">
+                    <rect width="360" height="320" rx="12" fill="var(--diag-space, #0b1220)"/>
+                    <!-- Outer to inner concentric circles -->
+                    <circle class="core-layer is-active" data-layer="crust" cx="180" cy="160" r="126"
+                            fill="#64748b" stroke="#cbd5e1" stroke-width="2" tabindex="0" role="button" aria-label="Crust"/>
+                    <circle class="core-layer" data-layer="mantle" cx="180" cy="160" r="110"
+                            fill="#c2410c" stroke="#fdba74" stroke-width="1.5" tabindex="0" role="button" aria-label="Mantle"/>
+                    <circle class="core-layer" data-layer="outer_core" cx="180" cy="160" r="68"
+                            fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" tabindex="0" role="button" aria-label="Outer Core"/>
+                    <circle class="core-layer" data-layer="inner_core" cx="180" cy="160" r="32"
+                            fill="#fef08a" stroke="#ffffff" stroke-width="1.5" tabindex="0" role="button" aria-label="Inner Core"/>
+                    <!-- Radius line -->
+                    <line x1="180" y1="160" x2="306" y2="160" stroke="#ffffff" stroke-opacity="0.55" stroke-dasharray="4,3"/>
+                    <text x="180" y="26" text-anchor="middle" class="diag-label-light">Click a layer to inspect</text>
+                    <text x="180" y="308" text-anchor="middle" class="diag-label-light mono">Total radius ≈ 6,371 km</text>
+                </svg>
+
+                <div class="layer-tabs" role="tablist" aria-label="Earth layer selector">
+                    {% for layer in layers %}
+                    <button type="button" class="layer-tab {% if loop.first %}active{% endif %}"
+                            role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}"
+                            data-layer="{{ layer.id }}">
+                        <span class="layer-swatch" style="background: {{ layer.color }};"></span>
+                        {{ layer.name }}
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="layer-inspector" id="layer-inspector" aria-live="polite">
+                {% set first = layers[0] %}
+                <span class="kpi-label mono" id="li-depth">DEPTH · {{ first.depth }}</span>
+                <h3 id="li-name" style="margin-top:4px;">{{ first.name }}</h3>
+                <dl class="inspector-dl">
+                    <dt>Thickness</dt><dd id="li-thickness">{{ first.thickness }}</dd>
+                    <dt>Physical State</dt><dd id="li-state">{{ first.state }}</dd>
+                    <dt>Composition</dt><dd id="li-composition">{{ first.composition }}</dd>
+                    <dt>Temperature</dt><dd id="li-temperature">{{ first.temperature }}</dd>
+                    <dt>Pressure</dt><dd id="li-pressure">{{ first.pressure }}</dd>
+                    <dt>Key Role</dt><dd id="li-role">{{ first.role }}</dd>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Geodynamo, Rotation & Magnetic Field -->
+    <section class="card studio-section" aria-labelledby="dynamo-heading">
+        <div class="studio-section-head">
+            <h2 id="dynamo-heading">{{ icon('compass', 20) }} 2. The Magnetic Core, Geodynamo &amp; Rotation</h2>
+            <p>{{ geodynamo.summary }}</p>
+        </div>
+
+        <div class="study-split-2col">
+            <div class="diagram-card">
+                {{ render_diagram('geodynamo', show_labels=True) }}
+            </div>
+            <div class="callout-stack">
+                <div class="science-callout">
+                    <h4>{{ icon('info', 16) }} {{ geodynamo.rotation_link_title }}</h4>
+                    <p>{{ geodynamo.rotation_link_body }}</p>
+                </div>
+                <div class="grid-3-compact">
+                    {% for c in geodynamo.cards %}
+                    <div class="mini-info-box">
+                        <h5>{{ c.title }}</h5>
+                        <p>{{ c.body }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Atmosphere 5-Layer Slider & Gas Composition -->
+    <section class="card studio-section" aria-labelledby="atmo-heading">
+        <div class="studio-section-head">
+            <h2 id="atmo-heading">{{ icon('sun', 20) }} 3. Atmosphere Layers &amp; Gas Composition</h2>
+            <p>Drag the altitude slider to travel from sea level up to satellite orbit, and inspect the dry-air gas breakdown.</p>
+        </div>
+
+        <div class="study-split-2col">
+            <div class="atmo-lab">
+                <div class="slider-control">
+                    <label for="altitude-slider" class="slider-label">
+                        Altitude: <strong class="mono" id="alt-value">8 km</strong>
+                    </label>
+                    <input type="range" id="altitude-slider" min="0" max="700" value="8" step="2" aria-label="Altitude in kilometers">
+                </div>
+
+                <div class="atmo-bands" id="atmo-bands" role="list">
+                    {% for a in atmosphere|reverse %}
+                    <div class="atmo-band" data-id="{{ a.id }}" data-min="{{ a.min_km }}" data-max="{{ a.max_km }}" role="listitem">
+                        <div class="atmo-band-top">
+                            <strong>{{ a.name }}</strong>
+                            <span class="mono">{{ a.min_km }}–{{ a.max_km if a.max_km < 1000 else '600+' }} km</span>
+                        </div>
+                        <span class="atmo-band-marker">{{ a.marker }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="layer-inspector" id="atmo-inspector" aria-live="polite" style="margin-top:14px;">
+                    {% set tr = atmosphere[0] %}
+                    <span class="kpi-label mono" id="ai-range">ALTITUDE · {{ tr.min_km }}–{{ tr.max_km }} km</span>
+                    <h3 id="ai-name" style="margin-top:4px;">{{ tr.name }}</h3>
+                    <p id="ai-highlights">{{ tr.highlights }}</p>
+                    <p class="mono" style="font-size:0.82rem; margin-top:6px;" id="ai-temp"><strong>Temp trend:</strong> {{ tr.temp_trend }}</p>
+                    <p class="mono" style="font-size:0.82rem;" id="ai-mass"><strong>Mass share:</strong> {{ tr.share_mass }}</p>
+                </div>
+            </div>
+
+            <div class="gas-panel">
+                <h3>Dry-Air Composition (by volume)</h3>
+                <p style="font-size:0.9rem; margin-bottom:14px;">
+                    Plus variable <strong>water vapor (H₂O)</strong> from ~0% in polar deserts up to ~4% in humid tropical air.
+                </p>
+
+                <div class="gas-stacked-bar" role="img" aria-label="Atmosphere dry gas percentages: 78.08% Nitrogen, 20.95% Oxygen, 0.93% Argon, 0.04% CO2">
+                    <div style="width: 78.08%; background: #38bdf8;" title="Nitrogen 78.08%"></div>
+                    <div style="width: 20.95%; background: #2a9d8f;" title="Oxygen 20.95%"></div>
+                    <div style="width: 0.97%; background: #94a3b8;" title="Argon + trace gases ~0.97%"></div>
+                </div>
+
+                <div class="gas-list">
+                    {% for g in gases %}
+                    <div class="gas-row">
+                        <span class="gas-dot" style="background: {{ g.color }};"></span>
+                        <div class="gas-main">
+                            <div class="gas-head">
+                                <strong>{{ g.name }} <span class="mono">({{ g.formula }})</span></strong>
+                                <span class="mono">{{ g.pct }}%</span>
+                            </div>
+                            <p>{{ g.note }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Plate Tectonics & Ring of Fire -->
+    <section class="card studio-section" aria-labelledby="tectonics-heading">
+        <div class="studio-section-head">
+            <h2 id="tectonics-heading">{{ icon('flame', 20) }} 4. Plate Tectonics &amp; The Pacific Ring of Fire</h2>
+            <p>Earth’s rigid outer shell (lithosphere) is divided into ~15 major plates drifting slowly over the mantle.</p>
+        </div>
+
+        <div class="study-split-2col">
+            <div class="diagram-card">
+                {{ render_diagram('plate_boundaries', show_labels=True) }}
+            </div>
+            <div class="grid-3-stack">
+                {% for b in boundaries %}
+                <div class="mini-info-box">
+                    <h4>{{ b.name }}</h4>
+                    <p>{{ b.mechanism }}</p>
+                    <p class="mono" style="font-size:0.78rem; margin-top:6px;">Examples: {{ b.examples }}</p>
+                </div>
+                {% endfor %}
+                <a href="{{ url_for('main.world_map') }}?layer=volcanoes" class="btn btn-ghost" style="align-self:flex-start;">
+                    {{ icon('map', 16) }} Explore Volcanoes &amp; Ring of Fire on Atlas
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script>
+(function () {
+  const LAYERS = {{ layers | tojson }};
+  const ATMO = {{ atmosphere | tojson }};
+
+  const layerMap = {};
+  LAYERS.forEach(l => { layerMap[l.id] = l; });
+
+  function selectLayer(id) {
+    const data = layerMap[id];
+    if (!data) return;
+    document.querySelectorAll('.core-layer').forEach(el => {
+      el.classList.toggle('is-active', el.dataset.layer === id);
+    });
+    document.querySelectorAll('.layer-tab').forEach(btn => {
+      const on = btn.dataset.layer === id;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.getElementById('li-depth').textContent = 'DEPTH · ' + data.depth;
+    document.getElementById('li-name').textContent = data.name;
+    document.getElementById('li-thickness').textContent = data.thickness;
+    document.getElementById('li-state').textContent = data.state;
+    document.getElementById('li-composition').textContent = data.composition;
+    document.getElementById('li-temperature').textContent = data.temperature;
+    document.getElementById('li-pressure').textContent = data.pressure;
+    document.getElementById('li-role').textContent = data.role;
+  }
+
+  document.querySelectorAll('.core-layer, .layer-tab').forEach(el => {
+    el.addEventListener('click', () => selectLayer(el.dataset.layer));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectLayer(el.dataset.layer);
+      }
+    });
+  });
+
+  const slider = document.getElementById('altitude-slider');
+  const altVal = document.getElementById('alt-value');
+
+  function updateAltitude(km) {
+    altVal.textContent = km >= 600 ? km + '+ km' : km + ' km';
+    let active = ATMO[ATMO.length - 1];
+    for (const a of ATMO) {
+      if (km >= a.min_km && km < a.max_km) {
+        active = a;
+        break;
+      }
+    }
+    document.querySelectorAll('.atmo-band').forEach(b => {
+      b.classList.toggle('is-active', b.dataset.id === active.id);
+    });
+    document.getElementById('ai-range').textContent =
+      'ALTITUDE · ' + active.min_km + '–' + (active.max_km >= 1000 ? '600+' : active.max_km) + ' km';
+    document.getElementById('ai-name').textContent = active.name;
+    document.getElementById('ai-highlights').textContent = active.highlights;
+    document.getElementById('ai-temp').innerHTML = '<strong>Temp trend:</strong> ' + active.temp_trend;
+    document.getElementById('ai-mass').innerHTML = '<strong>Mass share:</strong> ' + active.share_mass;
+  }
+
+  if (slider) {
+    slider.addEventListener('input', () => updateAltitude(parseInt(slider.value, 10)));
+    updateAltitude(parseInt(slider.value, 10));
+  }
+})();
+</script>
+{% endblock %}

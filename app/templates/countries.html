@@ -1,53 +1,75 @@
 {% extends "base.html" %}
-{% block title %}Countries{% endblock %}
+{% from "_icons.html" import icon %}
+{% block title %}All Countries{% endblock %}
 
 {% block content %}
 <div class="animate-fade">
-    <span class="section-label">🌐 Encyclopedia</span>
-    <h1>All Countries</h1>
-    <p style="margin-bottom: 24px;">Browse all {{ countries_pagination.total }} countries — click any to learn more.</p>
+    <div class="page-head">
+        <div>
+            <span class="section-label">{{ icon('globe', 14) }} Country Directory</span>
+            <h1>All Countries</h1>
+            <p class="page-subtitle">Browse {{ countries_pagination.total }} sovereign nations with official demographics, economic sectors, and resource profiles.</p>
+        </div>
+    </div>
 
-    <form method="GET" action="{{ url_for('main.list_countries') }}" class="search-bar">
-        <input type="text" name="search" placeholder="🔍  Search countries..." value="{{ search_term or '' }}" id="country-search">
-        <button type="submit" class="btn">Search</button>
-        {% if search_term %}
-        <a href="{{ url_for('main.list_countries') }}" class="btn btn-ghost">✕ Clear</a>
+    <form method="GET" action="{{ url_for('main.list_countries') }}" class="search-bar" style="margin-bottom:16px;">
+        {% if active_continent %}
+        <input type="hidden" name="continent" value="{{ active_continent }}">
+        {% endif %}
+        <input type="text" name="search" placeholder="Search countries by name..." value="{{ search_term or '' }}" id="country-search" aria-label="Search countries">
+        <button type="submit" class="btn">{{ icon('search', 16) }} Search</button>
+        {% if search_term or active_continent %}
+        <a href="{{ url_for('main.list_countries') }}" class="btn btn-ghost">Reset</a>
         {% endif %}
     </form>
 
-    {% if search_term %}
-    <p style="margin-bottom: 16px; text-align:center;">
-        Showing results for <strong style="color:var(--primary)">"{{ search_term }}"</strong> — {{ countries_pagination.total }} found
+    {% if continents %}
+    <div class="filter-chip-row" aria-label="Filter by continent">
+        <a href="{{ url_for('main.list_countries', search=search_term or None) }}" class="filter-chip {% if not active_continent %}active{% endif %}">All Continents</a>
+        {% for c in continents %}
+        <a href="{{ url_for('main.list_countries', continent=c.name, search=search_term or None) }}" class="filter-chip {% if active_continent == c.name %}active{% endif %}">{{ c.name }}</a>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if search_term or active_continent %}
+    <p style="margin-bottom: 16px; font-size:0.9rem;">
+        Showing <strong>{{ countries_pagination.total }}</strong> countries
+        {% if active_continent %} in <strong>{{ active_continent }}</strong>{% endif %}
+        {% if search_term %} matching <strong>"{{ search_term }}"</strong>{% endif %}.
     </p>
     {% endif %}
 
-    <ul class="card-grid">
+    <ul class="grid-4-fixed">
         {% for country in countries_pagination.items %}
-        <li>
-            <a href="{{ url_for('main.country_detail', name=country.name) }}">{{ country.name }}</a>
-            {% if country.flag_url_svg %}
-            <img src="{{ country.flag_url_svg }}" alt="Flag of {{ country.name }}">
-            {% elif country.flag_url_png %}
-            <img src="{{ country.flag_url_png }}" alt="Flag of {{ country.name }}">
-            {% endif %}
-            {% if country.capital %}
-            <span style="font-size:0.8rem; color:var(--text-muted);">🏙️ {{ country.capital }}</span>
-            {% endif %}
+        <li class="country-tile">
+            <a href="{{ url_for('main.country_detail', name=country.name) }}">
+                {% if country.flag_url_svg %}
+                <img src="{{ country.flag_url_svg }}" alt="Flag of {{ country.name }}" class="flag-frame-3x2">
+                {% elif country.flag_url_png %}
+                <img src="{{ country.flag_url_png }}" alt="Flag of {{ country.name }}" class="flag-frame-3x2">
+                {% endif %}
+            </a>
+            <a href="{{ url_for('main.country_detail', name=country.name) }}" class="country-tile-title">{{ country.name }}</a>
+            <span class="country-tile-sub">
+                {% if country.capital %}{{ country.capital }}{% endif %}
+                {% if country.continent_name %} · {{ country.continent_name }}{% endif %}
+            </span>
         </li>
         {% else %}
-        <li style="grid-column: 1/-1; text-align:center; padding: 40px; border: none; background: none;">
-            <p>No countries found matching "{{ search_term }}".</p>
+        <li style="grid-column: 1/-1; text-align:center; padding: 48px;" class="card">
+            <p>No countries found matching your filters.</p>
         </li>
         {% endfor %}
     </ul>
 
-    <div class="pagination">
+    <div class="pagination" style="margin-top:24px;">
         {% if countries_pagination.has_prev %}
-        <a href="{{ url_for('main.list_countries', page=countries_pagination.prev_num, search=search_term) }}">← Prev</a>
+        <a href="{{ url_for('main.list_countries', page=countries_pagination.prev_num, search=search_term or None, continent=active_continent or None) }}">← Prev</a>
         {% endif %}
-        <span>Page {{ countries_pagination.page }} of {{ countries_pagination.pages }}</span>
+        <span class="mono" style="font-size:0.86rem;">Page {{ countries_pagination.page }} of {{ countries_pagination.pages or 1 }}</span>
         {% if countries_pagination.has_next %}
-        <a href="{{ url_for('main.list_countries', page=countries_pagination.next_num, search=search_term) }}">Next →</a>
+        <a href="{{ url_for('main.list_countries', page=countries_pagination.next_num, search=search_term or None, continent=active_continent or None) }}">Next →</a>
         {% endif %}
     </div>
 </div>

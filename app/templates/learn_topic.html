@@ -1,77 +1,296 @@
 {% extends "base.html" %}
-{% block title %}{{ topic.title }}{% endblock %}
+{% from "_icons.html" import icon %}
+{% from "_diagrams.html" import render_diagram %}
+{% block title %}{{ topic.title }} — Learn{% endblock %}
 
 {% block content %}
-<div class="animate-fade" style="max-width: 780px; margin: 0 auto;">
-    <a href="{{ url_for('main.learn_index') }}" class="btn btn-ghost" style="font-size: 0.85rem; margin-bottom: 18px;">← All Mini-Lessons</a>
-    <div><span class="section-label">{{ topic.icon }} ~{{ topic.minutes }} min read</span></div>
-    <h1 style="margin-bottom: 8px;">{{ topic.title }}</h1>
-    <p style="font-size: 1.08rem; margin-bottom: 24px;">{{ topic.summary }}</p>
+<div class="animate-fade" style="max-width: 900px; margin: 0 auto;">
+    <a href="{{ url_for('main.learn_index') }}" class="btn btn-ghost btn-sm" style="margin-bottom: 16px;">
+        ← All Mini-Lessons
+    </a>
 
-    {% for sec in topic.sections %}
-    <section class="detail-card mb-4">
-        <h2>{{ sec.heading }}</h2>
-        <p style="font-size: 1rem; color: var(--text); line-height: 1.7;">{{ sec.body }}</p>
-    </section>
-    {% endfor %}
-
-    {% if examples %}
-    <section class="detail-card mb-4">
-        <h2>🌍 Real Country Examples</h2>
-        <div class="borders-grid">
-            {% for c in examples %}
-            <a href="{{ url_for('main.country_detail', name=c.name) }}" class="border-badge">
-                {% if c.flag_url_svg or c.flag_url_png %}
-                <img src="{{ c.flag_url_svg or c.flag_url_png }}" alt="" class="border-flag-circle">
-                {% endif %}
-                <span>{{ c.name }}</span>
-            </a>
-            {% endfor %}
+    <div class="card" style="padding: 28px;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+            <span class="icon-badge">{{ icon(topic.icon, 24) }}</span>
+            <div>
+                <span class="section-label">Mini-Lesson · {{ topic.minutes }} min read</span>
+                <h1 style="margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem);">{{ topic.title }}</h1>
+            </div>
         </div>
-    </section>
-    {% endif %}
+        <p style="font-size: 1.02rem; margin-bottom: 22px;">{{ topic.summary }}</p>
 
-    <section class="detail-card mb-4" aria-labelledby="mini-quiz-heading">
-        <h2 id="mini-quiz-heading">✅ Check Your Understanding</h2>
-        {% for q in topic.mini_quiz %}
-        <div class="mini-q" data-correct="{{ q.correct }}" data-explanation="{{ q.explanation }}" style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border);">
-            <p style="color: var(--text); font-weight: 800; margin-bottom: 10px;">{{ loop.index }}. {{ q.question }}</p>
-            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                {% for opt in q.options %}
-                <button type="button" class="btn btn-secondary mini-opt" data-value="{{ opt }}" style="padding: 8px 16px; font-size: 0.88rem;">{{ opt }}</button>
+        <!-- Interactive Visual Lab -->
+        <div class="lab-box" id="interactive-lab" data-lab="{{ topic.lab_type or '' }}">
+            {% if topic.lab_type == 'seasons_slider' %}
+                <div class="lab-head">
+                    <h3>Interactive Lab: Earth’s Axial Tilt &amp; Seasons</h3>
+                    <span class="mono" id="lab-season-readout">June · Summer North / Winter South</span>
+                </div>
+                <input type="range" id="season-month" min="1" max="12" value="6" aria-label="Select month">
+                <div class="lab-scale mono"><span>Jan</span><span>Mar (Equinox)</span><span>Jun (Solstice)</span><span>Sep (Equinox)</span><span>Dec</span></div>
+                <div class="lab-visual-grid">
+                    {{ render_diagram('lat_lng_grid', show_labels=True) }}
+                    <div class="lab-note" id="lab-season-note">
+                        In <strong>June</strong>, the Northern Hemisphere tilts toward the Sun. Overhead sunlight reaches the <strong>Tropic of Cancer (23.44° N)</strong>.
+                    </div>
+                </div>
+
+            {% elif topic.lab_type == 'coastline_explorer' %}
+                <div class="lab-head">
+                    <h3>Interactive Lab: Compare Coastal Landforms</h3>
+                </div>
+                <div class="filter-chip-row" id="coast-tabs">
+                    <button type="button" class="filter-chip active" data-diag="island_archipelago">Island &amp; Archipelago</button>
+                    <button type="button" class="filter-chip" data-diag="lagoon_atoll">Lagoon &amp; Atoll</button>
+                    <button type="button" class="filter-chip" data-diag="peninsula_isthmus">Peninsula &amp; Isthmus</button>
+                    <button type="button" class="filter-chip" data-diag="strait_channel">Strait &amp; Channel</button>
+                </div>
+                <div class="lab-diagram-slot" data-slot="island_archipelago">{{ render_diagram('island_archipelago') }}</div>
+                <div class="lab-diagram-slot" data-slot="lagoon_atoll" style="display:none;">{{ render_diagram('lagoon_atoll') }}</div>
+                <div class="lab-diagram-slot" data-slot="peninsula_isthmus" style="display:none;">{{ render_diagram('peninsula_isthmus') }}</div>
+                <div class="lab-diagram-slot" data-slot="strait_channel" style="display:none;">{{ render_diagram('strait_channel') }}</div>
+                <div style="margin-top:10px;">
+                    <a href="{{ url_for('main.landforms_atlas') }}" class="btn btn-ghost btn-sm">Open Full Landforms Atlas {{ icon('arrow-right', 14) }}</a>
+                </div>
+
+            {% elif topic.lab_type == 'biome_elevation' %}
+                <div class="lab-head">
+                    <h3>Interactive Lab: Latitude &amp; Elevation Temperature</h3>
+                    <span class="mono" id="biome-readout">Lat 0° · Elev 0 m → ~27 °C</span>
+                </div>
+                <div class="lab-sliders-2">
+                    <label>Latitude (<span id="blat-lbl" class="mono">0°</span>)
+                        <input type="range" id="blat-slider" min="0" max="85" value="0">
+                    </label>
+                    <label>Elevation (<span id="belev-lbl" class="mono">0 m</span>)
+                        <input type="range" id="belev-slider" min="0" max="6000" step="250" value="0">
+                    </label>
+                </div>
+                <div class="lab-note" id="biome-note">Tropical lowland — warm year-round with rainforest or savanna ecosystems.</div>
+
+            {% elif topic.lab_type == 'world_clock' %}
+                <div class="lab-head">
+                    <h3>Interactive Lab: 15° Longitude = 1 Hour Solar Clock</h3>
+                    <span class="mono" id="clock-readout">UTC+0 · 12:00</span>
+                </div>
+                <label class="slider-label" for="lon-slider">Longitude Shift (relative to London 0°): <strong class="mono" id="lon-lbl">0°</strong></label>
+                <input type="range" id="lon-slider" min="-180" max="180" step="15" value="0">
+                <div class="lab-scale mono"><span>180°W (-12h)</span><span>90°W (-6h)</span><span>0° UTC</span><span>90°E (+6h)</span><span>180°E (+12h)</span></div>
+                <div class="lab-note" id="clock-note">At <strong>12:00 UTC</strong> (London), solar noon aligns with 0° longitude.</div>
+
+            {% elif topic.lab_type == 'density_dots' %}
+                <div class="lab-head">
+                    <h3>Interactive Lab: 1 km² Population Density Squares</h3>
+                </div>
+                <div class="density-compare">
+                    <div class="density-box">
+                        <strong>Australia (~3.5 / km²)</strong>
+                        <div class="dot-grid" data-dots="4"></div>
+                    </div>
+                    <div class="density-box">
+                        <strong>Japan (~335 / km²)</strong>
+                        <div class="dot-grid" data-dots="36"></div>
+                    </div>
+                    <div class="density-box">
+                        <strong>Singapore (~8,000+ / km²)</strong>
+                        <div class="dot-grid" data-dots="100"></div>
+                    </div>
+                </div>
+                <p style="font-size:0.84rem; margin-top:8px;">Illustrative dot density comparing low, moderate-high, and ultra-dense city-state populations (not to linear scale).</p>
+
+            {% elif topic.lab_type == 'rain_shadow_lab' %}
+                <div class="lab-head">
+                    <h3>Interactive Lab: Orographic Rain Shadow</h3>
+                </div>
+                {{ render_diagram('rain_shadow', show_labels=True) }}
+
+            {% elif topic.lab_type == 'atmosphere_mini' %}
+                <div class="lab-head">
+                    <h3>Interactive Lab: Atmosphere &amp; Geodynamo</h3>
+                </div>
+                <div class="lab-visual-grid">
+                    {{ render_diagram('atmosphere_layers', show_labels=True) }}
+                    {{ render_diagram('geodynamo', show_labels=True) }}
+                </div>
+                <div style="margin-top:10px;">
+                    <a href="{{ url_for('main.earth_studio') }}" class="btn btn-sm">Launch Full Earth Systems Studio {{ icon('arrow-right', 14) }}</a>
+                </div>
+
+            {% elif topic.lab_type == 'economy_sectors' %}
+                <div class="lab-head">
+                    <h3>Interactive Lab: Economic Sectors Example</h3>
+                </div>
+                <div class="sector-example-list">
+                    <div>
+                        <div class="gas-head"><strong>Agrarian / Resource-Focused Example</strong><span class="mono">Agri 25% · Ind 25% · Svc 50%</span></div>
+                        <div class="sector-bar">
+                            <span class="seg-agri" style="width:25%;"></span>
+                            <span class="seg-ind" style="width:25%;"></span>
+                            <span class="seg-svc" style="width:50%;"></span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="gas-head"><strong>Service-Led High-Income Example</strong><span class="mono">Agri 2% · Ind 26% · Svc 72%</span></div>
+                        <div class="sector-bar">
+                            <span class="seg-agri" style="width:2%;"></span>
+                            <span class="seg-ind" style="width:26%;"></span>
+                            <span class="seg-svc" style="width:72%;"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sector-legend mono">
+                    <span><i class="dot-agri"></i> Primary (Agriculture/Resources)</span>
+                    <span><i class="dot-ind"></i> Secondary (Industry/Manufacturing)</span>
+                    <span><i class="dot-svc"></i> Tertiary (Services)</span>
+                </div>
+            {% endif %}
+        </div>
+
+        {% for sec in topic.sections %}
+        <section style="margin-bottom: 20px;">
+            <h2>{{ sec.heading }}</h2>
+            <p style="font-size: 1rem; line-height: 1.72;">{{ sec.body }}</p>
+        </section>
+        {% endfor %}
+
+        {% if examples %}
+        <section style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border);">
+            <h3>Explore Real Examples</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+                {% for c in examples %}
+                <a href="{{ url_for('main.country_detail', name=c.name) }}" class="badge">
+                    {% if c.flag_url_svg %}
+                    <img src="{{ c.flag_url_svg }}" alt="" style="width:18px; height:12px; object-fit:cover; border-radius:2px;">
+                    {% endif %}
+                    {{ c.name }}
+                </a>
                 {% endfor %}
             </div>
-            <div class="mini-feedback explanation-card" role="status" aria-live="polite" style="display: none;"></div>
+        </section>
+        {% endif %}
+    </div>
+
+    <!-- Quick Check-for-Understanding -->
+    <div class="card" style="padding: 28px; margin-top: 24px;">
+        <h2 style="margin-top: 0;">Quick Check ({{ topic.mini_quiz | length }} Questions)</h2>
+        <p style="margin-bottom: 16px;">Untimed practice — check your understanding right away.</p>
+        {% for q in topic.mini_quiz %}
+        <div class="mini-check-item" data-correct="{{ q.correct }}" data-explanation="{{ q.explanation }}"
+             style="padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 14px;">
+            <p style="font-weight: 700; margin-bottom: 10px;">{{ loop.index }}. {{ q.question }}</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                {% for opt in q.options %}
+                <button type="button" class="btn btn-ghost btn-sm mini-opt" data-value="{{ opt }}">{{ opt }}</button>
+                {% endfor %}
+            </div>
+            <div class="mini-feedback" role="status" aria-live="polite" style="display:none; margin-top:10px; font-weight:600; font-size:0.92rem;"></div>
         </div>
         {% endfor %}
-    </section>
-
-    <div class="flex-center mt-4">
-        <a href="{{ url_for('main.quiz', mode='practice') }}" class="btn">🌱 Practice in Quiz</a>
-        <a href="{{ url_for('main.learn_index') }}" class="btn btn-ghost">More Lessons →</a>
     </div>
 </div>
 {% endblock %}
 
 {% block scripts_extra %}
 <script>
-document.querySelectorAll('.mini-q').forEach(block => {
-    const correct = block.dataset.correct;
-    const explanation = block.dataset.explanation;
-    const feedback = block.querySelector('.mini-feedback');
-    const btns = block.querySelectorAll('.mini-opt');
-    btns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            btns.forEach(b => {
-                b.disabled = true;
-                if (b.dataset.value === correct) b.classList.add('option-correct');
-            });
-            const ok = btn.dataset.value === correct;
-            if (!ok) btn.classList.add('option-wrong');
-            feedback.textContent = (ok ? '🎉 Spot on! ' : `Good try — the answer is ${correct}. `) + explanation;
-            feedback.style.display = 'block';
-        });
+document.querySelectorAll('.mini-check-item').forEach(box => {
+  const correct = box.dataset.correct;
+  const explanation = box.dataset.explanation;
+  const fb = box.querySelector('.mini-feedback');
+  box.querySelectorAll('.mini-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ok = btn.dataset.value === correct;
+      box.querySelectorAll('.mini-opt').forEach(b => {
+        b.style.borderColor = (b.dataset.value === correct) ? 'var(--success)' : '';
+      });
+      fb.style.display = 'block';
+      fb.style.color = ok ? 'var(--success)' : 'var(--danger)';
+      fb.textContent = (ok ? 'Correct — ' : 'Not quite — ') + explanation;
     });
+  });
+});
+
+// Seasons slider
+const seasonSlider = document.getElementById('season-month');
+if (seasonSlider) {
+  const MONTHS = ['', 'Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  seasonSlider.addEventListener('input', () => {
+    const m = parseInt(seasonSlider.value, 10);
+    const readout = document.getElementById('lab-season-readout');
+    const note = document.getElementById('lab-season-note');
+    if (m >= 5 && m <= 7) {
+      readout.textContent = MONTHS[m] + ' · Summer North / Winter South';
+      note.textContent = 'Northern Hemisphere tilts toward the Sun; overhead rays sit near the Tropic of Cancer (23.44° N).';
+    } else if (m >= 11 || m === 1) {
+      readout.textContent = MONTHS[m] + ' · Winter North / Summer South';
+      note.textContent = 'Southern Hemisphere tilts toward the Sun; overhead rays sit near the Tropic of Capricorn (23.44° S).';
+    } else {
+      readout.textContent = MONTHS[m] + ' · Equinox Transition';
+      note.textContent = 'Near March and September equinoxes, sunlight strikes the Equator (0°) directly with nearly equal day and night worldwide.';
+    }
+  });
+}
+
+// Coastline tabs
+document.querySelectorAll('#coast-tabs .filter-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#coast-tabs .filter-chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.diag;
+    document.querySelectorAll('.lab-diagram-slot').forEach(slot => {
+      slot.style.display = slot.dataset.slot === target ? '' : 'none';
+    });
+  });
+});
+
+// Biome & elevation slider
+const blat = document.getElementById('blat-slider');
+const belev = document.getElementById('belev-slider');
+if (blat && belev) {
+  const updateBiome = () => {
+    const lat = parseInt(blat.value, 10);
+    const elev = parseInt(belev.value, 10);
+    document.getElementById('blat-lbl').textContent = lat + '°';
+    document.getElementById('belev-lbl').textContent = elev + ' m';
+    const seaTemp = 28 - (lat * 0.55);
+    const temp = Math.round(seaTemp - (elev / 1000) * 6.5);
+    document.getElementById('biome-readout').textContent = `Lat ${lat}° · Elev ${elev} m → ~${temp} °C`;
+    let zone = 'Tropical';
+    if (lat >= 66) zone = 'Polar';
+    else if (lat >= 24) zone = 'Temperate';
+    let desc = `${zone} climate band`;
+    if (temp <= 0) desc += ' — freezing alpine or polar snow/ice conditions.';
+    else if (temp <= 12) desc += ' — cool boreal forest, highland, or tundra.';
+    else if (temp <= 22) desc += ' — mild temperate forest or highland valley.';
+    else desc += ' — warm tropical rainforest, savanna, or hot desert (depending on rain).';
+    document.getElementById('biome-note').textContent = desc;
+  };
+  blat.addEventListener('input', updateBiome);
+  belev.addEventListener('input', updateBiome);
+}
+
+// World clock slider
+const lonSlider = document.getElementById('lon-slider');
+if (lonSlider) {
+  lonSlider.addEventListener('input', () => {
+    const deg = parseInt(lonSlider.value, 10);
+    const hrs = deg / 15;
+    const localHr = (12 + hrs + 24) % 24;
+    const label = (hrs >= 0 ? '+' : '') + hrs;
+    document.getElementById('lon-lbl').textContent = `${Math.abs(deg)}° ${deg > 0 ? 'E' : deg < 0 ? 'W' : ''}`;
+    document.getElementById('clock-readout').textContent = `UTC${label} · ${String(localHr).padStart(2, '0')}:00`;
+    document.getElementById('clock-note').textContent =
+      `When London (0° UTC) is at 12:00 noon, ${Math.abs(deg)}° ${deg >= 0 ? 'East' : 'West'} is roughly ${String(localHr).padStart(2, '0')}:00 solar time.`;
+  });
+}
+
+// Density dots
+document.querySelectorAll('.dot-grid').forEach(grid => {
+  const n = parseInt(grid.dataset.dots, 10) || 4;
+  for (let i = 0; i < n; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'density-dot';
+    grid.appendChild(dot);
+  }
 });
 </script>
 {% endblock %}

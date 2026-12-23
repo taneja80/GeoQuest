@@ -1,0 +1,204 @@
+{
+  "source_name": "USGS / NOAA / CIA World Factbook / FAOSTAT / Encyclopaedia Britannica",
+  "as_of": "2025",
+  "continents": {
+    "Africa": {
+      "label": "Africa",
+      "geology_tectonics": "Mostly an ancient, stable crystalline craton shield, split dramatically along its eastern edge by the active East African Rift System where the Nubian and Somali plates slowly pull apart.",
+      "signature_landforms": "Sahara Desert, East African Great Rift Valley, Nile River Basin and Delta, Congo Basin, Atlas Mountains, Drakensberg Escarpment, Mount Kilimanjaro, Kalahari Basin",
+      "core_resources": "Gold, diamonds, platinum-group metals, cobalt, copper, bauxite, uranium, iron ore, crude petroleum, natural gas, phosphates",
+      "agricultural_staples": "Cassava, maize, yams, sorghum, millet, cocoa, coffee, tea, cotton, groundnuts, palm oil, citrus",
+      "climate_drivers": "Intertropical Convergence Zone (ITCZ) seasonal rain belt, subtropical high-pressure belts (Sahara and Kalahari), cold Benguela and Canary currents, elevation cooling in East African highlands",
+      "source": "USGS Mineral Resources / FAOSTAT / Britannica",
+      "as_of": "2025"
+    },
+    "Asia": {
+      "label": "Asia",
+      "geology_tectonics": "Shaped by the ongoing collision of the Indian Plate with the Eurasian Plate (raising the Himalayas and Tibetan Plateau) and Pacific Plate subduction along the eastern Ring of Fire.",
+      "signature_landforms": "Himalayas, Tibetan Plateau, Ganges–Brahmaputra and Mekong Deltas, Gobi and Arabian Deserts, Siberian Plains, Indonesian and Japanese Archipelagos, Dead Sea Rift",
+      "core_resources": "Crude petroleum, natural gas, coal, rare-earth elements, tin, tungsten, copper, iron ore, nickel, fertile alluvial soils",
+      "agricultural_staples": "Rice, wheat, tea, soybeans, sugarcane, palm oil, rubber, cotton, spices, pulses, freshwater aquaculture",
+      "climate_drivers": "Strong seasonal Asian monsoon winds driven by differential land–sea heating, Himalayan rain shadow (Gobi and Tibetan interior), Siberian continental winter highs, Pacific typhoons",
+      "source": "USGS / NOAA / FAOSTAT / Britannica",
+      "as_of": "2025"
+    },
+    "Europe": {
+      "label": "Europe",
+      "geology_tectonics": "A mosaic of ancient Baltic and Ukrainian shields in the north and younger Alpine fold belts in the south (Alps, Pyrenees, Carpathians) formed by African–Eurasian convergence.",
+      "signature_landforms": "Alps, Pyrenees, Scandinavian Fjords, North European Plain, Danube and Rhine River Basins, Iberian and Italian Peninsulas, Mediterranean Coast and Venetian Lagoon",
+      "core_resources": "Iron ore, coal, natural gas (North Sea), potash, copper, zinc, timber, hydroelectric potential, geothermal energy (Iceland)",
+      "agricultural_staples": "Wheat, barley, potatoes, sugar beets, grapes, olives, rapeseed, apples, dairy products, pork",
+      "climate_drivers": "Warm North Atlantic Current (Gulf Stream extension) moderating western winters, prevailing westerlies, Mediterranean dry-summer subtropical climate, Alpine orographic precipitation",
+      "source": "USGS / European Environment Agency / FAOSTAT",
+      "as_of": "2025"
+    },
+    "North America": {
+      "label": "North America",
+      "geology_tectonics": "Anchored by the Precambrian Canadian Shield; framed by the eroded Appalachian Mountains in the east and the active North American Cordillera (Rockies, Sierra Nevada, Cascades) along the Pacific margin.",
+      "signature_landforms": "Rocky Mountains, Great Plains, Grand Canyon, Great Lakes (glacially carved), Mississippi River Delta, Canadian Shield, Sierra Madre, Isthmus of Panama",
+      "core_resources": "Crude petroleum, natural gas, coal, copper, gold, iron ore, potash, timber, lithium, uranium, rich prairie chernozem soils",
+      "agricultural_staples": "Maize (corn), soybeans, wheat, cotton, beef and dairy, coffee, sugarcane, bananas, citrus, avocados",
+      "climate_drivers": "Unobstructed north–south corridor allowing polar and Gulf air masses to clash across the Great Plains, Pacific westerlies and Cascade/Sierra rain shadows, Atlantic hurricane belt",
+      "source": "USGS / NOAA / FAOSTAT",
+      "as_of": "2025"
+    },
+    "South America": {
+      "label": "South America",
+      "geology_tectonics": "Dominated by subduction of the Nazca Plate beneath the South American Plate, forming the active Andes Mountains, earthquakes, and volcanism along the entire western rim; stable Guiana and Brazilian shields lie east.",
+      "signature_landforms": "Andes Mountains, Amazon Rainforest and Basin, Atacama Desert, Pantanal Wetlands, Pampas Plains, Patagonia Plateau, Iguazu Falls",
+      "core_resources": "Copper, lithium (Lithium Triangle), iron ore, silver, gold, tin, zinc, crude petroleum, bauxite, hydroelectric potential",
+      "agricultural_staples": "Soybeans, coffee, sugarcane, maize, wheat, beef, cacao, bananas, quinoa, grapes, timber",
+      "climate_drivers": "Cold Humboldt Current creating the hyper-arid Atacama Desert, Andean rain shadow over Patagonia, equatorial Amazon moisture recycling ('flying rivers'), seasonal El Niño–Southern Oscillation (ENSO)",
+      "source": "USGS / NOAA / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Oceania": {
+      "label": "Oceania",
+      "geology_tectonics": "Combines the ancient, heavily weathered Australian craton with tectonically active Pacific island arcs, volcanic chains (New Zealand, Vanuatu, Hawaii hotspot), and coral reef platforms.",
+      "signature_landforms": "Great Barrier Reef, Australian Outback, Great Dividing Range, Southern Alps and Milford Sound, New Caledonia Barrier Reef Lagoon, coral atolls and volcanic islands",
+      "core_resources": "Iron ore, bauxite, coal, natural gas, gold, lithium, uranium, nickel, copper, marine fisheries, solar and wind potential",
+      "agricultural_staples": "Wheat, barley, beef, sheep wool and lamb, dairy, sugarcane, tropical fruits, copra (coconut), wine grapes, taro",
+      "climate_drivers": "Subtropical ridge keeping interior Australia arid, Southeast Trade Winds bringing rain to eastern ranges and Pacific islands, ENSO droughts and floods, Southern Ocean storm tracks",
+      "source": "Geoscience Australia / NOAA / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Antarctica": {
+      "label": "Antarctica",
+      "geology_tectonics": "Composed of ancient East Antarctic craton rock and younger West Antarctic rift and volcanic zones, covered by an ice sheet averaging over 2 km thick that holds roughly 70% of Earth's fresh water.",
+      "signature_landforms": "Antarctic Ice Sheet, Transantarctic Mountains, Mount Erebus (active volcano), Ross and Filchner–Ronne Ice Shelves, Subglacial Lake Vostok",
+      "core_resources": "Commercial mining is prohibited under the Antarctic Treaty (1959/1991 Madrid Protocol); primary global value is climate science, freshwater ice, and Southern Ocean krill ecology",
+      "agricultural_staples": "No commercial agriculture; scientific stations rely on shipped supplies and small hydroponic greenhouses",
+      "climate_drivers": "Extreme polar latitude (6-month polar night/day), high surface albedo reflecting sunlight, high ice-sheet elevation, isolating Antarctic Circumpolar Current, katabatic winds",
+      "source": "NSF / British Antarctic Survey / Antarctic Treaty Secretariat",
+      "as_of": "2025"
+    }
+  },
+  "subregions": {
+    "Southeast Asia": {
+      "geology_tectonics": "Sits at the junction of the Eurasian, Indo-Australian, and Philippine Sea plates with extensive volcanic arcs, deep trenches, and Sunda Shelf islands.",
+      "signature_landforms": "Mekong and Irrawaddy Deltas, Malay and Indonesian Archipelagos, Strait of Malacca, karst limestone bays",
+      "core_resources": "Tin, nickel, natural gas, crude petroleum, coal, copper, gold, tropical timber",
+      "agricultural_staples": "Rice, palm oil, natural rubber, coffee, coconuts, spices, aquaculture",
+      "climate_drivers": "Equatorial rainforest climate near 0° latitude and reversing tropical monsoons; warm ocean waters fuel typhoons",
+      "source": "USGS / FAOSTAT",
+      "as_of": "2025"
+    },
+    "South Asia": {
+      "geology_tectonics": "Formed by the rapid northward drift and ongoing collision of the Indian Plate with Eurasia, continually uplifting the Himalayas.",
+      "signature_landforms": "Himalayas, Indo-Gangetic Plain, Ganges–Brahmaputra Delta, Deccan Plateau, Thar Desert, Maldives Coral Atolls",
+      "core_resources": "Coal, iron ore, mica, bauxite, limestone, natural gas, fertile alluvial plains",
+      "agricultural_staples": "Rice, wheat, sugarcane, tea, cotton, jute, pulses, spices, dairy",
+      "climate_drivers": "Classic southwest summer monsoon delivering up to 80% of annual rain and dry northeast winter monsoon",
+      "source": "USGS / FAOSTAT",
+      "as_of": "2025"
+    },
+    "East Asia": {
+      "geology_tectonics": "Features ancient continental blocks in the west/interior and active Pacific subduction arcs generating earthquakes and volcanoes in the east.",
+      "signature_landforms": "Tibetan Plateau, Gobi Desert, Yangtze and Yellow River Basins, Japanese Archipelago, Mount Fuji",
+      "core_resources": "Rare-earth elements, coal, tungsten, graphite, iron ore, hydropower potential",
+      "agricultural_staples": "Rice, wheat, soybeans, tea, citrus, vegetables, marine fisheries",
+      "climate_drivers": "East Asian monsoon system, continental temperature extremes, Kuroshio warm current, western Pacific typhoons",
+      "source": "USGS / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Western Europe": {
+      "geology_tectonics": "Low-lying sedimentary basins bordered by the Hercynian uplands and the young Alpine mountain belt.",
+      "signature_landforms": "Rhine and Seine Valleys, French and Swiss Alps, polders below sea level, English Channel",
+      "core_resources": "Potash, iron ore, timber, offshore wind, nuclear and hydroelectric capacity",
+      "agricultural_staples": "Wheat, sugar beets, grapes, dairy, potatoes, rapeseed, vegetables",
+      "climate_drivers": "Marine west coast climate moderated by the North Atlantic Current and moist westerly winds",
+      "source": "USGS / European Environment Agency",
+      "as_of": "2025"
+    },
+    "Northern Europe": {
+      "geology_tectonics": "Oldest European bedrock (Baltic Shield) reshaped by Pleistocene ice sheets that carved deep fjords, lakes, and moraines.",
+      "signature_landforms": "Scandinavian Fjords (Geirangerfjord), Icelandic volcanic rift on the Mid-Atlantic Ridge, Baltic Sea",
+      "core_resources": "North Sea oil and gas, iron ore, timber, hydropower, geothermal energy, marine fish stocks",
+      "agricultural_staples": "Barley, oats, wheat, potatoes, dairy, greenhouse vegetables (Iceland)",
+      "climate_drivers": "Strong Gulf Stream warmth keeping harbors ice-free far farther north than comparable North American latitudes",
+      "source": "USGS / Nordic Environment Reports",
+      "as_of": "2025"
+    },
+    "Southern Europe": {
+      "geology_tectonics": "Tectonically active convergence zone between African and Eurasian plates with limestone karsts, fold mountains, and active volcanoes (Etna, Vesuvius).",
+      "signature_landforms": "Iberian and Italian Peninsulas, Venetian Lagoon, Strait of Gibraltar, Pyrenees, Apennines, Greek Islands",
+      "core_resources": "Marble, zinc, copper, mercury history, olive soils, solar energy potential",
+      "agricultural_staples": "Olives, grapes, citrus, wheat, tomatoes, almonds, figs",
+      "climate_drivers": "Mediterranean climate with hot, dry summers and mild, wetter winters controlled by shifting subtropical highs",
+      "source": "USGS / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Eastern Europe": {
+      "geology_tectonics": "Dominated by the stable East European Craton and thick glacial loess soils forming some of Earth's richest farmland.",
+      "signature_landforms": "Carpathian Mountains, Great European Plain, Dnieper and Volga Basins, Black Sea lowlands",
+      "core_resources": "Iron ore, coal, natural gas, potash, titanium, chernozem black-earth soils",
+      "agricultural_staples": "Wheat, sunflowers, barley, corn, potatoes, sugar beets",
+      "climate_drivers": "Humid continental climate with warm summers, cold snowy winters, and larger seasonal temperature swings inland",
+      "source": "USGS / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Northern Africa": {
+      "geology_tectonics": "Ancient African shield topped by thick sedimentary basins holding groundwater aquifers and petroleum, framed by the Atlas Mountains.",
+      "signature_landforms": "Sahara Desert, Nile River Valley and Delta, Atlas Mountains, Suez Canal corridor",
+      "core_resources": "Crude petroleum, natural gas, phosphates, iron ore, solar irradiance",
+      "agricultural_staples": "Wheat, olives, dates, citrus, cotton, tomatoes (irrigated valleys)",
+      "climate_drivers": "Subtropical high-pressure descending air creates arid desert conditions; Mediterranean coastal strip receives winter rain",
+      "source": "USGS / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Eastern Africa": {
+      "geology_tectonics": "Active continental rifting along the Great Rift Valley creates volcanic peaks, deep freshwater rift lakes, and geothermal reservoirs.",
+      "signature_landforms": "East African Rift Valley, Mount Kilimanjaro, Lake Victoria, Ethiopian Highlands, Great Migration savannas",
+      "core_resources": "Geothermal energy, gold, natural gas, rare earths, coffee-rich volcanic soils, soda ash",
+      "agricultural_staples": "Coffee, tea, maize, teff, cut flowers, sugarcane, bananas",
+      "climate_drivers": "Elevation cools equatorial temperatures; Indian Ocean monsoons produce bimodal rainy and dry seasons",
+      "source": "USGS / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Western Africa": {
+      "geology_tectonics": "West African Craton hosts mineral-rich greenstone belts and coastal sedimentary basins along the Gulf of Guinea.",
+      "signature_landforms": "Niger River Delta, Sahel transition belt, Lake Volta, Atlantic coastal lagoons",
+      "core_resources": "Gold, bauxite, crude petroleum, natural gas, diamonds, iron ore, manganese",
+      "agricultural_staples": "Cocoa, yams, cassava, millet, sorghum, groundnuts, cashews, palm oil",
+      "climate_drivers": "West African monsoon drives lush coastal rainforests transitioning northward into savanna and dry Sahel",
+      "source": "USGS / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Southern Africa": {
+      "geology_tectonics": "Elevated plateau bounded by the Great Escarpment; rich Precambrian igneous intrusions contain some of Earth's largest metal deposits.",
+      "signature_landforms": "Kalahari and Namib Deserts, Drakensberg Mountains, Okavango Inland Delta, Cape Floristic Region",
+      "core_resources": "Platinum-group metals, gold, diamonds, chromium, manganese, uranium, coal",
+      "agricultural_staples": "Maize, citrus, wine grapes, sugarcane, beef, rooibos tea",
+      "climate_drivers": "Cold Benguela Current creates coastal fog and the Namib Desert; warm Agulhas Current feeds eastern rainfall",
+      "source": "USGS / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Western Asia": {
+      "geology_tectonics": "Collision of the Arabian and Eurasian plates traps massive hydrocarbon basins in the Persian Gulf while uplifting the Zagros and Anatolian highlands.",
+      "signature_landforms": "Arabian Desert, Anatolian Plateau, Strait of Hormuz, Dead Sea Transform Fault, Tigris–Euphrates Basin",
+      "core_resources": "Crude petroleum, natural gas, phosphates, boron, chromium, copper, solar energy",
+      "agricultural_staples": "Dates, wheat, barley, hazelnuts, olives, citrus, pistachios, pomegranates",
+      "climate_drivers": "Subtropical aridity dominates low elevations; winter Mediterranean cyclones bring rain to coastal Levant and Anatolian highlands",
+      "source": "USGS / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Central America": {
+      "geology_tectonics": "Narrow volcanic land bridge formed over the last ~3 million years by subduction of the Cocos Plate, joining North and South America.",
+      "signature_landforms": "Isthmus of Panama, Central American Volcanic Arc, Mesoamerican Barrier Reef",
+      "core_resources": "Hydropower, geothermal energy, nickel, gold, silver, timber, biodiversity",
+      "agricultural_staples": "Coffee, bananas, sugarcane, pineapples, cacao, maize",
+      "climate_drivers": "Trade winds bring heavy Caribbean-side rainfall while Pacific slopes show clearer wet and dry seasons",
+      "source": "USGS / FAOSTAT",
+      "as_of": "2025"
+    },
+    "South America": {
+      "geology_tectonics": "Andean subduction zone alongside stable Brazilian and Guiana crystalline shields.",
+      "signature_landforms": "Andes Mountains, Amazon Basin, Pampas, Atacama Desert, Pantanal Wetlands",
+      "core_resources": "Copper, lithium, iron ore, petroleum, gold, silver, bauxite",
+      "agricultural_staples": "Soybeans, coffee, beef, sugarcane, corn, wheat, cacao",
+      "climate_drivers": "Humboldt Current, Andes rain shadow, Amazon moisture recycling, ENSO cycles",
+      "source": "USGS / FAOSTAT",
+      "as_of": "2025"
+    }
+  }
+}

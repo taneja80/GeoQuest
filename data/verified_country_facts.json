@@ -1,6 +1,6 @@
 {
-  "source_name": "GeoQuest Audited Curated Facts (CIA World Factbook / Britannica)",
-  "as_of": "2024",
+  "source_name": "GeoQuest Audited Curated Facts (CIA World Factbook / USGS / FAOSTAT / Britannica)",
+  "as_of": "2025",
   "countries": {
     "Argentina": {
       "provinces_states": "Buenos Aires Province, Córdoba, Santa Fe, Mendoza, Salta, Patagonia",
@@ -14,7 +14,11 @@
       "imports": "Motor Vehicle Parts, Cars, Refined Petroleum, Telephone/Broadcasting Equipment",
       "geographic_features": "Pampas plains, Andean Mountains, Patagonia plateau, Ibera Wetlands, Iguazu Falls",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Lithium, shale oil and gas, copper, silver, gold, fertile Pampas plains, wind energy",
+      "agricultural_products": "Soybeans, maize (corn), wheat, beef, grapes (wine), sunflower seeds",
+      "economic_highlights": "Major South American agricultural exporter and part of the Andean Lithium Triangle with expanding Patagonian shale and wind energy.",
+      "unique_geographic_features": "Holds both the highest peak (Aconcagua, 6,961 m) and lowest point (Laguna del Carbón, −105 m) in the Americas."
     },
     "Australia": {
       "key_cities": "Sydney, Melbourne, Brisbane",
@@ -32,7 +36,11 @@
       "imports": "Refined Petroleum, Cars, Computers, Delivery Trucks, Broadcasting Equipment",
       "geographic_features": "Great Dividing Range, Outback desert plains, Great Barrier Reef, coastal basins, Nullarbor Plain",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Iron ore, coal, bauxite, lithium, natural gas, gold, uranium, solar irradiance",
+      "agricultural_products": "Wheat, barley, beef, sheep wool and lamb, sugarcane, wine grapes",
+      "economic_highlights": "Leading global exporter of iron ore and lithium for batteries; services and finance make up the majority of GDP.",
+      "unique_geographic_features": "Home to the Great Barrier Reef (world's largest coral reef system) and ancient flat craton geology."
     },
     "Brazil": {
       "key_cities": "São Paulo, Rio de Janeiro, Salvador",
@@ -50,7 +58,11 @@
       "imports": "Refined Petroleum, Integrated Circuits, Mixed Mineral/Chemical Fertilizers, Car parts",
       "geographic_features": "Amazon Rainforest, Brazilian Highlands, Pantanal Wetlands, coastal plains, Cerrado savannah",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Iron ore, bauxite, crude petroleum, hydropower, gold, nickel, timber, fertile Cerrado soils",
+      "agricultural_products": "Soybeans, coffee, sugarcane, beef, poultry, maize, oranges",
+      "economic_highlights": "Latin America's largest economy and a global powerhouse in hydropower, biofuels, soybeans, coffee, and iron ore exports.",
+      "unique_geographic_features": "Contains about 60% of the Amazon Rainforest and the Pantanal, Earth's largest tropical wetland."
     },
     "Canada": {
       "key_cities": "Toronto, Montreal, Vancouver",
@@ -68,7 +80,11 @@
       "imports": "Cars, Motor Vehicle Parts, Delivery Trucks, Computers, Integrated Circuits",
       "geographic_features": "Boreal Forest, Rocky Mountains, Canadian Shield, Great Plains, Arctic tundra, Niagara Falls, Pacific coastline",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Crude petroleum, natural gas, potash, timber, gold, uranium, nickel, fresh water, hydropower",
+      "agricultural_products": "Wheat, canola (rapeseed), barley, soybeans, pulses, dairy, maple syrup",
+      "economic_highlights": "Resource-rich, highly developed service economy linked tightly to North American manufacturing and clean hydroelectricity.",
+      "unique_geographic_features": "Has the world's longest coastline (202,080 km) and more freshwater lakes than all other countries combined."
     },
     "China": {
       "key_cities": "Shanghai, Guangzhou, Shenzhen",
@@ -86,7 +102,11 @@
       "imports": "Integrated Circuits, Crude Petroleum, Iron Ore, Gold, Liquefied Petroleum Gas",
       "geographic_features": "Gobi Desert, Taklamakan Desert, Himalayan Mountains, Tibetan Plateau, Yangtze River basin, North China Plain",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Coal, rare-earth elements, iron ore, tungsten, graphite, hydropower, petroleum, arable river plains",
+      "agricultural_products": "Rice, wheat, maize, soybeans, pork, tea, apples, freshwater aquaculture",
+      "economic_highlights": "World's largest manufacturing hub and leading producer of solar panels, EVs, electronics, and rare-earth minerals.",
+      "unique_geographic_features": "Spans the towering Tibetan Plateau, Taklamakan and Gobi rain-shadow deserts, and fertile eastern river deltas."
     },
     "Egypt": {
       "provinces_states": "Cairo Governorate, Giza, Alexandria, Luxor, Sinai, Aswan",
@@ -100,7 +120,11 @@
       "imports": "Wheat, Crude Petroleum, Packaged Medicaments, Cars, Refined Petroleum",
       "geographic_features": "Nile River valley and delta, Sahara Desert, Sinai Peninsula, coastal plains",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Crude petroleum, natural gas, iron ore, phosphates, limestone, gold, solar power",
+      "agricultural_products": "Cotton, wheat, rice, sugarcane, citrus, tomatoes, dates, olives",
+      "economic_highlights": "Relies on Suez Canal transit fees, tourism, energy exports, remittances, and irrigated Nile Valley agriculture.",
+      "unique_geographic_features": "Over 95% of Egyptians live along the narrow Nile River corridor and fertile fan-shaped Nile Delta."
     },
     "France": {
       "key_cities": "Marseille, Lyon, Toulouse",
@@ -118,7 +142,11 @@
       "imports": "Cars, Gas Turbines, Crude Petroleum, Packaged Medicaments, Refined Petroleum",
       "geographic_features": "Western Plains, French Alps, Pyrenees Mountains, Massif Central, Loire River basin, Mediterranean coast",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Coal (historic), iron ore, bauxite, potash, timber, uranium-fueled grid, arable plains",
+      "agricultural_products": "Wheat, grapes (wine), sugar beets, barley, dairy (cheese), maize, apples",
+      "economic_highlights": "Europe's top agricultural producer alongside aerospace (Airbus), luxury goods, pharmaceuticals, tourism, and low-carbon nuclear power.",
+      "unique_geographic_features": "Known as the 'Hexagon' with coastlines on the Atlantic, English Channel, and Mediterranean, plus Europe's Alps and Pyrenees."
     },
     "Germany": {
       "key_cities": "Munich, Frankfurt, Hamburg",
@@ -136,7 +164,11 @@
       "imports": "Cars, Integrated Circuits, Packaged Medicaments, Petroleum Gas, Motor Vehicle Parts",
       "geographic_features": "North German Plain, Bavarian Alps, Rhine River valley, Black Forest, Central Uplands",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Coal (lignite), potash, natural gas, timber, salt, wind and solar capacity",
+      "agricultural_products": "Wheat, barley, sugar beets, potatoes, rapeseed, pork, dairy",
+      "economic_highlights": "Europe's largest industrial economy, renowned for precision engineering, automobiles, chemicals, machinery, and renewables.",
+      "unique_geographic_features": "Features glaciated northern plains, central uplands, the navigable Rhine corridor, and the Bavarian Alps."
     },
     "India": {
       "key_cities": "Mumbai, Bangalore, Chennai",
@@ -154,7 +186,11 @@
       "imports": "Crude Petroleum, Gold, Coal, Diamonds, Petroleum Gas",
       "geographic_features": "Thar Desert, Himalayan Mountains, Indo-Gangetic Plains, Deccan Plateau, Western and Eastern Ghats, Sundarbans mangroves",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Coal, iron ore, mica, bauxite, titanium, limestone, natural gas, fertile Indo-Gangetic soils",
+      "agricultural_products": "Rice, wheat, milk, sugarcane, tea, cotton, pulses, spices, mangoes",
+      "economic_highlights": "Fast-growing major economy anchored by global IT services, pharmaceuticals, manufacturing, and the world's largest dairy output.",
+      "unique_geographic_features": "Shaped by the uplifting Himalayas, reversing monsoon winds, the Deccan basalt plateau, and the Sundarbans delta."
     },
     "Indonesia": {
       "key_cities": "Surabaya, Bandung, Medan",
@@ -172,7 +208,11 @@
       "imports": "Refined Petroleum, Crude Petroleum, Integrated Circuits, Wheat, Motor Vehicle Parts",
       "geographic_features": "Volcanic archipelagos, tropical rainforests, coastal swamps, high mountain ranges",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Nickel, tin, coal, crude petroleum, natural gas, copper, gold, geothermal energy, timber",
+      "agricultural_products": "Palm oil, rice, natural rubber, coffee, cocoa, coconuts, spices (cloves, nutmeg)",
+      "economic_highlights": "Largest economy in Southeast Asia and the world's top producer of nickel (key for EV batteries) and palm oil.",
+      "unique_geographic_features": "Spans more than 17,000 islands across the Equator and hosts the highest count of active volcanoes on Earth."
     },
     "Italy": {
       "key_cities": "Milan, Naples, Turin",
@@ -190,7 +230,11 @@
       "imports": "Crude Petroleum, Cars, Gas, Packaged Medicaments, Integrated Circuits",
       "geographic_features": "Apennine Mountains, Alps, Po Valley plain, volcanic islands (Etna/Vesuvius), Amalfi coast",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Marble, natural gas, geothermal steam, zinc, potash, fertile Po Valley soils",
+      "agricultural_products": "Olives, grapes (wine), tomatoes, wheat, citrus, rice (Po Valley), hazelnuts",
+      "economic_highlights": "Major industrial and design exporter—machinery, fashion, automotive, food products, and cultural tourism.",
+      "unique_geographic_features": "Boot-shaped peninsula with active volcanoes (Etna, Vesuvius, Stromboli) and the tidal Venetian Lagoon."
     },
     "Japan": {
       "key_cities": "Osaka, Yokohama, Kyoto",
@@ -208,7 +252,11 @@
       "imports": "Crude Petroleum, Petroleum Gas, Coal, Integrated Circuits, Computers",
       "geographic_features": "Volcanic mountain ranges, coastal plains, Mount Fuji, Ryukyu archipelago, steep valleys",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Marine fisheries, forests, geothermal energy, limited minerals (imports most fossil fuels)",
+      "agricultural_products": "Rice, green tea, citrus (mikan), apples, sweet potatoes, seafood",
+      "economic_highlights": "Advanced technology, robotics, automotive, precision electronics, and maritime trade economy with few domestic fossil fuels.",
+      "unique_geographic_features": "Four main volcanic islands along four converging tectonic plates, creating Mount Fuji, hot springs, and frequent earthquakes."
     },
     "Mexico": {
       "key_cities": "Guadalajara, Monterrey, Puebla",
@@ -226,7 +274,11 @@
       "imports": "Refined Petroleum, Integrated Circuits, Motor Vehicle Parts, Computers, Office Machine Parts",
       "geographic_features": "Sierra Madre mountain ranges, Chihuahuan Desert, Yucatan limestone plain, volcanic central plateau, tropical rainforests",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Silver (world's top producer), crude petroleum, natural gas, copper, gold, zinc, lead",
+      "agricultural_products": "Avocados, maize, tomatoes, sugarcane, coffee, citrus, chilies, beef",
+      "economic_highlights": "Highly integrated North American manufacturing hub (autos, electronics, medical devices) plus energy and specialty agriculture.",
+      "unique_geographic_features": "Contains the Yucatán limestone karst peninsula, Sierra Madre ranges, Chihuahuan Desert, and active Trans-Mexican Volcanic Belt."
     },
     "Netherlands": {
       "provinces_states": "North Holland, South Holland, Utrecht, Gelderland, Friesland",
@@ -240,7 +292,11 @@
       "imports": "Crude Petroleum, Computers, Integrated Circuits, Refined Petroleum, Telephones",
       "geographic_features": "Flat coastal lowlands, polders (reclaimed land), Rhine-Meuse-Scheldt delta, sandy beaches",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Natural gas (declining), peat, limestone, salt, fertile reclaimed polder soils, offshore wind",
+      "agricultural_products": "Flowers/tulips, tomatoes, dairy (cheese), potatoes, sugar beets, greenhouse vegetables",
+      "economic_highlights": "Global trade gateway (Port of Rotterdam), high-tech lithography (ASML), and the world's #2 agricultural exporter by value.",
+      "unique_geographic_features": "About 26% of the country sits below sea level, protected by an engineered network of dikes, dunes, and storm-surge barriers."
     },
     "New Zealand": {
       "provinces_states": "Auckland Region, Wellington Region, Canterbury, Otago, Waikato",
@@ -254,7 +310,11 @@
       "imports": "Cars, Crude Petroleum, Refined Petroleum, Delivery Trucks, Computers",
       "geographic_features": "Southern Alps mountains, Canterbury Plains, volcanic North Island plateau, fjords (Milford Sound), thermal geysers",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Geothermal energy, hydropower, natural gas, timber, gold, iron sand, clean marine waters",
+      "agricultural_products": "Dairy, sheep lamb and wool, beef, kiwifruit, apples, wine grapes",
+      "economic_highlights": "Export-oriented agriculture, tourism, and one of the world's highest shares of renewable electricity (hydro, geothermal, wind).",
+      "unique_geographic_features": "Two main islands straddling the Alpine Fault boundary with glaciated fjords (Milford Sound) and geothermal geysers."
     },
     "Russia": {
       "provinces_states": "Moscow Oblast, Saint Petersburg, Krasnodar Krai, Novosibirsk, Tatarstan",
@@ -268,7 +328,11 @@
       "imports": "Cars, Integrated Circuits, Computers, Packaged Medicaments, Broadcasting Equipment",
       "geographic_features": "Siberian Taiga, Ural Mountains, West Siberian Plain, Kamchatka volcanic peninsula, Lake Baikal, Caucasus mountains",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Natural gas, crude petroleum, coal, timber, iron ore, nickel, diamonds, gold, uranium",
+      "agricultural_products": "Wheat (top global exporter), barley, sunflowers, potatoes, sugar beets, oats",
+      "economic_highlights": "Resource-driven economy spanning 11 time zones, supplying major global volumes of energy, metals, fertilizers, and wheat.",
+      "unique_geographic_features": "Contains Lake Baikal—the world's deepest and oldest freshwater lake—and vast Siberian permafrost taiga."
     },
     "Saudi Arabia": {
       "provinces_states": "Riyadh Region, Makkah Region, Eastern Province, Madinah Region, Asir Region",
@@ -282,7 +346,11 @@
       "imports": "Cars, Broadcasting Equipment, Refined Petroleum, Gold, Packaged Medicaments",
       "geographic_features": "Rub' al Khali (Empty Quarter) desert, Sarawat Mountains, coastal plains, arid central plateau",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Crude petroleum (largest conventional reserves), natural gas, gold, copper, phosphates, solar power",
+      "agricultural_products": "Dates, wheat (limited), alfalfa, poultry, dairy (largely reliant on imports and desalination)",
+      "economic_highlights": "World's leading crude oil exporter while diversifying into petrochemicals, mining, logistics, tourism, and solar energy.",
+      "unique_geographic_features": "Home to the Rub' al Khali (Empty Quarter), the world's largest continuous sand desert, and no permanent natural rivers."
     },
     "Singapore": {
       "provinces_states": "Central Region, East Region, North-East Region, West Region, North Region",
@@ -296,7 +364,11 @@
       "imports": "Integrated Circuits, Refined Petroleum, Crude Petroleum, Computers, Gold",
       "geographic_features": "Flat coastal lowlands, reclaimed land, Singapore Strait, urban rainforest reserves",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Strategic deep-water harbor location (almost no land-based minerals or fossil fuels)",
+      "agricultural_products": "Negligible land farming (focuses on vertical urban farming, orchids, and aquaculture; imports >90% of food)",
+      "economic_highlights": "Global financial center, semiconductor/biotech hub, petrochemicals refining center, and one of the busiest transshipment ports.",
+      "unique_geographic_features": "Equatorial island city-state at the southern tip of the Strait of Malacca expanded ~25% through land reclamation."
     },
     "South Africa": {
       "provinces_states": "Gauteng, Western Cape, KwaZulu-Natal, Eastern Cape, Free State",
@@ -310,7 +382,11 @@
       "imports": "Refined Petroleum, Crude Petroleum, Cars, Integrated Circuits, Broadcasting Equipment",
       "geographic_features": "Highveld plateau, Drakensberg Mountains, Table Mountain, Kalahari Desert, coastal plains",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Platinum-group metals, gold, chromium, manganese, diamonds, coal, iron ore, vanadium",
+      "agricultural_products": "Maize, citrus, wine grapes, sugarcane, apples, beef, wool",
+      "economic_highlights": "Most industrialized economy in Africa, anchored by mineral exports, finance, automotive assembly, and specialty fruit/wine.",
+      "unique_geographic_features": "Meets both the Atlantic (cold Benguela) and Indian (warm Agulhas) currents; Table Mountain and Drakensberg anchor its escarpment."
     },
     "South Korea": {
       "key_cities": "Busan, Incheon, Daegu",
@@ -328,7 +404,11 @@
       "imports": "Crude Petroleum, Integrated Circuits, Coal, Gas, Computers",
       "geographic_features": "Mountainous terrain, coastal plains, Jeju volcanic island, river basins",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Coal (limited), tungsten, graphite, marine fisheries (imports most energy and raw materials)",
+      "agricultural_products": "Rice, cabbage (kimchi), garlic, apples, pears, pork, seaweed aquaculture",
+      "economic_highlights": "Global powerhouse in memory semiconductors, shipbuilding, EVs, displays, steel, and cultural exports.",
+      "unique_geographic_features": "Roughly 70% mountainous peninsula with deeply indented western tidal flats and volcanic Jeju Island."
     },
     "Spain": {
       "key_cities": "Barcelona, Valencia, Seville",
@@ -346,7 +426,11 @@
       "imports": "Crude Petroleum, Cars, Petroleum Gas, Packaged Medicaments, Motor Vehicle Parts",
       "geographic_features": "Meseta Central plateau, Pyrenees Mountains, Andalusian plains, Mediterranean beaches, Canary volcanic islands",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Zinc, copper, coal, marble, potash, gypsum, abundant solar and wind energy",
+      "agricultural_products": "Olives (world's top olive oil producer), grapes, oranges, tomatoes, pork, almonds",
+      "economic_highlights": "Major tourism destination, renewable energy leader, automotive manufacturer, and Mediterranean agricultural exporter.",
+      "unique_geographic_features": "Occupies most of the Iberian Peninsula, spanning the high Meseta plateau, Pyrenees, and the European side of Gibraltar."
     },
     "Switzerland": {
       "provinces_states": "Zurich, Geneva, Bern, Vaud, Basel-Stadt, Ticino",
@@ -360,7 +444,11 @@
       "imports": "Gold, Packaged Medicaments, Cars, Jewelry",
       "geographic_features": "Swiss Alps, Central Plateau (Mittelland), Jura Mountains, high Alpine valleys, glacial lakes",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Hydropower, timber, salt, Alpine freshwater (few mined minerals or fossil fuels)",
+      "agricultural_products": "Dairy (cheese, milk), cattle, wheat, potatoes, apples, grapes",
+      "economic_highlights": "High-value precision economy: pharmaceuticals, watches, machinery, banking, insurance, and global research centers.",
+      "unique_geographic_features": "Landlocked Alpine nation containing the source headwaters of Europe's Rhine and Rhône rivers."
     },
     "Türkiye": {
       "provinces_states": "Istanbul, Ankara, Izmir, Antalya, Bursa, Adana",
@@ -374,7 +462,11 @@
       "imports": "Gold, Crude Petroleum, Scrap Iron, Petroleum Gas, Cars",
       "geographic_features": "Anatolian Plateau, Pontic Mountains, Taurus Mountains, Aegean and Mediterranean coastlines, Bosporus strait",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Boron (world's largest reserves), chromium, marble, coal, iron ore, copper, geothermal energy",
+      "agricultural_products": "Hazelnuts (top global producer), figs, apricots, cherries, wheat, cotton, olives, tea",
+      "economic_highlights": "Transcontinental manufacturing, textiles, automotive, construction, tourism, and agricultural powerhouse bridging Europe and Asia.",
+      "unique_geographic_features": "Controls the Bosphorus and Dardanelles straits; home to Pamukkale travertines and Cappadocia volcanic rock formations."
     },
     "United Kingdom": {
       "key_cities": "Birmingham, Manchester, Glasgow",
@@ -392,7 +484,11 @@
       "imports": "Cars, Gold, Crude Petroleum, Refined Petroleum, Broadcasting Equipment",
       "geographic_features": "Rolling hills, rugged highlands, Lake District, coastal cliffs, Pennines range",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "North Sea oil and gas, coal (historic), offshore wind, limestone, arable lowlands",
+      "agricultural_products": "Wheat, barley, rapeseed, potatoes, sheep lamb, dairy, sugar beets",
+      "economic_highlights": "Service-led global economy anchored by London finance, life sciences, aerospace, creative industries, and offshore wind.",
+      "unique_geographic_features": "Island nation on the European shelf warmed far above its high latitude by the North Atlantic Current."
     },
     "United States": {
       "key_cities": "New York, Los Angeles, Chicago",
@@ -410,7 +506,479 @@
       "imports": "Cars, Computers, Crude Petroleum, Packaged Medicaments, Broadcasting Equipment",
       "geographic_features": "Great Plains, Rocky Mountains, Appalachian Mountains, Mojave Desert, coastal basins, Mississippi River valley",
       "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
-      "as_of": "2024"
+      "as_of": "2025",
+      "natural_resources": "Crude petroleum, natural gas, coal, copper, gold, lithium, timber, potash, Midwest fertile soils",
+      "agricultural_products": "Maize (corn), soybeans, wheat, beef, poultry, dairy, almonds, cotton",
+      "economic_highlights": "World's largest economy by nominal GDP—technology, finance, energy, aerospace, healthcare, and agricultural exports.",
+      "unique_geographic_features": "Remarkable span of biomes: Arctic tundra, Great Plains, Grand Canyon, Mississippi Delta, Rockies, and Hawaiian hotspot islands."
+    },
+    "Chile": {
+      "key_cities": "Valparaíso, Concepción, Antofagasta",
+      "key_industries": "Copper & Lithium Mining, Forestry, Fishing/Aquaculture, Wine, Renewable Energy",
+      "climate": "Hyper-arid desert in north, Mediterranean in center, cool wet fjords and subpolar south.",
+      "major_rivers": "Loa River, Biobío River, Baker River",
+      "major_mountains": "Ojos del Salado, Nevado Tres Cruces, Monte San Valentín",
+      "exports": "Copper, Lithium Carbonate, Salmon, Cherries, Wood Pulp",
+      "imports": "Refined Petroleum, Cars, Delivery Trucks, Broadcasting Equipment",
+      "geographic_features": "Atacama Desert, Andes cordillera, Patagonian fjords, Easter Island (Rapa Nui)",
+      "natural_resources": "Copper (world's top producer), lithium, nitrates, iron ore, molybdenum, solar/wind power",
+      "agricultural_products": "Grapes (wine), cherries, blueberries, apples, salmon, forestry timber",
+      "economic_highlights": "Leading global copper exporter and solar/green-hydrogen innovator along its long narrow Andean–Pacific corridor.",
+      "unique_geographic_features": "World's longest north–south country (~4,300 km), containing the hyper-arid Atacama Desert rain shadow.",
+      "source": "CIA World Factbook / USGS / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Colombia": {
+      "key_cities": "Medellín, Cali, Barranquilla, Cartagena",
+      "key_industries": "Energy, Coffee & Horticulture, Textiles, Tourism, Chemicals",
+      "climate": "Tropical along coast and Amazon; cooler highland climates across the three Andean ranges.",
+      "major_rivers": "Magdalena River, Cauca River, Orinoco tributaries",
+      "major_mountains": "Pico Cristóbal Colón, Nevado del Ruiz",
+      "exports": "Crude Petroleum, Coal, Coffee, Gold, Cut Flowers",
+      "imports": "Refined Petroleum, Cars, Packaged Medicaments, Corn",
+      "geographic_features": "Three Andean cordilleras, Amazon rainforest, Caribbean and Pacific coasts, Llanos plains",
+      "natural_resources": "Crude petroleum, coal, natural gas, emeralds (world's finest), gold, nickel, hydropower",
+      "agricultural_products": "Coffee, cut flowers, bananas, sugarcane, avocados, cacao",
+      "economic_highlights": "Only South American country with both Pacific and Caribbean coastlines; major specialty coffee and flower exporter.",
+      "unique_geographic_features": "Ranks among the world's top two most biodiverse nations, especially for bird and orchid species.",
+      "source": "CIA World Factbook / USGS / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Peru": {
+      "key_cities": "Arequipa, Trujillo, Cusco, Iquitos",
+      "key_industries": "Mining, Fishing, Agriculture, Tourism, Textiles",
+      "climate": "Arid coastal desert, cool Andean highlands, humid Amazon rainforest east of the Andes.",
+      "major_rivers": "Amazon River (headwaters), Ucayali River, Marañón River",
+      "major_mountains": "Huascarán (6,768 m), Ausangate",
+      "exports": "Copper, Gold, Zinc, Fishmeal, Blueberries, Grapes",
+      "imports": "Refined Petroleum, Cars, Broadcasting Equipment, Crude Petroleum",
+      "geographic_features": "Andes Mountains, Amazon headwaters, Lake Titicaca (shared), Sechura coastal desert",
+      "natural_resources": "Copper, silver, gold, zinc, lead, iron ore, natural gas, rich Humboldt Current fisheries",
+      "agricultural_products": "Quinoa, potatoes (thousands of native varieties), asparagus, blueberries, coffee, cacao",
+      "economic_highlights": "Top global producer of copper, silver, and fishmeal, with rapidly growing high-value fruit exports.",
+      "unique_geographic_features": "Three sharply contrasting vertical biomes within a short east–west distance; birthplace of the potato.",
+      "source": "CIA World Factbook / USGS / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Ecuador": {
+      "key_cities": "Guayaquil, Cuenca, Manta",
+      "key_industries": "Petroleum, Aquaculture (Shrimp), Agriculture, Eco-Tourism",
+      "climate": "Tropical coastal and Amazon zones; mild spring-like Andean highlands.",
+      "major_rivers": "Guayas River, Napo River, Pastaza River",
+      "major_mountains": "Chimborazo (6,263 m), Cotopaxi (active volcano)",
+      "exports": "Crude Petroleum, Shrimp, Bananas, Cocoa, Cut Flowers",
+      "imports": "Refined Petroleum, Cars, Packaged Medicaments",
+      "geographic_features": "Equator line ('Mitad del Mundo'), Andes volcanoes, Amazon basin, Galápagos Islands",
+      "natural_resources": "Crude petroleum, hydropower, gold, copper, rich marine fisheries",
+      "agricultural_products": "Bananas (world's top exporter), farmed shrimp, cacao, coffee, cut flowers",
+      "economic_highlights": "Global leader in banana and shrimp exports; uses the U.S. dollar as its official currency.",
+      "unique_geographic_features": "Mount Chimborazo's summit is the point on Earth farthest from the planet's center due to the equatorial bulge.",
+      "source": "CIA World Factbook / NASA / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Bolivia": {
+      "key_cities": "Santa Cruz de la Sierra, El Alto, Cochabamba",
+      "key_industries": "Natural Gas, Mining, Agriculture, Textiles",
+      "climate": "Cold dry Altiplano highlands, temperate valleys, humid tropical Amazon lowlands.",
+      "major_rivers": "Mamoré River, Beni River, Pilcomayo River",
+      "major_mountains": "Nevado Sajama (6,542 m), Illimani",
+      "exports": "Natural Gas, Zinc, Gold, Soybean Meal, Silver",
+      "imports": "Refined Petroleum, Cars, Pesticides",
+      "geographic_features": "Salar de Uyuni salt flat, Altiplano plateau, Lake Titicaca, Amazon basin",
+      "natural_resources": "Lithium (largest brine resources), natural gas, tin, zinc, silver, gold",
+      "agricultural_products": "Soybeans, quinoa, sugarcane, maize, potatoes, Brazil nuts",
+      "economic_highlights": "Landlocked Andean economy anchored by natural gas, metals, soy farming, and vast salt-flat lithium reserves.",
+      "unique_geographic_features": "Salar de Uyuni is the world's largest salt flat (~10,582 km²), acting as a giant mirror for satellite calibration.",
+      "source": "CIA World Factbook / USGS / NASA",
+      "as_of": "2025"
+    },
+    "Venezuela": {
+      "key_cities": "Maracaibo, Valencia, Barquisimeto",
+      "key_industries": "Petroleum, Petrochemicals, Mining, Agriculture",
+      "climate": "Tropical and warm; cooler in the Andean highlands.",
+      "major_rivers": "Orinoco River, Caroní River",
+      "major_mountains": "Pico Bolívar, Mount Roraima (tepui)",
+      "exports": "Crude Petroleum, Refined Petroleum, Iron Ore, Gold",
+      "imports": "Refined Petroleum, Corn, Rice, Packaged Medicaments",
+      "geographic_features": "Angel Falls, Guiana Highlands tepuis, Orinoco River Delta, Lake Maracaibo",
+      "natural_resources": "Crude petroleum (largest proven reserves), natural gas, iron ore, gold, bauxite, hydropower",
+      "agricultural_products": "Maize, rice, sugarcane, coffee, cacao, plantains",
+      "economic_highlights": "Economy heavily concentrated around the Orinoco petroleum belt and hydroelectric power.",
+      "unique_geographic_features": "Contains Angel Falls (979 m), Earth's tallest uninterrupted waterfall, plunging from a flat-topped tepui mesa.",
+      "source": "CIA World Factbook / USGS / Britannica",
+      "as_of": "2025"
+    },
+    "Uruguay": {
+      "key_cities": "Salto, Paysandú, Punta del Este",
+      "key_industries": "Agriculture, Renewable Energy, Software & Services, Tourism",
+      "climate": "Mild, humid subtropical with four distinct seasons.",
+      "major_rivers": "Uruguay River, Río Negro, Río de la Plata estuary",
+      "geographic_features": "Rolling grassy plains (Pampas), Atlantic lagoons and sandy beaches",
+      "natural_resources": "Hydropower, wind energy, fertile pastureland, granite, marble",
+      "agricultural_products": "Beef, soybeans, rice, dairy, wheat, forestry wood pulp",
+      "economic_highlights": "Generates over 95% of electricity from renewables (wind, hydro, solar, biomass); stable service and agri-tech exporter.",
+      "unique_geographic_features": "Smallest Spanish-speaking nation in South America, bordering the wide Río de la Plata estuary.",
+      "source": "CIA World Factbook / IEA / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Iceland": {
+      "key_cities": "Kópavogur, Hafnarfjörður, Akureyri",
+      "key_industries": "Geothermal Energy, Aluminum Smelting, Fisheries, Tourism",
+      "climate": "Subpolar oceanic—remarkably mild winters for 64° N due to the Gulf Stream.",
+      "geographic_features": "Mid-Atlantic Ridge rift valley, glaciers (Vatnajökull), geysers, active volcanoes, fjords",
+      "natural_resources": "Geothermal steam, hydropower, rich North Atlantic fisheries, basalt",
+      "agricultural_products": "Sheep lamb, dairy, potatoes, geothermal greenhouse tomatoes and cucumbers",
+      "economic_highlights": "Nearly 100% renewable electricity and heating power aluminum production, data centers, and sustainable fisheries.",
+      "unique_geographic_features": "One of the few places where a divergent oceanic plate boundary (Mid-Atlantic Ridge) rises above sea level.",
+      "source": "USGS / CIA World Factbook",
+      "as_of": "2025"
+    },
+    "Norway": {
+      "key_cities": "Bergen, Trondheim, Stavanger",
+      "key_industries": "Oil & Gas, Hydropower, Shipping, Aquaculture, Green Technology",
+      "climate": "Mild oceanic along the fjord coast thanks to the Gulf Stream; arctic tundra in the far north.",
+      "major_mountains": "Galdhøpiggen (2,469 m)",
+      "geographic_features": "Glaciated fjords (Geirangerfjord), Scandinavian Mountains, Svalbard archipelago",
+      "natural_resources": "North Sea oil and gas, hydropower (~90%+ of electricity), timber, iron ore, fish stocks",
+      "agricultural_products": "Farmed Atlantic salmon, barley, oats, potatoes, dairy",
+      "economic_highlights": "Energy and seafood exporter using revenues to build one of the world's largest sovereign wealth funds.",
+      "unique_geographic_features": "Deeply carved fjord coastline stretches over 25,000 km; experiences the Midnight Sun north of the Arctic Circle.",
+      "source": "CIA World Factbook / UNESCO / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Sweden": {
+      "key_cities": "Gothenburg, Malmö, Uppsala",
+      "key_industries": "Engineering, Automotive, Telecom, Forestry, Mining, Gaming/Tech",
+      "climate": "Temperate south with mild coastal winters; subarctic snowy winters in Lapland.",
+      "geographic_features": "Baltic Shield forests, nearly 100,000 glacial lakes, archipelagos, Kebnekaise peaks",
+      "natural_resources": "Iron ore (Europe's largest deposits), timber, hydropower, copper, zinc, rare-earth discoveries",
+      "agricultural_products": "Wheat, barley, oats, sugar beets, rapeseed, dairy",
+      "economic_highlights": "Innovation-driven export economy combining high-tech industry, clean forestry, and low-carbon electricity.",
+      "unique_geographic_features": "Nearly 70% forested and home to the Stockholm Archipelago (~30,000 islands and islets).",
+      "source": "USGS / CIA World Factbook",
+      "as_of": "2025"
+    },
+    "Finland": {
+      "key_cities": "Espoo, Tampere, Turku, Oulu",
+      "key_industries": "Forestry, Machinery, Clean Tech, Telecom, Gaming",
+      "climate": "Cold continental/subarctic with long bright summer days and snowy winters.",
+      "geographic_features": "Land of ~188,000 lakes, boreal taiga forest, Åland archipelago",
+      "natural_resources": "Timber (over 70% forested), iron ore, copper, nickel, lithium, hydropower",
+      "agricultural_products": "Oats, barley, wheat, sugar beets, potatoes, dairy",
+      "economic_highlights": "Knowledge-based economy transitioning from timber/paper to renewable materials, telecom, and clean energy.",
+      "unique_geographic_features": "Land is still rising steadily (post-glacial rebound) after the melting of Ice Age glaciers.",
+      "source": "USGS / CIA World Factbook",
+      "as_of": "2025"
+    },
+    "Poland": {
+      "key_cities": "Kraków, Gdańsk, Wrocław, Poznań",
+      "key_industries": "Manufacturing, Automotive Parts, IT Services, Food Processing, Mining",
+      "climate": "Temperate continental with warm summers and snowy winters.",
+      "major_rivers": "Vistula River, Oder River",
+      "major_mountains": "Rysy (Tatra Mountains)",
+      "geographic_features": "North European Plain, Masurian Lake District, Baltic coastal dunes, Tatra Mountains",
+      "natural_resources": "Coal, copper, silver, sulfur, natural gas, salt, timber, arable plains",
+      "agricultural_products": "Apples (top EU producer), wheat, potatoes, sugar beets, pork, dairy, poultry",
+      "economic_highlights": "Fast-growing Central European industrial, logistics, and software hub.",
+      "unique_geographic_features": "Białowieża Forest preserves Europe's last primeval lowland forest and free-roaming European bison.",
+      "source": "CIA World Factbook / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Ukraine": {
+      "key_cities": "Kharkiv, Odesa, Dnipro, Lviv",
+      "key_industries": "Agriculture, Metallurgy, IT Services, Heavy Machinery",
+      "climate": "Temperate continental; humid subtropical along the southern Crimean coast.",
+      "major_rivers": "Dnieper River, Dniester River, Southern Bug",
+      "geographic_features": "Expansive black-earth steppe, Carpathian Mountains, Black Sea lowlands",
+      "natural_resources": "Chernozem (ultra-fertile black soil), iron ore, manganese, titanium, coal, lithium, graphite",
+      "agricultural_products": "Sunflower oil (leading global exporter), wheat, corn, barley, soybeans",
+      "economic_highlights": "Historically known as the 'Breadbasket of Europe' for its exceptionally fertile steppe soils.",
+      "unique_geographic_features": "Contains about one-quarter of the world's richest chernozem black-earth farmland.",
+      "source": "CIA World Factbook / FAOSTAT / USGS",
+      "as_of": "2025"
+    },
+    "Greece": {
+      "key_cities": "Thessaloniki, Patras, Heraklion",
+      "key_industries": "Tourism, Maritime Shipping, Agriculture, Food Processing",
+      "climate": "Mediterranean: hot dry summers, mild wetter winters.",
+      "major_mountains": "Mount Olympus (2,917 m)",
+      "geographic_features": "Roughly 6,000 islands and islets (Aegean and Ionian seas), rugged limestone mountains",
+      "natural_resources": "Lignite coal, bauxite, marble, nickel, solar and wind potential",
+      "agricultural_products": "Olives/olive oil, grapes, cotton, peaches, tomatoes, feta/dairy",
+      "economic_highlights": "Controls the world's largest merchant shipping fleet by tonnage alongside strong tourism and Mediterranean foods.",
+      "unique_geographic_features": "One of Europe's longest coastlines (13,676 km) thanks to thousands of islands and deep gulfs.",
+      "source": "CIA World Factbook / UNCTAD",
+      "as_of": "2025"
+    },
+    "Portugal": {
+      "key_cities": "Porto, Braga, Coimbra, Faro",
+      "key_industries": "Tourism, Textiles & Footwear, Renewable Energy, Cork, Automotive",
+      "climate": "Mediterranean in the south; cooler marine Atlantic north.",
+      "major_rivers": "Tagus River, Douro River",
+      "geographic_features": "Atlantic coast, Douro Valley terraces, volcanic Azores and Madeira islands",
+      "natural_resources": "Cork oak forests (world's top cork producer), lithium, tungsten, copper, wind/solar/hydro power",
+      "agricultural_products": "Grapes (wine), olives, cork, almonds, oranges, tomatoes",
+      "economic_highlights": "Global leader in natural cork and rapid adopter of wind, solar, and hydroelectric grid generation.",
+      "unique_geographic_features": "Holds continental Europe's westernmost point (Cabo da Roca) and volcanic mid-Atlantic Azores islands.",
+      "source": "CIA World Factbook / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Ireland": {
+      "key_cities": "Cork, Limerick, Galway",
+      "key_industries": "Pharmaceuticals, Software & Cloud Tech, Medical Devices, Agriculture",
+      "climate": "Mild, damp temperate oceanic ('Emerald Isle') shaped by the Gulf Stream.",
+      "major_rivers": "River Shannon",
+      "geographic_features": "Central limestone lowland rimmed by coastal hills, sea cliffs (Cliffs of Moher), peat bogs",
+      "natural_resources": "Zinc, lead, limestone, natural gas, offshore wind potential, lush pastures",
+      "agricultural_products": "Dairy (butter, cheese), beef, barley, oats, potatoes",
+      "economic_highlights": "Major European hub for global technology firms, pharmaceuticals, and medical-device exports.",
+      "unique_geographic_features": "The Burren features dramatic bare limestone karst pavements supporting rare Arctic and Mediterranean plants side by side.",
+      "source": "CIA World Factbook / Geological Survey Ireland",
+      "as_of": "2025"
+    },
+    "Belgium": {
+      "key_cities": "Antwerp, Ghent, Bruges, Liège",
+      "key_industries": "Chemicals, Pharmaceuticals, Logistics, Food (Chocolate), Diamond Trade",
+      "climate": "Temperate maritime with mild temperatures and year-round light rain.",
+      "geographic_features": "Low coastal plains, central rolling hills, forested Ardennes plateau",
+      "natural_resources": "Silica sand, limestone, construction materials (relies on trade for energy/metals)",
+      "agricultural_products": "Sugar beets, potatoes, wheat, pears, pork, dairy",
+      "economic_highlights": "Port of Antwerp is Europe's second-largest seaport; central EU headquarters hub in Brussels.",
+      "unique_geographic_features": "Densely networked canals, railways, and ports connect Western Europe's largest industrial corridor.",
+      "source": "CIA World Factbook / Eurostat",
+      "as_of": "2025"
+    },
+    "Austria": {
+      "key_cities": "Graz, Linz, Salzburg, Innsbruck",
+      "key_industries": "Precision Machinery, Tourism, Hydropower, Pharmaceuticals, Steel",
+      "climate": "Alpine cold in high peaks; temperate continental in Danube valley.",
+      "major_rivers": "Danube River",
+      "major_mountains": "Grossglockner (3,798 m)",
+      "geographic_features": "Eastern Alps covering ~60% of land, Danube River valley, Lake Neusiedl",
+      "natural_resources": "Hydropower, timber, iron ore, magnesite, salt, graphite",
+      "agricultural_products": "Wheat, maize, sugar beets, apples, grapes, dairy",
+      "economic_highlights": "High-income landlocked industrial and Alpine tourism economy powered largely by hydroelectricity.",
+      "unique_geographic_features": "The Danube links Austria to both the North Sea (via canal) and the Black Sea.",
+      "source": "CIA World Factbook / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Morocco": {
+      "key_cities": "Casablanca, Marrakesh, Tangier, Fez",
+      "key_industries": "Phosphates & Fertilizers, Automotive, Aerospace, Solar Energy, Tourism",
+      "climate": "Mediterranean coast, semi-arid interior, snowy High Atlas peaks, Saharan south.",
+      "major_mountains": "Toubkal (4,167 m, High Atlas)",
+      "geographic_features": "Atlas Mountains, Atlantic and Mediterranean coasts, Strait of Gibraltar, Sahara edge",
+      "natural_resources": "Phosphates (~70% of global known reserves), zinc, lead, silver, solar and wind irradiance",
+      "agricultural_products": "Citrus, olives, tomatoes, wheat, barley, argan oil, sardines",
+      "economic_highlights": "Crucial global supplier of phosphate fertilizers; major automotive hub near Tangier and large concentrated solar plants (Noor).",
+      "unique_geographic_features": "Controls the southern shore of the Strait of Gibraltar, just 14.3 km from Europe.",
+      "source": "USGS / CIA World Factbook / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Algeria": {
+      "key_cities": "Oran, Constantine, Annaba",
+      "key_industries": "Natural Gas, Crude Petroleum, Construction, Agriculture",
+      "climate": "Mediterranean coastal strip; hyper-arid Sahara across more than 80% of the country.",
+      "geographic_features": "Sahara Desert (Hoggar Mountains, Tassili n'Ajjer sandstone plateaus), Tell Atlas",
+      "natural_resources": "Natural gas, crude petroleum, iron ore, phosphates, uranium, solar energy",
+      "agricultural_products": "Dates, wheat, olives, citrus, potatoes, tomatoes",
+      "economic_highlights": "Africa's largest country by area and a top supplier of natural gas to Southern Europe via Mediterranean pipelines.",
+      "unique_geographic_features": "Over four-fifths of its territory lies in the Sahara, yet ancient rock art reveals lush savanna thousands of years ago.",
+      "source": "CIA World Factbook / USGS",
+      "as_of": "2025"
+    },
+    "Nigeria": {
+      "key_cities": "Lagos, Kano, Ibadan, Port Harcourt",
+      "key_industries": "Petroleum, Telecom & Fintech, Film (Nollywood), Agriculture, Cement",
+      "climate": "Equatorial rainy south, tropical savanna center, semi-arid Sahel north.",
+      "major_rivers": "Niger River, Benue River",
+      "geographic_features": "Niger River Delta mangroves, Jos Plateau, Lake Chad basin, coastal lagoons",
+      "natural_resources": "Crude petroleum, natural gas, tin, iron ore, coal, limestone, arable land",
+      "agricultural_products": "Yams (world's top producer), cassava, maize, sorghum, cocoa, palm oil",
+      "economic_highlights": "Africa's most populous nation, pairing major energy production with a booming fintech, telecom, and creative sector in Lagos.",
+      "unique_geographic_features": "The vast Niger Delta forms one of the world's largest wetland mangrove ecosystems.",
+      "source": "CIA World Factbook / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Kenya": {
+      "key_cities": "Mombasa, Kisumu, Nakuru",
+      "key_industries": "Agriculture, Geothermal Energy, Tourism, Mobile Banking & Tech",
+      "climate": "Warm humid Indian Ocean coast, mild equatorial highlands, arid north.",
+      "major_mountains": "Mount Kenya (5,199 m)",
+      "geographic_features": "East African Great Rift Valley, Lake Turkana, Lake Victoria shore, Maasai Mara savannas",
+      "natural_resources": "Geothermal steam (world top-10 producer), soda ash, gold, wildlife habitats",
+      "agricultural_products": "Black tea (major global exporter), cut flowers, coffee, maize, sugarcane, avocados",
+      "economic_highlights": "East Africa's tech and logistics hub, pioneering mobile money (M-Pesa) and generating most grid power from geothermal/hydro.",
+      "unique_geographic_features": "Straddles the Equator yet Mount Kenya carries glaciers thanks to its high elevation.",
+      "source": "CIA World Factbook / IEA / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Ethiopia": {
+      "key_cities": "Dire Dawa, Mekelle, Bahir Dar, Hawassa",
+      "key_industries": "Agriculture, Hydropower, Textiles, Aviation (Ethiopian Airlines)",
+      "climate": "Tropical monsoon moderated strongly by high plateau elevation.",
+      "major_rivers": "Blue Nile (Abay), Awash River, Omo River",
+      "geographic_features": "Ethiopian Highlands, Great Rift Valley, Danakil Depression (−125 m)",
+      "natural_resources": "Hydropower, geothermal energy, potash, gold, tantalum, natural gas",
+      "agricultural_products": "Coffee (ancestral birthplace), teff grain, oilseeds, pulses, cut flowers, cattle",
+      "economic_highlights": "Major African aviation hub investing heavily in renewable hydroelectric capacity (GERD) and industrial parks.",
+      "unique_geographic_features": "Home to the Danakil Depression—one of Earth's hottest, lowest, and most volcanically active rift zones.",
+      "source": "CIA World Factbook / USGS / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Ghana": {
+      "key_cities": "Kumasi, Tamale, Takoradi",
+      "key_industries": "Gold Mining, Cocoa, Petroleum, Services, Digital Tech",
+      "climate": "Tropical; humid forested southwest, drier savanna north.",
+      "major_rivers": "Volta River",
+      "geographic_features": "Lake Volta (one of world's largest reservoirs by area), Gulf of Guinea coast",
+      "natural_resources": "Gold (Africa's top producer), crude petroleum, bauxite, manganese, diamonds, timber",
+      "agricultural_products": "Cocoa (world's #2 producer), cassava, yams, plantains, cashews, oil palm",
+      "economic_highlights": "West African gold, cocoa, and offshore oil exporter with strong coastal trade ports.",
+      "unique_geographic_features": "Lake Volta covers roughly 3.6% of Ghana's land area, supplying hydropower across the country.",
+      "source": "USGS / CIA World Factbook / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Tanzania": {
+      "key_cities": "Dar es Salaam, Arusha, Mwanza, Zanzibar City",
+      "key_industries": "Agriculture, Eco-Tourism, Gold Mining, Natural Gas, Logistics",
+      "climate": "Tropical coast; temperate cooler highlands; semi-arid interior.",
+      "major_mountains": "Mount Kilimanjaro (5,895 m)",
+      "geographic_features": "Kilimanjaro, Serengeti Plains, Ngorongoro Crater, Lake Tanganyika, Zanzibar Archipelago",
+      "natural_resources": "Gold, natural gas, tanzanite (found only here), diamonds, hydropower, coal",
+      "agricultural_products": "Coffee, tea, cashews, cotton, cloves (Zanzibar), maize, sisal",
+      "economic_highlights": "Gateway for East African maritime trade and famous global safari/eco-tourism destination.",
+      "unique_geographic_features": "Hosts Africa's highest peak (Kilimanjaro) and borders Lake Tanganyika, Earth's second-deepest lake.",
+      "source": "USGS / UNESCO / FAOSTAT",
+      "as_of": "2025"
+    },
+    "United Arab Emirates": {
+      "key_cities": "Dubai, Sharjah, Al Ain",
+      "key_industries": "Hydrocarbons, Global Aviation & Logistics, Finance, Tourism, Solar Energy",
+      "climate": "Hot arid desert with very mild winters and high coastal humidity.",
+      "geographic_features": "Persian Gulf coastline, Rub' al Khali dunes, Hajar Mountains, engineered islands",
+      "natural_resources": "Crude petroleum, natural gas, abundant solar irradiance, limestone",
+      "agricultural_products": "Dates, greenhouse vegetables, poultry, dairy (imports most food)",
+      "economic_highlights": "Transformed oil revenues into a global aviation, finance, logistics, and clean-energy research hub.",
+      "unique_geographic_features": "Strategically situated beside the Strait of Hormuz at the crossroads of Europe, Asia, and Africa.",
+      "source": "CIA World Factbook / EIA",
+      "as_of": "2025"
+    },
+    "Israel": {
+      "key_cities": "Tel Aviv, Haifa, Be'er Sheva, Eilat",
+      "key_industries": "High Technology, Cybersecurity, Medical Devices, Water Tech, Diamonds",
+      "climate": "Mediterranean coast, dry steppe interior, arid Negev Desert south.",
+      "geographic_features": "Dead Sea (−431 m, lowest land elevation on Earth), Negev Desert, Jordan Rift Valley",
+      "natural_resources": "Offshore natural gas, potash and bromine (Dead Sea minerals), phosphates, solar energy",
+      "agricultural_products": "Citrus, avocados, dates, tomatoes, dairy (pioneer of drip irrigation)",
+      "economic_highlights": "Innovation-intensive economy leading in desalination, drip irrigation, semiconductors, and software.",
+      "unique_geographic_features": "Shares the Dead Sea—nearly 10× saltier than ocean water—along an active transform plate fault.",
+      "source": "CIA World Factbook / USGS",
+      "as_of": "2025"
+    },
+    "Iran": {
+      "key_cities": "Mashhad, Isfahan, Shiraz, Tabriz",
+      "key_industries": "Petroleum & Natural Gas, Petrochemicals, Steel, Automotive, Agriculture",
+      "climate": "Mostly arid/semi-arid plateau; subtropical Caspian Sea coast in the north.",
+      "major_mountains": "Mount Damavand (5,610 m, Alborz), Zagros Mountains",
+      "geographic_features": "Iranian Plateau, Zagros & Alborz ranges, Dasht-e Lut salt desert, Caspian Sea shore",
+      "natural_resources": "Natural gas (world top-2 reserves), crude petroleum, copper, iron ore, coal, zinc",
+      "agricultural_products": "Pistachios, saffron (world's top producer), dates, pomegranates, wheat, rice",
+      "economic_highlights": "Resource-rich plateau economy controlling the northern shore of the Strait of Hormuz.",
+      "unique_geographic_features": "Dasht-e Lut desert records some of the highest satellite-measured ground surface temperatures on Earth.",
+      "source": "CIA World Factbook / NASA / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Pakistan": {
+      "key_cities": "Karachi, Lahore, Faisalabad, Rawalpindi",
+      "key_industries": "Textiles, Agriculture, Cement, IT Services, Sports Goods",
+      "climate": "Arid/semi-arid plains, summer monsoon rains, alpine glacial north.",
+      "major_rivers": "Indus River",
+      "major_mountains": "K2 (8,611 m), Nanga Parbat (8,126 m)",
+      "geographic_features": "Karakoram & Himalayan peaks, Indus River irrigated plain, Thar Desert, Arabian Sea coast",
+      "natural_resources": "Coal, natural gas, rock salt (Khewra), copper, gold, gypsum, hydropower",
+      "agricultural_products": "Wheat, rice (basmati), sugarcane, cotton, mangoes, milk/dairy",
+      "economic_highlights": "Textiles and Indus-basin agriculture anchor exports alongside growing tech and manufacturing.",
+      "unique_geographic_features": "Holds more glaciers outside the polar regions than almost any country, including the Karakoram peaks.",
+      "source": "USGS / CIA World Factbook / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Bangladesh": {
+      "key_cities": "Chattogram, Khulna, Sylhet, Rajshahi",
+      "key_industries": "Ready-Made Garments/Textiles, Agriculture, Shipbuilding, Pharmaceuticals",
+      "climate": "Tropical monsoon with heavy summer rainfall, warm humid summers, mild dry winters.",
+      "major_rivers": "Ganges (Padma), Brahmaputra (Jamuna), Meghna",
+      "geographic_features": "Ganges–Brahmaputra Delta, Sundarbans mangrove forest, Cox's Bazar beach",
+      "natural_resources": "Natural gas, fertile alluvial soils, dense freshwater river network, coal",
+      "agricultural_products": "Rice, jute (golden fiber), tea, potatoes, mangoes, freshwater fish/shrimp",
+      "economic_highlights": "One of the world's largest apparel exporters, driven by densely connected delta manufacturing.",
+      "unique_geographic_features": "Sits almost entirely on the world's largest river delta—low elevation makes monsoon flooding a major focus.",
+      "source": "UNESCO / CIA World Factbook / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Vietnam": {
+      "key_cities": "Ho Chi Minh City, Da Nang, Hai Phong",
+      "key_industries": "Electronics Assembly, Textiles, Footwear, Agriculture, Aquaculture",
+      "climate": "Tropical monsoon south; humid subtropical north with cooler winters.",
+      "major_rivers": "Mekong River (delta), Red River",
+      "geographic_features": "Hạ Long Bay limestone karsts, Mekong and Red River deltas, Annamite Range",
+      "natural_resources": "Coal, crude petroleum, bauxite, rare-earth elements, hydropower, marine fisheries",
+      "agricultural_products": "Coffee (world's #2, mostly robusta), rice, cashews, black pepper, dragon fruit, shrimp",
+      "economic_highlights": "Fast-growing Southeast Asian electronics, textile, coffee, and seafood export hub.",
+      "unique_geographic_features": "Hạ Long Bay contains ~1,600 eroded limestone karst islands and sea pillars.",
+      "source": "UNESCO / CIA World Factbook / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Thailand": {
+      "key_cities": "Chiang Mai, Phuket, Hat Yai, Pattaya",
+      "key_industries": "Automotive Assembly, Electronics, Tourism, Petrochemicals, Food Processing",
+      "climate": "Tropical monsoon with rainy, cool, and hot seasons.",
+      "major_rivers": "Chao Phraya River, Mekong River (border)",
+      "geographic_features": "Central Chao Phraya alluvial plain, Khorat Plateau, Malay Peninsula limestone bays",
+      "natural_resources": "Natural gas, tin, tungsten, rubberwood, gypsum, marine fisheries",
+      "agricultural_products": "Natural rubber (top global exporter), jasmine rice, cassava, sugarcane, durians, tuna",
+      "economic_highlights": "Major Southeast Asian automotive manufacturing hub ('Detroit of Asia'), tourism destination, and food exporter.",
+      "unique_geographic_features": "Southern peninsula separates the Gulf of Thailand (Pacific) from the Andaman Sea (Indian Ocean).",
+      "source": "CIA World Factbook / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Malaysia": {
+      "key_cities": "George Town (Penang), Johor Bahru, Kuching, Kota Kinabalu",
+      "key_industries": "Semiconductors (Packaging/Testing), Oil & Gas, Palm Oil, Tourism",
+      "climate": "Equatorial rainforest climate—warm, humid, with monsoonal rain all year.",
+      "major_mountains": "Mount Kinabalu (4,095 m, Borneo)",
+      "geographic_features": "Two parts split by the South China Sea: Peninsular Malaysia & East Malaysia (Borneo)",
+      "natural_resources": "Crude petroleum, natural gas, tin, timber, copper, bauxite",
+      "agricultural_products": "Palm oil (world's #2 producer), natural rubber, cocoa, pepper, tropical fruits",
+      "economic_highlights": "Crucial global hub for semiconductor assembly/testing and strategic maritime trade along the Strait of Malacca.",
+      "unique_geographic_features": "Borneo hosts some of the world's oldest tropical rainforests and dramatic karst cave chambers (Mulu).",
+      "source": "USGS / CIA World Factbook / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Philippines": {
+      "key_cities": "Quezon City, Cebu City, Davao City",
+      "key_industries": "BPO/Services, Electronics, Semiconductors, Agriculture, Maritime Crew",
+      "climate": "Tropical maritime with wet/dry seasons and frequent western Pacific typhoons.",
+      "major_mountains": "Mount Apo (2,954 m), Mayon Volcano",
+      "geographic_features": "7,641-island archipelago, Ring of Fire volcanoes, Banaue Rice Terraces, Palawan lagoons",
+      "natural_resources": "Nickel (major global producer), copper, gold, chromite, geothermal energy (world top-3)",
+      "agricultural_products": "Coconuts, rice, bananas, pineapples, sugarcane, mangoes, abaca fiber",
+      "economic_highlights": "Rapidly growing services/BPO and electronics economy anchored by a young English-proficient workforce.",
+      "unique_geographic_features": "Sits along the active western Pacific Ring of Fire with deep ocean trenches (Philippine Trench).",
+      "source": "USGS / CIA World Factbook / FAOSTAT",
+      "as_of": "2025"
+    },
+    "Kazakhstan": {
+      "key_cities": "Almaty, Shymkent, Karaganda",
+      "key_industries": "Petroleum, Uranium & Metals Mining, Grain Farming, Transit Logistics",
+      "climate": "Extreme continental steppe—very hot summers and bitterly cold winters.",
+      "geographic_features": "Vast Eurasian steppe, Caspian Sea shore, Tian Shan peaks, Charyn Canyon",
+      "natural_resources": "Uranium (world's top producer), crude petroleum, natural gas, coal, chromium, copper, gold",
+      "agricultural_products": "Wheat, barley, flaxseed, beef, mutton",
+      "economic_highlights": "World's largest landlocked country and a critical overland Silk Road corridor between China and Europe.",
+      "unique_geographic_features": "Produces over 40% of the world's mined uranium and hosts the Baikonur Cosmodrome space launch complex.",
+      "source": "World Nuclear Association / USGS / CIA World Factbook",
+      "as_of": "2025"
     }
   },
   "native_historic_names": {
