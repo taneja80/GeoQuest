@@ -18,9 +18,9 @@
   position: sticky;
   top: 84px;
 }
-@media (max-width: 960px) {
+@media (max-width: 820px) {
   .detail-two-col { grid-template-columns: 1fr; }
-  .detail-sidebar-sticky { position: static; }
+  .detail-sidebar-sticky { position: static; order: -1; }
 }
 .country-hero {
   display: flex;
@@ -592,9 +592,9 @@ document.addEventListener("DOMContentLoaded", function() {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     const atlasLayer = L.tileLayer(
         isDark
-            ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-            : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-        { maxZoom: 18 }
+            ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
+            : 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+        { maxZoom: 16 }
     ).addTo(map);
 
     const terrainLayer = L.tileLayer(

@@ -197,25 +197,26 @@
 
   {%- elif key == 'lat_lng_grid' -%}
     <rect width="360" height="210" rx="10" fill="var(--diag-sky, rgba(56,189,248,0.08))"/>
-    <circle cx="180" cy="108" r="78" fill="#134e6f" stroke="var(--primary, #38bdf8)" stroke-width="2"/>
+    <circle cx="182" cy="106" r="70" fill="#134e6f" stroke="var(--primary, #38bdf8)" stroke-width="2"/>
     <!-- Latitude parallels -->
-    <line x1="102" y1="108" x2="258" y2="108" stroke="#f59e0b" stroke-width="2.4"/>
-    <path d="M110 78 Q180 86 250 78" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4,3" fill="none"/>
-    <path d="M110 138 Q180 130 250 138" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4,3" fill="none"/>
-    <path d="M138 46 Q180 54 222 46" stroke="#7dd3fc" stroke-width="1.3" stroke-dasharray="3,3" fill="none"/>
-    <path d="M138 170 Q180 162 222 170" stroke="#7dd3fc" stroke-width="1.3" stroke-dasharray="3,3" fill="none"/>
+    <line x1="112" y1="106" x2="252" y2="106" stroke="#f59e0b" stroke-width="2.3"/>
+    <path d="M120 79 Q182 86 244 79" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="4,3" fill="none"/>
+    <path d="M120 133 Q182 126 244 133" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="4,3" fill="none"/>
+    <path d="M144 50 Q182 57 220 50" stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="3,3" fill="none"/>
+    <path d="M144 162 Q182 155 220 162" stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="3,3" fill="none"/>
     <!-- Longitude meridians -->
-    <line x1="180" y1="30" x2="180" y2="186" stroke="#f87171" stroke-width="2"/>
-    <ellipse cx="180" cy="108" rx="34" ry="78" stroke="#e2e8f0" stroke-opacity="0.45" stroke-width="1.1" fill="none"/>
-    <ellipse cx="180" cy="108" rx="60" ry="78" stroke="#e2e8f0" stroke-opacity="0.35" stroke-width="1.1" fill="none"/>
+    <line x1="182" y1="36" x2="182" y2="176" stroke="#f87171" stroke-width="1.9"/>
+    <ellipse cx="182" cy="106" rx="30" ry="70" stroke="#e2e8f0" stroke-opacity="0.45" stroke-width="1" fill="none"/>
+    <ellipse cx="182" cy="106" rx="54" ry="70" stroke="#e2e8f0" stroke-opacity="0.35" stroke-width="1" fill="none"/>
     {% if show_labels %}
-      <text x="64" y="50" text-anchor="end" class="diag-label">Arctic 66.6°N</text>
-      <text x="98" y="82" text-anchor="end" class="diag-label">Cancer 23.4°N</text>
-      <text x="94" y="112" text-anchor="end" class="diag-label">Equator 0°</text>
-      <text x="98" y="142" text-anchor="end" class="diag-label">Capricorn 23.4°S</text>
-      <text x="266" y="42" text-anchor="start" class="diag-label">Prime Meridian 0°</text>
-      <line x1="182" y1="38" x2="262" y2="38" stroke="#f87171" stroke-width="1.1"/>
-      <text x="180" y="200" text-anchor="middle" class="diag-label">15° Longitude = 1 Hour Solar Time</text>
+      <text x="106" y="53" text-anchor="end" class="diag-label" font-size="9.5">Arctic 66.6°N</text>
+      <line x1="110" y1="50" x2="144" y2="50" stroke="#7dd3fc" stroke-width="0.9"/>
+      <text x="106" y="82" text-anchor="end" class="diag-label" font-size="9.5">Cancer 23.4°N</text>
+      <text x="106" y="109" text-anchor="end" class="diag-label" font-size="9.5">Equator 0°</text>
+      <text x="106" y="136" text-anchor="end" class="diag-label" font-size="9.5">Capricorn 23.4°S</text>
+      <text x="256" y="34" text-anchor="start" class="diag-label" font-size="9.5">Prime Meridian 0°</text>
+      <line x1="184" y1="32" x2="252" y2="32" stroke="#f87171" stroke-width="1"/>
+      <text x="182" y="198" text-anchor="middle" class="diag-label" font-size="9.5">15° Longitude = 1 Hour Solar Time</text>
     {% endif %}
 
   {%- elif key == 'earth_interior' -%}

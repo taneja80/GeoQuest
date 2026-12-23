@@ -17,7 +17,7 @@
 
   /* Search box */
   #map-search-wrap {
-    position: absolute; top: 14px; left: 14px; z-index: 800; width: 270px;
+    position: absolute; top: 14px; left: 14px; z-index: 860; width: 270px;
   }
   #map-search-input {
     width: 100%; padding: 9px 14px; border-radius: var(--radius-sm);
@@ -40,17 +40,17 @@
 
   /* Continent filter strip */
   #filter-bar {
-    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
-    z-index: 800; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
-    max-width: calc(100vw - 600px);
+    position: absolute; top: 14px; left: 298px; right: 16px;
+    z-index: 800; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-start;
   }
   .gq-filter {
-    padding: 5px 11px; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600;
-    background: var(--bg-surface); color: var(--text); border: 1px solid var(--border);
-    cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+    padding: 6px 12px; border-radius: var(--radius-sm); font-size: 0.78rem; font-weight: 600;
+    background: var(--bg-surface) !important; color: var(--text) !important; border: 1px solid var(--border) !important;
+    cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1) !important;
   }
-  .gq-filter.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
-  html[data-theme="dark"] .gq-filter.active, html[data-theme="high-contrast"] .gq-filter.active { color: #09111C; }
+  .gq-filter:hover { border-color: var(--primary) !important; color: var(--primary) !important; transform: none; }
+  .gq-filter.active { background: var(--primary) !important; color: #ffffff !important; border-color: var(--primary) !important; }
+  html[data-theme="dark"] .gq-filter.active, html[data-theme="high-contrast"] .gq-filter.active { color: #09111C !important; }
 
   /* Layers Drawer (Top Left under search) */
   #layers-toggle-btn {
@@ -78,11 +78,13 @@
   .lp-swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
   .lp-basemaps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
   .bm-btn {
-    padding: 5px 4px; font-size: 0.72rem; font-weight: 600; border-radius: 4px;
-    background: var(--bg-deep); color: var(--text-muted); border: 1px solid var(--border); cursor: pointer;
+    padding: 5px 6px; font-size: 0.74rem; font-weight: 600; border-radius: 4px;
+    background: var(--bg-deep) !important; color: var(--text) !important; border: 1px solid var(--border) !important; cursor: pointer;
+    box-shadow: none !important;
   }
-  .bm-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
-  html[data-theme="dark"] .bm-btn.active, html[data-theme="high-contrast"] .bm-btn.active { color: #09111C; }
+  .bm-btn:hover { border-color: var(--primary) !important; color: var(--primary) !important; transform: none; }
+  .bm-btn.active { background: var(--primary) !important; color: #ffffff !important; border-color: var(--primary) !important; }
+  html[data-theme="dark"] .bm-btn.active, html[data-theme="high-contrast"] .bm-btn.active { color: #09111C !important; }
 
   /* Live Coordinate & Solar-UTC HUD */
   #coord-hud {
@@ -141,7 +143,7 @@
     font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--text-muted);
     white-space: nowrap; pointer-events: none;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1024px) {
     #filter-bar { display: none; }
     #coord-hud { max-width: calc(100vw - 72px); font-size: 0.68rem; }
   }

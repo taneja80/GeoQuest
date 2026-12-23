@@ -63,12 +63,12 @@
 const map = L.map('mqMap', { worldCopyJump: true }).setView([20, 0], 2);
 const isLight = document.documentElement.getAttribute('data-theme') === 'light';
 const tileUrl = isLight
-  ? 'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png'
-  : 'https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png';
+  ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'
+  : 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}';
 
 L.tileLayer(tileUrl, {
-  attribution: '&copy; OpenStreetMap &copy; CARTO',
-  maxZoom: 18,
+  attribution: 'Tiles &copy; Esri',
+  maxZoom: 16,
 }).addTo(map);
 
 let activeQuestion = null;
