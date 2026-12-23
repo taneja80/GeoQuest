@@ -35,7 +35,7 @@
             <span class="stat">📏 {{ "{:,}".format(item.length_km) }} km</span>
             {% endif %}
             {% if item.area_sq_km is defined and item.area_sq_km %}
-            <span class="stat">📐 {{ "{:,.0f}".format(item.area_sq_km) }} km² <span style="color:var(--text-muted); font-size:0.72rem;">({{ "{:,.0f}".format(item.area_sq_km * 1000000) }} m²)</span></span>
+            <span class="stat">📐 {{ "{:,.0f}".format(item.area_sq_km) }} km²</span>
             {% endif %}
             {% if item.avg_depth_m is defined and item.avg_depth_m %}
             <span class="stat">🌊 Avg {{ "{:,}".format(item.avg_depth_m) }} m deep</span>
@@ -50,12 +50,15 @@
             <span class="stat">🏗️ {{ item.year_built }}</span>
             {% endif %}
             {% if item.latitude is defined and item.latitude is not none and item.longitude is defined and item.longitude is not none %}
-            <span class="stat">🧭 {{ "%.2f"|format(item.latitude) }}°{{ "N" if item.latitude >= 0 else "S" }}, {{ "%.2f"|format(item.longitude|abs) }}°{{ "E" if item.longitude >= 0 else "W" }}</span>
+            <span class="stat">🧭 {{ "%.2f"|format(item.latitude|abs) }}°{{ "N" if item.latitude >= 0 else "S" }}, {{ "%.2f"|format(item.longitude|abs) }}°{{ "E" if item.longitude >= 0 else "W" }}</span>
             {% endif %}
             </div>
 
             {% if item.description %}
             <p style="margin-top: 10px;">{{ item.description }}</p>
+            {% endif %}
+            {% if item.data_source is defined and item.data_source %}
+            <p style="margin-top: 8px; font-size: 0.72rem; color: var(--text-muted);">Source: {{ item.data_source }}{% if item.as_of %} ({{ item.as_of }}){% endif %}</p>
             {% endif %}
         </div>
         {% endfor %}

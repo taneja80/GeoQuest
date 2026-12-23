@@ -26,7 +26,6 @@
             <span class="infographic-icon">📐</span>
             <div class="infographic-value">{{ "{:,.0f}".format(continent.area_sq_km) }} km²</div>
             <div class="infographic-label">Total Area</div>
-            <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 2px;">{{ "{:,.0f}".format(continent.area_sq_km * 1000000) }} m²</div>
         </div>
         {% endif %}
         {% if continent.population %}
@@ -44,7 +43,7 @@
         {% if continent.latitude is not none and continent.longitude is not none %}
         <div class="infographic-tile">
             <span class="infographic-icon">📍</span>
-            <div class="infographic-value" style="font-size: 1rem;">{{ "%.1f"|format(continent.latitude) }}°{{ "N" if continent.latitude >= 0 else "S" }}, {{ "%.1f"|format(continent.longitude|abs) }}°{{ "E" if continent.longitude >= 0 else "W" }}</div>
+            <div class="infographic-value" style="font-size: 1rem;">{{ "%.1f"|format(continent.latitude|abs) }}°{{ "N" if continent.latitude >= 0 else "S" }}, {{ "%.1f"|format(continent.longitude|abs) }}°{{ "E" if continent.longitude >= 0 else "W" }}</div>
             <div class="infographic-label">Center Coordinates</div>
         </div>
         {% endif %}
@@ -107,6 +106,13 @@
     </ul>
     {% else %}
     <p>No countries listed for this continent yet.</p>
+    {% endif %}
+
+    {% if continent.data_source %}
+    <div class="provenance-note">
+        <span>📚 Source: {{ continent.data_source }}</span>
+        {% if continent.as_of %}<span>· Data as of {{ continent.as_of }}</span>{% endif %}
+    </div>
     {% endif %}
 
     <div class="flex-center mt-4">

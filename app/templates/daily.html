@@ -5,50 +5,63 @@
 <div class="quiz-wrapper animate-fade">
     <span class="section-label">📅 Daily Challenge</span>
     <h1 style="margin-bottom: 8px;">Question of the Day</h1>
-    <p style="margin-bottom: 6px;">One question per day. Bonus XP + daily streak multiplier!</p>
+    <p style="margin-bottom: 6px;">The exact same question for everyone today — one try per day!</p>
 
     <div style="text-align:center; margin-bottom: 24px;">
-        <span class="diff-badge" style="font-size: 0.95rem;">
+        <span class="badge" style="font-size: 0.95rem;">
             🔥 Daily Streak: <strong>{{ daily_streak }}</strong> day{{ 's' if daily_streak != 1 }}
         </span>
     </div>
 
     {% if already_done %}
-    <div id="quiz-container" style="text-align:center; padding: 60px 32px;">
-        <div style="font-size: 4rem; margin-bottom: 16px;">✅</div>
-        <h2 style="margin: 0 0 8px; color: var(--success);">Already Completed!</h2>
-        <p>You've already finished today's challenge. Come back tomorrow!</p>
-        <p style="margin-top: 16px;">
-            <span class="diff-badge">🔥 Streak: {{ daily_streak }} day{{ 's' if daily_streak != 1 }}</span>
+    <div id="quiz-container" style="text-align:center; padding: 52px 32px;">
+        <div style="font-size: 3.5rem; margin-bottom: 12px;">
+            {% if daily_record and daily_record.is_correct %}🎉{% else %}✅{% endif %}
+        </div>
+        <h2 style="margin: 0 0 8px; color: var(--primary);">Today's Challenge Complete!</h2>
+        <p>
+            {% if daily_record and daily_record.is_correct %}
+                You got it right and earned +{{ daily_record.bonus_xp }} bonus XP!
+            {% else %}
+                Thanks for trying today! A fresh question unlocks tomorrow.
+            {% endif %}
         </p>
-        <a href="{{ url_for('main.quiz') }}" class="btn" style="margin-top: 24px;">🎮 Play Regular Quiz</a>
+        <div class="flex-center mt-4">
+            <a href="{{ url_for('main.quiz', mode='practice') }}" class="btn">🌱 Practice Quiz</a>
+            <a href="{{ url_for('main.learn_index') }}" class="btn btn-ghost">📚 Mini-Lessons</a>
+        </div>
     </div>
 
     {% elif question %}
     <div id="quiz-container">
         <form id="daily-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="challenge_token" value="{{ challenge_token }}">
+
             {% if question.image_url %}
             <div style="text-align:center;">
-                <img src="{{ question.image_url }}" alt="Quiz Image"
-                     style="max-width:220px; border-radius:10px; border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,0.4); margin-bottom:20px;">
+                <img src="{{ question.image_url }}" alt="{{ question.image_alt or 'Daily quiz image' }}"
+                     style="max-width:220px; border-radius:10px; border:1px solid var(--border); margin-bottom:20px;">
             </div>
             {% endif %}
 
-            <p id="question-text">{{ question.question_text }}</p>
-
-            <div class="quiz-options" id="quiz-options">
-                {% for option in question.options %}
-                <input type="radio" name="answer" value="{{ option }}" id="daily_opt_{{ loop.index }}" required>
-                <label for="daily_opt_{{ loop.index }}" class="quiz-option-label">{{ option }}</label>
-                {% endfor %}
-            </div>
+            <fieldset style="border:none; padding:0; margin:0;">
+                <legend id="question-text">{{ question.question_text }}</legend>
+                <div class="quiz-options" id="quiz-options">
+                    {% for option in question.options %}
+                    <input type="radio" name="answer" value="{{ option }}" id="daily_opt_{{ loop.index }}" required>
+                    <label for="daily_opt_{{ loop.index }}" class="quiz-option-label">{{ option }}</label>
+                    {% endfor %}
+                </div>
+            </fieldset>
 
             <div style="text-align:center;">
-                <button type="submit" class="btn" id="daily-submit">🌟 Submit Answer</button>
+                <button type="submit" class="btn" id="daily-submit">🌟 Submit Daily Answer</button>
             </div>
         </form>
 
-        <div id="daily-result" style="display:none; margin-top: 20px;"></div>
+        <div id="daily-result" role="status" aria-live="polite" style="display:none; margin-top: 20px;"></div>
+        <div id="daily-explanation" class="explanation-card" aria-live="polite" style="display:none;"></div>
     </div>
 
     {% else %}
@@ -63,6 +76,7 @@
 <script>
 const form = document.getElementById('daily-form');
 const resultDiv = document.getElementById('daily-result');
+const expDiv = document.getElementById('daily-explanation');
 const submitBtn = document.getElementById('daily-submit');
 
 if (form) {
@@ -72,7 +86,7 @@ if (form) {
         if (!fd.get('answer')) return;
         submitBtn.disabled = true;
 
-        fetch('{{ url_for("main.daily_challenge") }}', { method: 'POST', body: fd })
+        window.csrfFetch('{{ url_for("main.daily_challenge") }}', { method: 'POST', body: fd })
             .then(r => r.json())
             .then(data => {
                 if (data.error) {
@@ -81,36 +95,32 @@ if (form) {
                     resultDiv.textContent = data.error;
                     return;
                 }
-
-                // Highlight correct
                 document.querySelectorAll('.quiz-option-label').forEach(label => {
                     const input = document.getElementById(label.htmlFor);
                     if (!input) return;
-                    if (input.value === data.correct_answer_was) {
-                        label.style.borderColor = 'rgba(74,222,128,0.7)';
-                        label.style.background = 'rgba(74,222,128,0.12)';
-                        label.style.color = '#4ade80';
-                    } else if (input.checked && !data.correct) {
-                        label.style.borderColor = 'rgba(248,113,113,0.7)';
-                        label.style.background = 'rgba(248,113,113,0.12)';
-                        label.style.color = '#f87171';
-                    }
+                    if (input.value === data.correct_answer_was) label.classList.add('option-correct');
+                    else if (input.checked && !data.correct) label.classList.add('option-wrong');
                     input.disabled = true;
                 });
 
                 resultDiv.style.display = 'block';
                 if (data.correct) {
                     resultDiv.className = 'correct';
-                    resultDiv.innerHTML = `🎉 Correct! +${data.bonus} bonus XP! &nbsp; 🔥 Streak: ${data.daily_streak}`;
+                    resultDiv.textContent = `🎉 Correct! +${data.bonus} bonus XP! Streak: ${data.daily_streak}`;
                 } else {
                     resultDiv.className = 'incorrect';
-                    resultDiv.innerHTML = `The answer was <strong>${data.correct_answer_was}</strong>. Try again tomorrow!`;
+                    resultDiv.textContent = `The answer was ${data.correct_answer_was}. Come back tomorrow for a new challenge!`;
+                }
+
+                if (data.explanation && data.explanation.text) {
+                    expDiv.textContent = '💡 ' + data.explanation.text;
+                    expDiv.style.display = 'block';
                 }
             })
             .catch(() => {
                 resultDiv.style.display = 'block';
                 resultDiv.className = 'incorrect';
-                resultDiv.textContent = 'Connection error.';
+                resultDiv.textContent = 'Connection error. Please try again.';
                 submitBtn.disabled = false;
             });
     });

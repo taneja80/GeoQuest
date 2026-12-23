@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Mini-Lessons{% endblock %}
+
+{% block content %}
+<div class="animate-fade">
+    <span class="section-label">📚 Geography Lab</span>
+    <h1>Understand How the World Works</h1>
+    <p style="max-width: 680px; margin-bottom: 28px;">
+        Short, visual 2-minute lessons that explain the <em>why</em> behind maps, climates, borders, time zones, and where people live. Each lesson ends with a quick check-yourself quiz!
+    </p>
+
+    <div class="explore-grid">
+        {% for t in topics %}
+        <article class="explore-card" style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="font-size: 2.2rem;" aria-hidden="true">{{ t.icon }}</div>
+            <h2 style="margin: 0; font-size: 1.2rem; color: var(--text);">{{ t.title }}</h2>
+            <p style="flex: 1;">{{ t.summary }}</p>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px;">
+                <span class="badge" style="margin: 0;">⏱️ ~{{ t.minutes }} min</span>
+                <a href="{{ url_for('main.learn_topic', slug=t.slug) }}" class="btn" style="padding: 8px 16px; font-size: 0.85rem;">Read Lesson →</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

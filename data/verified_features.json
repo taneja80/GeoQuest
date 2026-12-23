@@ -1,0 +1,682 @@
+{
+  "oceans": [
+    {
+      "name": "Pacific Ocean",
+      "area_sq_km": 165250000,
+      "avg_depth_m": 4280,
+      "max_depth_m": 10994,
+      "latitude": 0.0,
+      "longitude": -160.0,
+      "description": "The Pacific Ocean is the largest and deepest ocean on Earth! It covers more area than all the land on the planet combined. The Mariana Trench, the deepest point on Earth, is found here.",
+      "data_source": "NOAA / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "Atlantic Ocean",
+      "area_sq_km": 106460000,
+      "avg_depth_m": 3646,
+      "max_depth_m": 8376,
+      "latitude": 14.5994,
+      "longitude": -28.6731,
+      "description": "The Atlantic Ocean is the second-largest ocean. It separates the Americas from Europe and Africa. The famous Titanic sank in the North Atlantic in 1912.",
+      "data_source": "NOAA / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "Indian Ocean",
+      "area_sq_km": 70560000,
+      "avg_depth_m": 3741,
+      "max_depth_m": 7258,
+      "latitude": -20.0,
+      "longitude": 80.0,
+      "description": "The Indian Ocean is the third-largest ocean and the warmest of them all! It's home to beautiful coral reefs and tropical islands.",
+      "data_source": "NOAA / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "Southern Ocean",
+      "area_sq_km": 21960000,
+      "avg_depth_m": 3270,
+      "max_depth_m": 7236,
+      "latitude": -65.0,
+      "longitude": 0.0,
+      "description": "The Southern Ocean surrounds Antarctica. It has the strongest ocean currents in the world and is home to penguins, seals, and whales!",
+      "data_source": "NOAA / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "Arctic Ocean",
+      "area_sq_km": 14060000,
+      "avg_depth_m": 1205,
+      "max_depth_m": 5567,
+      "latitude": 90.0,
+      "longitude": 0.0,
+      "description": "The Arctic Ocean is the smallest and shallowest ocean. Much of it is covered in sea ice. Polar bears roam the ice above while narwhals swim below!",
+      "data_source": "NOAA / Encyclopaedia Britannica",
+      "as_of": "2024"
+    }
+  ],
+  "mountains": [
+    {
+      "name": "Mount Everest",
+      "elevation_m": 8849,
+      "location": "Nepal / China",
+      "latitude": 27.9881,
+      "longitude": 86.925,
+      "description": "Mount Everest is the highest mountain above sea level at 8,848.86 m (officially measured by Nepal and China in 2020). Climbers from around the world dream of reaching its summit in the Himalayas.",
+      "data_source": "USGS / Survey of Nepal & China",
+      "as_of": "2024"
+    },
+    {
+      "name": "K2",
+      "elevation_m": 8611,
+      "location": "Pakistan / China",
+      "latitude": 35.8825,
+      "longitude": 76.5133,
+      "description": "K2 is the second tallest mountain and is considered even harder to climb than Everest. It's nicknamed the 'Savage Mountain'.",
+      "data_source": "USGS / Survey of Nepal & China",
+      "as_of": "2024"
+    },
+    {
+      "name": "Kangchenjunga",
+      "elevation_m": 8586,
+      "location": "Nepal / India",
+      "latitude": 27.7025,
+      "longitude": 88.1475,
+      "description": "Kangchenjunga is the third highest mountain. Its name means 'Five Treasures of Snow' because it has five peaks.",
+      "data_source": "USGS / Survey of Nepal & China",
+      "as_of": "2024"
+    },
+    {
+      "name": "Mount Kilimanjaro",
+      "elevation_m": 5895,
+      "location": "Tanzania, Africa",
+      "latitude": -3.0674,
+      "longitude": 37.3556,
+      "description": "Kilimanjaro is the tallest mountain in Africa. It's actually a dormant volcano with snow on top, even though it's near the equator!",
+      "data_source": "USGS / Survey of Nepal & China",
+      "as_of": "2024"
+    },
+    {
+      "name": "Denali",
+      "elevation_m": 6190,
+      "location": "Alaska, USA",
+      "latitude": 63.0692,
+      "longitude": -151.007,
+      "description": "Denali is the highest peak in North America. It was formerly called Mount McKinley. It's famous for its extreme cold weather.",
+      "data_source": "USGS / Survey of Nepal & China",
+      "as_of": "2024"
+    },
+    {
+      "name": "Mont Blanc",
+      "elevation_m": 4808,
+      "location": "France / Italy",
+      "latitude": 45.8326,
+      "longitude": 6.8652,
+      "description": "Mont Blanc means 'White Mountain' in French. It's the tallest mountain in the Alps and a popular destination for skiers.",
+      "data_source": "USGS / Survey of Nepal & China",
+      "as_of": "2024"
+    },
+    {
+      "name": "Aconcagua",
+      "elevation_m": 6961,
+      "location": "Argentina, South America",
+      "latitude": -32.6532,
+      "longitude": -70.0109,
+      "description": "Aconcagua is the highest mountain in South America and the tallest mountain outside of Asia!",
+      "data_source": "USGS / Survey of Nepal & China",
+      "as_of": "2024"
+    },
+    {
+      "name": "Mount Fuji",
+      "elevation_m": 3776,
+      "location": "Japan",
+      "latitude": 35.3606,
+      "longitude": 138.7274,
+      "description": "Mount Fuji is Japan's tallest mountain and a sacred symbol. Its perfect cone shape makes it one of the most beautiful mountains in the world.",
+      "data_source": "USGS / Survey of Nepal & China",
+      "as_of": "2024"
+    },
+    {
+      "name": "Matterhorn",
+      "elevation_m": 4478,
+      "location": "Switzerland / Italy",
+      "latitude": 45.9763,
+      "longitude": 7.6586,
+      "description": "The Matterhorn is one of the most photographed mountains in the world. Its pyramid shape inspired the Toblerone chocolate logo!",
+      "data_source": "USGS / Survey of Nepal & China",
+      "as_of": "2024"
+    },
+    {
+      "name": "Mount Elbrus",
+      "elevation_m": 5642,
+      "location": "Russia",
+      "latitude": 43.3499,
+      "longitude": 42.4453,
+      "description": "Mount Elbrus is the highest mountain in Europe. It's a dormant volcano located in the Caucasus mountain range.",
+      "data_source": "USGS / Survey of Nepal & China",
+      "as_of": "2024"
+    }
+  ],
+  "rivers": [
+    {
+      "name": "Nile",
+      "length_km": 6650,
+      "location": "Africa (11 countries)",
+      "latitude": 25.0,
+      "longitude": 32.0,
+      "description": "The Nile is traditionally recognized as the longest river in the world (~6,650 km), though some studies measure the Amazon slightly longer depending on its headwater source. Ancient Egypt thrived along the Nile, which flows northward into the Mediterranean Sea.",
+      "data_source": "Encyclopaedia Britannica / USGS",
+      "as_of": "2024"
+    },
+    {
+      "name": "Amazon",
+      "length_km": 6400,
+      "location": "South America (Brazil, Peru, Colombia)",
+      "latitude": -3.1,
+      "longitude": -60.0,
+      "description": "The Amazon carries more water than any other river — about 20% of all fresh water that flows into the oceans! The Amazon Rainforest surrounds it.",
+      "data_source": "Encyclopaedia Britannica / USGS",
+      "as_of": "2024"
+    },
+    {
+      "name": "Yangtze",
+      "length_km": 6300,
+      "location": "China",
+      "latitude": 30.8,
+      "longitude": 111.0,
+      "description": "The Yangtze is the longest river in Asia and the third longest in the world. The massive Three Gorges Dam is built on it.",
+      "data_source": "Encyclopaedia Britannica / USGS",
+      "as_of": "2024"
+    },
+    {
+      "name": "Mississippi",
+      "length_km": 3730,
+      "location": "United States",
+      "latitude": 32.3,
+      "longitude": -90.9,
+      "description": "The Mississippi River flows through the heart of the United States. Mark Twain wrote famous stories about life on this river!",
+      "data_source": "Encyclopaedia Britannica / USGS",
+      "as_of": "2024"
+    },
+    {
+      "name": "Ganges",
+      "length_km": 2525,
+      "location": "India / Bangladesh",
+      "latitude": 25.3,
+      "longitude": 83.0,
+      "description": "The Ganges is considered a sacred river in Hinduism. Millions of people depend on it for drinking water and farming.",
+      "data_source": "Encyclopaedia Britannica / USGS",
+      "as_of": "2024"
+    },
+    {
+      "name": "Danube",
+      "length_km": 2850,
+      "location": "Europe (10 countries)",
+      "latitude": 47.8,
+      "longitude": 17.1,
+      "description": "The Danube flows through more countries than any other river in the world — 10 countries! The famous waltz 'The Blue Danube' was written about it.",
+      "data_source": "Encyclopaedia Britannica / USGS",
+      "as_of": "2024"
+    },
+    {
+      "name": "Congo",
+      "length_km": 4700,
+      "location": "Central Africa",
+      "latitude": -1.0,
+      "longitude": 22.0,
+      "description": "The Congo is the deepest river in the world, reaching depths of over 220 meters! It flows through dense tropical rainforest.",
+      "data_source": "Encyclopaedia Britannica / USGS",
+      "as_of": "2024"
+    },
+    {
+      "name": "Mekong",
+      "length_km": 4350,
+      "location": "Southeast Asia (6 countries)",
+      "latitude": 16.0,
+      "longitude": 105.0,
+      "description": "The Mekong River is the lifeline of Southeast Asia. Its floating markets in Vietnam and Cambodia are world-famous!",
+      "data_source": "Encyclopaedia Britannica / USGS",
+      "as_of": "2024"
+    },
+    {
+      "name": "Volga",
+      "length_km": 3530,
+      "location": "Russia",
+      "latitude": 56.3,
+      "longitude": 43.9,
+      "description": "The Volga is the longest river in Europe. Russians call it 'Mother Volga' because it's so important to their country.",
+      "data_source": "Encyclopaedia Britannica / USGS",
+      "as_of": "2024"
+    },
+    {
+      "name": "Rhine",
+      "length_km": 1230,
+      "location": "Europe (6 countries)",
+      "latitude": 50.4,
+      "longitude": 7.6,
+      "description": "The Rhine flows past fairy-tale castles in Germany. It has been an important trade route for thousands of years!",
+      "data_source": "Encyclopaedia Britannica / USGS",
+      "as_of": "2024"
+    }
+  ],
+  "deserts": [
+    {
+      "name": "Sahara Desert",
+      "area_sq_km": 9200000,
+      "location": "North Africa",
+      "latitude": 23.4,
+      "longitude": 12.6,
+      "description": "The Sahara is the largest hot desert in the world — almost as big as the entire United States! Temperatures can reach 50°C (122°F).",
+      "data_source": "USGS / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "Arabian Desert",
+      "area_sq_km": 2330000,
+      "location": "Middle East",
+      "latitude": 23.5,
+      "longitude": 46.0,
+      "description": "The Arabian Desert covers most of the Arabian Peninsula. It has huge sand dunes called 'sand seas' and is rich in oil beneath its surface.",
+      "data_source": "USGS / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "Gobi Desert",
+      "area_sq_km": 1295000,
+      "location": "Mongolia / China",
+      "latitude": 42.6,
+      "longitude": 103.4,
+      "description": "The Gobi is a cold desert where temperatures can drop to -40°C in winter! Many dinosaur fossils have been discovered here.",
+      "data_source": "USGS / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "Kalahari Desert",
+      "area_sq_km": 900000,
+      "location": "Southern Africa",
+      "latitude": -23.0,
+      "longitude": 22.0,
+      "description": "The Kalahari is home to the San people, one of the oldest groups of humans on Earth. Despite being a desert, it has surprising amounts of wildlife.",
+      "data_source": "USGS / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "Atacama Desert",
+      "area_sq_km": 105000,
+      "location": "Chile, South America",
+      "latitude": -24.5,
+      "longitude": -69.3,
+      "description": "The Atacama is the driest place on Earth! Some weather stations there have NEVER recorded rain. NASA uses it to test Mars rovers.",
+      "data_source": "USGS / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "Antarctic Desert",
+      "area_sq_km": 14200000,
+      "location": "Antarctica",
+      "latitude": -82.0,
+      "longitude": 135.0,
+      "description": "Antarctica is actually the largest desert in the world! It barely gets any precipitation. It's a frozen desert covered in ice.",
+      "data_source": "USGS / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "Sonoran Desert",
+      "area_sq_km": 310000,
+      "location": "USA / Mexico",
+      "latitude": 32.2,
+      "longitude": -112.9,
+      "description": "The Sonoran Desert is famous for its giant saguaro cacti that can grow up to 12 meters tall and live for 200 years!",
+      "data_source": "USGS / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "Thar Desert",
+      "area_sq_km": 200000,
+      "location": "India / Pakistan",
+      "latitude": 27.0,
+      "longitude": 71.0,
+      "description": "The Thar Desert is also called the Great Indian Desert. It's one of the most densely populated deserts in the world.",
+      "data_source": "USGS / Encyclopaedia Britannica",
+      "as_of": "2024"
+    }
+  ],
+  "forests": [
+    {
+      "name": "Amazon Rainforest",
+      "area_sq_km": 5500000,
+      "location": "South America (9 countries)",
+      "latitude": -3.4653,
+      "longitude": -62.2159,
+      "description": "The Amazon Rainforest is the largest tropical rainforest on Earth! It produces about 6% of the world's oxygen and is home to 10% of all species.",
+      "data_source": "FAO / WWF",
+      "as_of": "2024"
+    },
+    {
+      "name": "Congo Rainforest",
+      "area_sq_km": 2000000,
+      "location": "Central Africa",
+      "latitude": 1.0,
+      "longitude": 22.0,
+      "description": "The Congo Rainforest is the second-largest tropical forest. It's home to gorillas, forest elephants, and okapis!",
+      "data_source": "FAO / WWF",
+      "as_of": "2024"
+    },
+    {
+      "name": "Daintree Rainforest",
+      "area_sq_km": 1200,
+      "location": "Australia",
+      "latitude": -16.17,
+      "longitude": 145.42,
+      "description": "The Daintree is the oldest tropical rainforest in the world — over 180 million years old! It's older than the Amazon.",
+      "data_source": "FAO / WWF",
+      "as_of": "2024"
+    },
+    {
+      "name": "Black Forest",
+      "area_sq_km": 6009,
+      "location": "Germany",
+      "latitude": 48.0,
+      "longitude": 8.2,
+      "description": "The Black Forest is famous for cuckoo clocks, cherry cake, and fairy tales! The Brothers Grimm set many stories here.",
+      "data_source": "FAO / WWF",
+      "as_of": "2024"
+    },
+    {
+      "name": "Taiga (Boreal Forest)",
+      "area_sq_km": 17000000,
+      "location": "Russia, Canada, Scandinavia",
+      "latitude": 60.0,
+      "longitude": 90.0,
+      "description": "The Taiga is the largest land biome on Earth, stretching across Russia and Canada. It's a vast forest of pine, spruce, and fir trees.",
+      "data_source": "FAO / WWF",
+      "as_of": "2024"
+    },
+    {
+      "name": "Tongass National Forest",
+      "area_sq_km": 68000,
+      "location": "Alaska, USA",
+      "latitude": 57.0,
+      "longitude": -134.0,
+      "description": "The Tongass is the largest national forest in the United States. It's a temperate rainforest full of bears, eagles, and salmon.",
+      "data_source": "FAO / WWF",
+      "as_of": "2024"
+    },
+    {
+      "name": "Sundarbans",
+      "area_sq_km": 10000,
+      "location": "India / Bangladesh",
+      "latitude": 21.9,
+      "longitude": 89.2,
+      "description": "The Sundarbans is the largest mangrove forest in the world. It's the home of the Royal Bengal Tiger and is partly underwater!",
+      "data_source": "FAO / WWF",
+      "as_of": "2024"
+    },
+    {
+      "name": "Białowieża Forest",
+      "area_sq_km": 1500,
+      "location": "Poland / Belarus",
+      "latitude": 52.75,
+      "longitude": 23.87,
+      "description": "Białowieża is one of the last ancient forests in Europe. It's home to the European bison, the heaviest land animal in Europe!",
+      "data_source": "FAO / WWF",
+      "as_of": "2024"
+    }
+  ],
+  "volcanoes": [
+    {
+      "name": "Mount Vesuvius",
+      "elevation_m": 1281,
+      "location": "Italy",
+      "status": "Active",
+      "latitude": 40.821,
+      "longitude": 14.426,
+      "description": "Vesuvius famously buried the Roman cities of Pompeii and Herculaneum in 79 CE. It is one of mainland Europe's most closely monitored active volcanoes (alongside nearby Campi Flegrei).",
+      "data_source": "Smithsonian Global Volcanism Program",
+      "as_of": "2024"
+    },
+    {
+      "name": "Krakatoa",
+      "elevation_m": 813,
+      "location": "Indonesia",
+      "status": "Active",
+      "latitude": -6.102,
+      "longitude": 105.423,
+      "description": "Krakatoa's 1883 eruption was one of the loudest sounds in recorded history — it was heard 4,800 km away! A new island is growing in its place.",
+      "data_source": "Smithsonian Global Volcanism Program",
+      "as_of": "2024"
+    },
+    {
+      "name": "Mauna Loa",
+      "elevation_m": 4169,
+      "location": "Hawaii, USA",
+      "status": "Active",
+      "latitude": 19.475,
+      "longitude": -155.608,
+      "description": "Mauna Loa is the largest active volcano on Earth. Measured from the ocean floor, it's actually taller than Mount Everest!",
+      "data_source": "Smithsonian Global Volcanism Program",
+      "as_of": "2024"
+    },
+    {
+      "name": "Mount Etna",
+      "elevation_m": 3357,
+      "location": "Sicily, Italy",
+      "status": "Active",
+      "latitude": 37.751,
+      "longitude": 14.994,
+      "description": "Mount Etna is Europe's most active volcano and has been erupting for thousands of years. Ancient Greeks believed it was the forge of Hephaestus!",
+      "data_source": "Smithsonian Global Volcanism Program",
+      "as_of": "2024"
+    },
+    {
+      "name": "Mount Pinatubo",
+      "elevation_m": 1486,
+      "location": "Philippines",
+      "status": "Active",
+      "latitude": 15.143,
+      "longitude": 120.35,
+      "description": "Pinatubo's 1991 eruption was one of the largest in the 20th century. It cooled the entire Earth's temperature by about 0.5°C for a year!",
+      "data_source": "Smithsonian Global Volcanism Program",
+      "as_of": "2024"
+    },
+    {
+      "name": "Kilauea",
+      "elevation_m": 1247,
+      "location": "Hawaii, USA",
+      "status": "Active",
+      "latitude": 19.421,
+      "longitude": -155.287,
+      "description": "Kilauea is one of the most active volcanoes on Earth. In Hawaiian mythology, it's the home of Pele, the goddess of fire.",
+      "data_source": "Smithsonian Global Volcanism Program",
+      "as_of": "2024"
+    },
+    {
+      "name": "Mount St. Helens",
+      "elevation_m": 2549,
+      "location": "Washington, USA",
+      "status": "Active",
+      "latitude": 46.191,
+      "longitude": -122.196,
+      "description": "Mount St. Helens erupted dramatically in 1980, blowing off the entire top of the mountain. The surrounding area has since recovered beautifully.",
+      "data_source": "Smithsonian Global Volcanism Program",
+      "as_of": "2024"
+    },
+    {
+      "name": "Mount Tambora",
+      "elevation_m": 2850,
+      "location": "Indonesia",
+      "status": "Active",
+      "latitude": -8.249,
+      "longitude": 118.0,
+      "description": "Tambora's 1815 eruption was the most powerful in recorded history. It caused the 'Year Without a Summer' in 1816, with snow falling in June in Europe!",
+      "data_source": "Smithsonian Global Volcanism Program",
+      "as_of": "2024"
+    }
+  ],
+  "wonders": [
+    {
+      "name": "Great Wall of China",
+      "location": "China",
+      "year_built": "7th century BC",
+      "latitude": 40.4319,
+      "longitude": 116.5704,
+      "description": "The Great Wall stretches over 21,000 km! It was built over many centuries to protect China from invaders. It's so long it would stretch halfway around the Earth.",
+      "data_source": "UNESCO / New7Wonders",
+      "as_of": "2024"
+    },
+    {
+      "name": "Machu Picchu",
+      "location": "Peru",
+      "year_built": "1450 AD",
+      "latitude": -13.1631,
+      "longitude": -72.545,
+      "description": "Machu Picchu is an ancient Inca city built high in the Andes mountains at 2,430 meters. It was hidden from the outside world for hundreds of years!",
+      "data_source": "UNESCO / New7Wonders",
+      "as_of": "2024"
+    },
+    {
+      "name": "Chichen Itza",
+      "location": "Mexico",
+      "year_built": "600 AD",
+      "latitude": 20.6843,
+      "longitude": -88.5678,
+      "description": "Chichen Itza was built by the ancient Maya civilization. During the equinox, the sun creates a shadow that looks like a serpent slithering down the pyramid!",
+      "data_source": "UNESCO / New7Wonders",
+      "as_of": "2024"
+    },
+    {
+      "name": "Christ the Redeemer",
+      "location": "Rio de Janeiro, Brazil",
+      "year_built": "1931",
+      "latitude": -22.9519,
+      "longitude": -43.2105,
+      "description": "This giant statue of Jesus stands 30 meters tall on top of Mount Corcovado. It weighs 635 tonnes and its arms stretch 28 meters wide!",
+      "data_source": "UNESCO / New7Wonders",
+      "as_of": "2024"
+    },
+    {
+      "name": "Colosseum",
+      "location": "Rome, Italy",
+      "year_built": "80 AD",
+      "latitude": 41.8902,
+      "longitude": 12.4922,
+      "description": "The Colosseum is the largest amphitheater ever built. It could hold up to 80,000 spectators who watched gladiator fights and other events.",
+      "data_source": "UNESCO / New7Wonders",
+      "as_of": "2024"
+    },
+    {
+      "name": "Taj Mahal",
+      "location": "Agra, India",
+      "year_built": "1653",
+      "latitude": 27.1751,
+      "longitude": 78.0421,
+      "description": "The Taj Mahal was built by Emperor Shah Jahan as a monument of love for his wife. It took 22 years and 20,000 workers to complete!",
+      "data_source": "UNESCO / New7Wonders",
+      "as_of": "2024"
+    },
+    {
+      "name": "Petra",
+      "location": "Jordan",
+      "year_built": "312 BC",
+      "latitude": 30.3285,
+      "longitude": 35.4444,
+      "description": "Petra is an ancient city carved directly into red rock cliffs. It's nicknamed the 'Rose City' because of the color of the stone it's carved from.",
+      "data_source": "UNESCO / New7Wonders",
+      "as_of": "2024"
+    }
+  ],
+  "continents": [
+    {
+      "name": "Africa",
+      "description": "Africa is the world's second-largest and second-most populous continent.",
+      "area_sq_km": 30370000,
+      "population": 1515000000,
+      "latitude": 8.7832,
+      "longitude": 34.5085,
+      "highest_point": "Mt. Kilimanjaro (5,895 m / 19,341 ft)",
+      "lowest_point": "Lake Assal, Djibouti (−155 m / −509 ft)",
+      "timezones": "UTC-1, UTC+0, UTC+1, UTC+2, UTC+3, UTC+4",
+      "data_source": "UN World Population Prospects / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "Antarctica",
+      "description": "Antarctica is Earth's southernmost continent, containing the geographic South Pole.",
+      "area_sq_km": 14200000,
+      "population": 1100,
+      "latitude": -82.8628,
+      "longitude": 135.0,
+      "highest_point": "Vinson Massif (4,892 m / 16,050 ft)",
+      "lowest_point": "Deep Lake (−50 m / −164 ft)",
+      "timezones": "UTC-3 to UTC+12 (research stations)",
+      "data_source": "UN World Population Prospects / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "Asia",
+      "description": "Asia is Earth's largest and most populous continent.",
+      "area_sq_km": 44580000,
+      "population": 4807000000,
+      "latitude": 34.0479,
+      "longitude": 100.6197,
+      "highest_point": "Mt. Everest (8,849 m / 29,032 ft)",
+      "lowest_point": "Dead Sea (−431 m / −1,414 ft)",
+      "timezones": "UTC+2, UTC+3, UTC+3:30, UTC+4, UTC+4:30, UTC+5, UTC+5:30, UTC+5:45, UTC+6, UTC+6:30, UTC+7, UTC+8, UTC+9, UTC+9:30, UTC+10, UTC+11, UTC+12",
+      "data_source": "UN World Population Prospects / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "Europe",
+      "description": "Europe is a continent located entirely in the Northern Hemisphere and mostly in the Eastern Hemisphere.",
+      "area_sq_km": 10180000,
+      "population": 745000000,
+      "latitude": 54.526,
+      "longitude": 15.2551,
+      "highest_point": "Mt. Elbrus (5,642 m / 18,510 ft)",
+      "lowest_point": "Caspian Sea shore (−28 m / −92 ft)",
+      "timezones": "UTC-1, UTC+0, UTC+1, UTC+2, UTC+3, UTC+4",
+      "data_source": "UN World Population Prospects / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "North America",
+      "description": "North America is a continent entirely within the Northern Hemisphere and almost all within the Western Hemisphere.",
+      "area_sq_km": 24710000,
+      "population": 613000000,
+      "latitude": 54.526,
+      "longitude": -105.2551,
+      "highest_point": "Denali (6,190 m / 20,310 ft)",
+      "lowest_point": "Death Valley (−86 m / −282 ft)",
+      "timezones": "UTC-10, UTC-9, UTC-8, UTC-7, UTC-6, UTC-5, UTC-4, UTC-3",
+      "data_source": "UN World Population Prospects / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "Oceania",
+      "description": "Oceania is a geographic region that includes Australasia, Melanesia, Micronesia and Polynesia.",
+      "area_sq_km": 8526000,
+      "population": 46000000,
+      "latitude": -22.7359,
+      "longitude": 140.0188,
+      "highest_point": "Puncak Jaya (4,884 m / 16,024 ft)",
+      "lowest_point": "Lake Eyre, Australia (−15 m / −49 ft)",
+      "timezones": "UTC+8, UTC+9, UTC+9:30, UTC+10, UTC+10:30, UTC+11, UTC+12, UTC+13, UTC-11, UTC-10",
+      "data_source": "UN World Population Prospects / Encyclopaedia Britannica",
+      "as_of": "2024"
+    },
+    {
+      "name": "South America",
+      "description": "South America is a continent entirely in the Western Hemisphere and mostly in the Southern Hemisphere.",
+      "area_sq_km": 17840000,
+      "population": 436000000,
+      "latitude": -8.7832,
+      "longitude": -55.4915,
+      "highest_point": "Aconcagua (6,961 m / 22,838 ft)",
+      "lowest_point": "Laguna del Carbón (−105 m / −344 ft)",
+      "timezones": "UTC-5, UTC-4, UTC-3, UTC-2",
+      "data_source": "UN World Population Prospects / Encyclopaedia Britannica",
+      "as_of": "2024"
+    }
+  ]
+}

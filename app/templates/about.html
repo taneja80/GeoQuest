@@ -2,35 +2,67 @@
 {% block title %}About GeoQuest{% endblock %}
 
 {% block content %}
-<div class="animate-fade" style="max-width: 760px; margin: 0 auto;">
+<div class="animate-fade" style="max-width: 820px; margin: 0 auto;">
     <span class="section-label">ℹ️ About</span>
     <h1>About GeoQuest</h1>
-    <p style="font-size: 1.1rem; margin: 16px 0 36px; max-width: 600px;">
-        GeoQuest is an educational geography app that makes learning about the world fun and interactive — for kids and curious adults alike!
+    <p style="font-size: 1.08rem; margin: 14px 0 32px; max-width: 640px;">
+        GeoQuest is an educational geography app designed to build real spatial thinking and lasting comprehension — powered by official public datasets with transparent source dates.
     </p>
 
     <div class="detail-grid">
         <div class="detail-card">
-            <h2>🌍 Countries</h2>
-            <p>Browse detailed profiles of 195+ countries — flags, capitals, populations, languages, currencies, and more.</p>
+            <h2>📚 Mini-Lessons</h2>
+            <p>Six short, visual lessons covering latitude &amp; seasons, landlocked nations, climate zones, time zones, population density, and landforms.</p>
         </div>
         <div class="detail-card">
-            <h2>🗺️ Continents</h2>
-            <p>Explore all 7 continents and the countries within each one. Understand how the world is divided geographically.</p>
+            <h2>🎮 13+ Quiz Skills</h2>
+            <p>Practice capitals, flags, continents, languages, coastlines, borders &amp; routes, climate, time zones, density, landforms, map reading, comparisons, and fact matching.</p>
         </div>
         <div class="detail-card">
-            <h2>🔭 Discover</h2>
-            <p>Dive into oceans, mountain ranges, rivers, deserts, forests, volcanoes, and the wonders of the world.</p>
+            <h2>🧠 Smart Review</h2>
+            <p>Leitner spaced repetition brings back missed countries and tricky concepts right before you forget them, with free 2-step reasoning clues.</p>
         </div>
         <div class="detail-card">
-            <h2>🎮 Quiz Game</h2>
-            <p>Test your geography knowledge with 4 question types: capitals, flags, population, and area. Earn points, beat the leaderboard!</p>
+            <h2>🛡️ Kid-Safe Design</h2>
+            <p>Private-by-default profiles, generated explorer handles, opt-in leaderboards, zero ads, and full parent controls.</p>
         </div>
     </div>
 
+    <div class="detail-card mt-4">
+        <h2>📊 Live Data Sources &amp; Freshness</h2>
+        {% if sources %}
+        <div style="overflow-x: auto;">
+            <table class="leaderboard-table" style="margin: 0;">
+                <thead>
+                    <tr>
+                        <th>Source</th>
+                        <th>Reference Year</th>
+                        <th>Records</th>
+                        <th>Last Synced</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in sources %}
+                    <tr>
+                        <td>
+                            {% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}
+                        </td>
+                        <td>{{ s.reference_year or '—' }}</td>
+                        <td>{{ s.record_count }}</td>
+                        <td>{{ s.last_synced_at.strftime('%Y-%m-%d') if s.last_synced_at else 'Pending' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>Run <code>flask update-data</code> to populate live data from mledoze/countries, World Bank Open Data, and UNDP HDR.</p>
+        {% endif %}
+    </div>
+
     <div class="flex-center mt-4">
-        <a href="{{ url_for('main.quiz') }}" class="btn">🚀 Start Quiz</a>
-        <a href="{{ url_for('main.list_countries') }}" class="btn btn-ghost">🌐 Explore Countries</a>
+        <a href="{{ url_for('main.learn_index') }}" class="btn">📚 Start Learning</a>
+        <a href="{{ url_for('main.parents_info') }}" class="btn btn-ghost">👨‍👩‍👧 For Parents &amp; Teachers</a>
     </div>
 </div>
 {% endblock %}

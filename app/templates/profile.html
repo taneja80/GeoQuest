@@ -218,18 +218,18 @@
 {% block content %}
 <div class="animate-fade">
   <span class="section-label">🏆 Player Profile</span>
-  <h1 style="margin-bottom: 8px;">{{ user.username }}'s Cabin</h1>
+  <h1 style="margin-bottom: 8px;">{{ user.safe_display_name }}'s Cabin</h1>
   <p style="margin-bottom: 32px;">Stats, rank progression, achievements, and collection progress.</p>
 
   <div class="profile-grid">
     <!-- Left Column: User Card -->
     <div class="profile-card">
       <div class="avatar-badge">
-        {{ user.username[0] | upper }}
+        {{ user.safe_display_name[0] | upper }}
       </div>
       
       <h2 style="margin: 0 0 6px; color: var(--text); font-size: 1.6rem; font-family: 'Outfit', sans-serif;">
-        {{ user.username }}
+        {{ user.safe_display_name }}
       </h2>
       <div class="rank-badge">{{ user.rank_icon }} {{ rank }}</div>
 
@@ -289,10 +289,16 @@
         Joined: {{ user.created_at.strftime('%B %Y') if user.created_at else 'Active Hero' }}
       </div>
       
-      {% if session.get('username') == user.username %}
-      <a href="{{ url_for('main.logout') }}" class="btn btn-secondary" style="display: block; margin-top: 24px; text-decoration: none; padding: 10px 0; font-size: 0.9rem;">
-        Log Out 🚪
+      {% if is_owner %}
+      <a href="{{ url_for('main.settings') }}" class="btn btn-secondary" style="display: block; margin-top: 16px; text-decoration: none; padding: 10px 0; font-size: 0.9rem;">
+        ⚙️ Settings &amp; Privacy
       </a>
+      <form method="POST" action="{{ url_for('main.logout') }}" style="margin-top: 10px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-ghost" style="width: 100%; justify-content: center; padding: 10px 0; font-size: 0.9rem;">
+          Log Out 🚪
+        </button>
+      </form>
       {% endif %}
     </div>
 

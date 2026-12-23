@@ -9,15 +9,15 @@
         Discover every country, continent, and natural wonder on Earth — then put your knowledge to the test!
     </p>
     <div class="hero-actions">
-        <a href="{{ url_for('main.quiz') }}" class="btn">🎮 Play Quiz</a>
-        <a href="{{ url_for('main.daily_challenge') }}" class="btn btn-accent">📅 Daily Challenge</a>
+        <a href="{{ url_for('main.learn_index') }}" class="btn">📚 Start Mini-Lessons</a>
+        <a href="{{ url_for('main.quiz', mode='practice') }}" class="btn btn-accent">🌱 Practice Quiz</a>
         <a href="{{ url_for('main.list_countries') }}" class="btn btn-ghost">🌐 Explore Countries</a>
     </div>
     <div class="stats-row">
-        <div class="stat-chip">🌐 <span>195+</span> Countries</div>
-        <div class="stat-chip">🗺️ <span>7</span> Continents</div>
-        <div class="stat-chip">🌊 <span>5</span> Oceans</div>
-        <div class="stat-chip">🏔️ <span>10</span> Mountains</div>
+        <div class="stat-chip">🌐 <span>{{ country_count or '190+' }}</span> Countries</div>
+        <div class="stat-chip">🗺️ <span>{{ continents|length or 7 }}</span> Continents</div>
+        <div class="stat-chip">📚 <span>6</span> Concept Lessons</div>
+        <div class="stat-chip">🎮 <span>13+</span> Quiz Skills</div>
     </div>
 </div>
 

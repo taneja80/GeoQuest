@@ -2,38 +2,69 @@
 {% block title %}Register{% endblock %}
 
 {% block content %}
-<div class="quiz-login-wrapper animate-fade">
-    <span class="section-label">👤 Create Account</span>
-    <h1 style="margin-bottom: 8px;">Join the Quest!</h1>
-    <p style="margin-bottom: 32px;">Create a proper user account to save your scores, unlock custom badges, and climb the global leaderboard!</p>
+<div class="quiz-login-wrapper animate-fade" style="max-width: 480px;">
+    <span class="section-label">🚀 Create Account</span>
+    <h1 style="margin-bottom: 8px;">Join GeoQuest!</h1>
+    <p style="margin-bottom: 24px;">No email or real name needed. Your profile stays private by default.</p>
 
-    <div class="quiz-login-card">
-        <div style="font-size: 3.5rem; margin-bottom: 16px;">🚀</div>
-        <h2 style="margin: 0 0 20px; color: var(--text); font-size: 1.4rem;">Register Account</h2>
-
+    <div class="quiz-login-card" style="padding: 36px 30px;">
         {% if error %}
-        <div style="background: rgba(248,113,113,0.15); border: 1px solid var(--danger); color: var(--danger); padding: 10px 16px; border-radius: var(--radius-sm); margin-bottom: 20px; font-size: 0.9rem; text-align: left;">
+        <div role="alert" style="background: rgba(248,113,113,0.15); border: 1px solid var(--danger); color: var(--danger); padding: 10px 16px; border-radius: var(--radius-sm); margin-bottom: 20px; font-size: 0.9rem; text-align: left;">
             ⚠️ {{ error }}
         </div>
         {% endif %}
 
         <form method="POST" action="{{ url_for('main.register') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
             <div style="text-align: left; margin-bottom: 16px;">
-                <label for="username" style="display: block; font-weight: 700; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">Username</label>
-                <input type="text" name="username" id="username" placeholder="Choose a hero name..." required autocomplete="off" style="width: 100%;" minlength="3">
+                <label for="username" style="display: block; font-weight: 700; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">Login Username (private)</label>
+                <input type="text" name="username" id="username" placeholder="At least 3 characters..." required autocomplete="username" minlength="3" maxlength="40" style="width: 100%; max-width: 100%;">
             </div>
 
-            <div style="text-align: left; margin-bottom: 24px;">
-                <label for="password" style="display: block; font-weight: 700; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">Password</label>
-                <input type="password" name="password" id="password" placeholder="Choose a password..." required style="width: 100%;" minlength="4">
+            <div style="text-align: left; margin-bottom: 16px;">
+                <label for="display_name" style="display: block; font-weight: 700; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">Kid-Safe Explorer Handle</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" name="display_name" id="display_name" value="{{ suggested_handle }}" readonly style="flex: 1;">
+                    <button type="button" class="btn btn-secondary" id="shuffle-btn" style="padding: 8px 14px; font-size: 0.85rem;" aria-label="Generate a different explorer handle">🎲</button>
+                </div>
             </div>
 
-            <button type="submit" class="btn" style="width: 100%; margin-top: 8px;">Create Account & Play 🚀</button>
+            <div style="text-align: left; margin-bottom: 16px;">
+                <label for="reading_level" style="display: block; font-weight: 700; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">Learning Level</label>
+                <select name="reading_level" id="reading_level" style="width: 100%; max-width: 100%;">
+                    <option value="explorer">Explorer (Ages 6–9)</option>
+                    <option value="navigator" selected>Navigator (Ages 10–13)</option>
+                    <option value="scholar">Scholar (14+)</option>
+                </select>
+            </div>
+
+            <div style="text-align: left; margin-bottom: 22px;">
+                <label for="password" style="display: block; font-weight: 700; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">Password (8+ characters)</label>
+                <input type="password" name="password" id="password" placeholder="At least 8 characters..." required autocomplete="new-password" minlength="8" style="width: 100%; max-width: 100%;">
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; justify-content: center;">Create Account &amp; Start 🚀</button>
         </form>
 
-        <p style="margin-top: 24px; font-size: 0.85rem; color: var(--text-muted);">
-            Already have an account? <a href="{{ url_for('main.login') }}" style="font-weight:700;">Log In here</a>
+        <p style="margin-top: 20px; font-size: 0.85rem; color: var(--text-muted);">
+            Already have an account? <a href="{{ url_for('main.login') }}" style="font-weight:700;">Log In</a><br>
+            <a href="{{ url_for('main.parents_info') }}" style="font-size: 0.8rem;">Read our privacy guide for parents &amp; teachers</a>
         </p>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script>
+const shuffleBtn = document.getElementById('shuffle-btn');
+const handleInput = document.getElementById('display_name');
+if (shuffleBtn && handleInput) {
+    shuffleBtn.addEventListener('click', () => {
+        fetch('{{ url_for("main.api_shuffle_handle") }}')
+            .then(r => r.json())
+            .then(d => { if (d.handle) handleInput.value = d.handle; });
+    });
+}
+</script>
 {% endblock %}

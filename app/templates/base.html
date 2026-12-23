@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="{{ active_theme or 'dark' }}" class="{% if active_reduced_motion %}reduced-motion{% endif %}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="GeoQuest — Explore countries, continents, and natural wonders. Test your geography knowledge with fun quizzes!">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="description" content="GeoQuest — Learn real world geography with official data, interactive maps, bite-sized lessons, and kid-friendly quizzes.">
     <title>{% block title %}GeoQuest{% endblock %} | GeoQuest</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,47 +13,136 @@
 </head>
 
 <body>
-    <nav>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <nav aria-label="Main navigation">
         <a href="{{ url_for('main.index') }}" class="nav-brand">🌍 GeoQuest</a>
-        <a href="{{ url_for('main.list_countries') }}">🌐 Countries</a>
-        <a href="{{ url_for('main.list_continents') }}">🗺️ Continents</a>
-        <a href="{{ url_for('main.quiz') }}">🎮 Quiz</a>
-        <a href="{{ url_for('main.daily_challenge') }}">📅 Daily</a>
-        <a href="{{ url_for('main.leaderboard') }}">🏆 Board</a>
-        <a href="{{ url_for('main.progress_report') }}">📊 Progress</a>
-        <a href="{{ url_for('main.explore_feature', feature_type='oceans') }}">🌊 Oceans</a>
-        <a href="{{ url_for('main.explore_feature', feature_type='mountains') }}">⛰️ Mtns</a>
-        <a href="{{ url_for('main.explore_feature', feature_type='rivers') }}">🏞️ Rivers</a>
-        <a href="{{ url_for('main.explore_feature', feature_type='deserts') }}">🏜️ Deserts</a>
-        <a href="{{ url_for('main.explore_feature', feature_type='forests') }}">🌲 Forests</a>
-        <a href="{{ url_for('main.explore_feature', feature_type='volcanoes') }}">🌋 Vols</a>
-        <a href="{{ url_for('main.explore_feature', feature_type='wonders') }}">🏛️ Wonders</a>
-        <a href="{{ url_for('main.world_map') }}">🗺️ Map</a>
-        <a href="{{ url_for('main.two_truths') }}">🤥 2T&amp;L</a>
-        <a href="{{ url_for('main.comparison_quiz') }}">⚖️ Compare</a>
-        <a href="{{ url_for('main.fact_match') }}">🔗 Match</a>
-        <a href="{{ url_for('main.map_quiz') }}">📍 MapQ</a>
-        <a href="{{ url_for('main.missions') }}">📖 Missions</a>
-        <a href="{{ url_for('main.about') }}">ℹ️ About</a>
 
-        <div style="flex-grow: 1;"></div>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menus" aria-label="Toggle navigation menu">
+            ☰ Menu
+        </button>
 
-        {% if session.get('username') %}
-            <a href="{{ url_for('main.my_profile') }}" style="color: var(--accent) !important; font-weight: 800; border-color: rgba(247,201,72,0.25) !important; background: rgba(247,201,72,0.05) !important;">👤 {{ session.get('username') }}</a>
-            <a href="{{ url_for('main.logout') }}" style="color: var(--danger) !important; background: rgba(248,113,113,0.05) !important; border-color: rgba(248,113,113,0.2) !important;">🚪 Log Out</a>
-        {% else %}
-            <a href="{{ url_for('main.login') }}">🔑 Login</a>
-            <a href="{{ url_for('main.register') }}" style="color: var(--primary) !important; background: rgba(99,202,183,0.1) !important; border-color: rgba(99,202,183,0.25) !important;">🚀 Sign Up</a>
-        {% endif %}
+        <div class="nav-menus" id="nav-menus">
+            <details class="nav-drop">
+                <summary>🌐 Explore</summary>
+                <div class="nav-drop-panel">
+                    <a href="{{ url_for('main.list_countries') }}">🌐 All Countries</a>
+                    <a href="{{ url_for('main.list_continents') }}">🗺️ Continents</a>
+                    <a href="{{ url_for('main.world_map') }}">📍 Interactive World Map</a>
+                    <hr>
+                    <a href="{{ url_for('main.explore_feature', feature_type='oceans') }}">🌊 Oceans</a>
+                    <a href="{{ url_for('main.explore_feature', feature_type='mountains') }}">⛰️ Mountains</a>
+                    <a href="{{ url_for('main.explore_feature', feature_type='rivers') }}">🏞️ Rivers</a>
+                    <a href="{{ url_for('main.explore_feature', feature_type='deserts') }}">🏜️ Deserts</a>
+                    <a href="{{ url_for('main.explore_feature', feature_type='forests') }}">🌲 Forests</a>
+                    <a href="{{ url_for('main.explore_feature', feature_type='volcanoes') }}">🌋 Volcanoes</a>
+                    <a href="{{ url_for('main.explore_feature', feature_type='wonders') }}">🏛️ Wonders</a>
+                </div>
+            </details>
+
+            <details class="nav-drop">
+                <summary>🎮 Learn &amp; Play</summary>
+                <div class="nav-drop-panel">
+                    <a href="{{ url_for('main.learn_index') }}">📚 Mini-Lessons (/learn)</a>
+                    <a href="{{ url_for('main.quiz') }}">🌱 Quiz &amp; Practice</a>
+                    <a href="{{ url_for('main.daily_challenge') }}">📅 Daily Challenge</a>
+                    <a href="{{ url_for('main.missions') }}">📖 Learning Journeys</a>
+                    <hr>
+                    <a href="{{ url_for('main.map_quiz') }}">📍 Map Quiz</a>
+                    <a href="{{ url_for('main.fact_match') }}">🔗 Fact Match</a>
+                    <a href="{{ url_for('main.comparison_quiz') }}">⚖️ Comparisons</a>
+                    <a href="{{ url_for('main.two_truths') }}">🔍 Two Truths &amp; a Lie</a>
+                </div>
+            </details>
+
+            <details class="nav-drop">
+                <summary>📊 Progress</summary>
+                <div class="nav-drop-panel">
+                    <a href="{{ url_for('main.progress_report') }}">📊 Weekly Report</a>
+                    <a href="{{ url_for('main.mastery') }}">⭐ Country Mastery</a>
+                    <a href="{{ url_for('main.collection') }}">🃏 Card Collection</a>
+                    <a href="{{ url_for('main.region_progress') }}">🗺️ Region Explorer</a>
+                    <a href="{{ url_for('main.quiz_history') }}">📜 Quiz History</a>
+                    <a href="{{ url_for('main.leaderboard') }}">🏆 Leaderboard</a>
+                </div>
+            </details>
+
+            <a href="{{ url_for('main.about') }}" class="nav-link">ℹ️ About</a>
+
+            <div class="nav-spacer"></div>
+
+            {% if current_user %}
+                <details class="nav-drop">
+                    <summary class="nav-user">👤 {{ current_user.safe_display_name }}</summary>
+                    <div class="nav-drop-panel nav-drop-right">
+                        <a href="{{ url_for('main.my_profile') }}">👤 My Profile</a>
+                        <a href="{{ url_for('main.settings') }}">⚙️ Settings &amp; Privacy</a>
+                        <a href="{{ url_for('main.parents_info') }}">👨‍👩‍👧 For Parents</a>
+                        <hr>
+                        <form method="POST" action="{{ url_for('main.logout') }}" class="nav-logout-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="nav-logout-btn">🚪 Log Out</button>
+                        </form>
+                    </div>
+                </details>
+            {% else %}
+                <a href="{{ url_for('main.login') }}" class="nav-link">🔑 Log In</a>
+                <a href="{{ url_for('main.register') }}" class="nav-link nav-cta">🚀 Sign Up</a>
+            {% endif %}
+        </div>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         {% block content %}{% endblock %}
-    </div>
+    </main>
 
     <footer>
-        <p>Made with ❤️ by <span>GeoQuest</span> &nbsp;·&nbsp; Learn the world, one country at a time 🌍</p>
+        <p>
+            GeoQuest &nbsp;·&nbsp; Real data from official public sources &nbsp;·&nbsp;
+            <a href="{{ url_for('main.about') }}">Sources &amp; About</a> &nbsp;·&nbsp;
+            <a href="{{ url_for('main.parents_info') }}">For Parents &amp; Teachers</a>
+        </p>
     </footer>
+
+    <script>
+    window.CSRF_TOKEN = (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
+    window.REDUCED_MOTION = {{ 'true' if active_reduced_motion else 'false' }} ||
+        (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    window.csrfFetch = function(url, options) {
+        const opts = Object.assign({}, options || {});
+        const headers = Object.assign({}, opts.headers || {});
+        const method = (opts.method || 'GET').toUpperCase();
+        if (method !== 'GET' && method !== 'HEAD') {
+            headers['X-CSRFToken'] = window.CSRF_TOKEN;
+        }
+        opts.headers = headers;
+        return fetch(url, opts);
+    };
+
+    // Accessible dropdown closing + mobile toggle
+    (function() {
+        const toggle = document.getElementById('nav-toggle');
+        const menus = document.getElementById('nav-menus');
+        if (toggle && menus) {
+            toggle.addEventListener('click', function() {
+                const open = menus.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', String(open));
+            });
+        }
+        document.addEventListener('click', function(e) {
+            document.querySelectorAll('details.nav-drop[open]').forEach(function(d) {
+                if (!d.contains(e.target)) d.removeAttribute('open');
+            });
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('details.nav-drop[open]').forEach(function(d) {
+                    d.removeAttribute('open');
+                });
+            }
+        });
+    })();
+    </script>
 
     {% block scripts_extra %}{% endblock %}
 </body>

@@ -1,0 +1,1728 @@
+{
+  "source_name": "GeoQuest Audited Curated Facts (CIA World Factbook / Britannica)",
+  "as_of": "2024",
+  "countries": {
+    "Argentina": {
+      "provinces_states": "Buenos Aires Province, Córdoba, Santa Fe, Mendoza, Salta, Patagonia",
+      "major_rivers": "Paraná River, Uruguay River, Colorado River",
+      "major_mountains": "Aconcagua, Monte Fitz Roy, Cerro Torre",
+      "national_animal": "Rufous Hornero (bird) / Puma",
+      "national_sport": "Pato / Football (Soccer)",
+      "national_bird": "Rufous Hornero",
+      "key_industries": "Agriculture (Soy, Wheat, Beef), Automotive, Food Processing, Mining",
+      "exports": "Soybean Meal, Corn, Soybean Oil, Delivery Trucks, Wheat",
+      "imports": "Motor Vehicle Parts, Cars, Refined Petroleum, Telephone/Broadcasting Equipment",
+      "geographic_features": "Pampas plains, Andean Mountains, Patagonia plateau, Ibera Wetlands, Iguazu Falls",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Australia": {
+      "key_cities": "Sydney, Melbourne, Brisbane",
+      "key_industries": "Mining, Agriculture, Finance, Tourism, Higher Education",
+      "fun_facts": "Australia is both a country and a continent! It is home to unique marsupials like kangaroos and koalas, and its capital is Canberra—not Sydney.",
+      "famous_animals": "Kangaroo, Koala, Emu",
+      "climate": "Generally arid to semiarid; temperate in south and east; tropical in north.",
+      "provinces_states": "New South Wales, Victoria, Queensland, Western Australia, South Australia, Tasmania",
+      "major_rivers": "Murray River, Darling River, Murrumbidgee River",
+      "major_mountains": "Mount Kosciuszko, Mawson Peak, Mount Townsend",
+      "national_animal": "Red Kangaroo",
+      "national_sport": "Cricket",
+      "national_bird": "Emu",
+      "exports": "Iron Ore, Coal, Petroleum Gas, Gold, Wheat",
+      "imports": "Refined Petroleum, Cars, Computers, Delivery Trucks, Broadcasting Equipment",
+      "geographic_features": "Great Dividing Range, Outback desert plains, Great Barrier Reef, coastal basins, Nullarbor Plain",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Brazil": {
+      "key_cities": "São Paulo, Rio de Janeiro, Salvador",
+      "key_industries": "Agriculture, Mining, Manufacturing, Finance, Oil and Gas",
+      "fun_facts": "Brazil is the largest country in South America. It's home to the Amazon Rainforest, the largest tropical rainforest in the world.",
+      "famous_animals": "Jaguar, Capybara, Toucan",
+      "climate": "Mostly tropical, but temperate in the south.",
+      "provinces_states": "São Paulo, Rio de Janeiro, Minas Gerais, Bahia, Amazonas, Rio Grande do Sul",
+      "major_rivers": "Amazon River, Paraná River, São Francisco River, Tocantins River",
+      "major_mountains": "Pico da Neblina, Pico da Bandeira, Sugarloaf Mountain",
+      "national_animal": "Jaguar",
+      "national_sport": "Football (Soccer)",
+      "national_bird": "Rufous-bellied Thrush",
+      "exports": "Soybeans, Crude Petroleum, Iron Ore, Corn, Beef",
+      "imports": "Refined Petroleum, Integrated Circuits, Mixed Mineral/Chemical Fertilizers, Car parts",
+      "geographic_features": "Amazon Rainforest, Brazilian Highlands, Pantanal Wetlands, coastal plains, Cerrado savannah",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Canada": {
+      "key_cities": "Toronto, Montreal, Vancouver",
+      "key_industries": "Natural Resources, Energy, Technology, Aerospace, Automotive, Agriculture",
+      "fun_facts": "Canada has the longest coastline in the world! It also has more lakes than the rest of the world combined.",
+      "famous_animals": "Moose, Beaver, Polar Bear",
+      "climate": "Varies from temperate in south to subarctic and arctic in north.",
+      "provinces_states": "Ontario, Quebec, British Columbia, Alberta, Nova Scotia, Manitoba",
+      "major_rivers": "St. Lawrence River, Mackenzie River, Yukon River, Fraser River",
+      "major_mountains": "Mount Logan, Mount Robson, Whistler Mountain",
+      "national_animal": "North American Beaver",
+      "national_sport": "Ice Hockey",
+      "national_bird": "Canada Jay",
+      "exports": "Crude Petroleum, Cars, Gold, Petroleum Gas, Sawn Wood",
+      "imports": "Cars, Motor Vehicle Parts, Delivery Trucks, Computers, Integrated Circuits",
+      "geographic_features": "Boreal Forest, Rocky Mountains, Canadian Shield, Great Plains, Arctic tundra, Niagara Falls, Pacific coastline",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "China": {
+      "key_cities": "Shanghai, Guangzhou, Shenzhen",
+      "key_industries": "Manufacturing, Electronics, Textiles, Mining, Agriculture, Steel",
+      "fun_facts": "China has the second-largest population in the world (after India surpassed it in 2023) and is the native home of the Giant Panda.",
+      "famous_animals": "Giant Panda, Snow Leopard, Golden Snub-nosed Monkey",
+      "climate": "Extremely diverse; tropical in the south to subarctic in the north.",
+      "provinces_states": "Guangdong, Shandong, Henan, Sichuan, Jiangsu, Zhejiang",
+      "major_rivers": "Yangtze River, Yellow River, Pearl River, Mekong River",
+      "major_mountains": "Mount Everest (shared), Mount Tai, Mount Huang, K2 (shared)",
+      "national_animal": "Giant Panda",
+      "national_sport": "Table Tennis",
+      "national_bird": "Red-crowned Crane",
+      "exports": "Broadcasting Equipment, Computers, Integrated Circuits, Office Machine Parts, Electric Batteries",
+      "imports": "Integrated Circuits, Crude Petroleum, Iron Ore, Gold, Liquefied Petroleum Gas",
+      "geographic_features": "Gobi Desert, Taklamakan Desert, Himalayan Mountains, Tibetan Plateau, Yangtze River basin, North China Plain",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Egypt": {
+      "provinces_states": "Cairo Governorate, Giza, Alexandria, Luxor, Sinai, Aswan",
+      "major_rivers": "Nile River",
+      "major_mountains": "Mount Catherine, Mount Sinai",
+      "national_animal": "Steppe Eagle",
+      "national_sport": "Football (Soccer)",
+      "national_bird": "Steppe Eagle",
+      "key_industries": "Tourism, Oil and Gas, Agriculture, Suez Canal services, Textiles",
+      "exports": "Crude Petroleum, Refined Petroleum, Nitrogenous Fertilizers, Citrus fruit, Gold",
+      "imports": "Wheat, Crude Petroleum, Packaged Medicaments, Cars, Refined Petroleum",
+      "geographic_features": "Nile River valley and delta, Sahara Desert, Sinai Peninsula, coastal plains",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "France": {
+      "key_cities": "Marseille, Lyon, Toulouse",
+      "key_industries": "Aerospace, Tourism, Luxury Goods, Automotive, Pharmaceuticals, Agriculture",
+      "fun_facts": "France is the most visited country in the world! The Louvre is the world's largest art museum.",
+      "famous_animals": "Gallic Rooster, European Mink, Alpine Marmot",
+      "climate": "Generally cool winters and mild summers, but mild winters and hot summers along the Mediterranean.",
+      "provinces_states": "Île-de-France, Provence-Alpes-Côte d'Azur, Auvergne-Rhône-Alpes, Brittany",
+      "major_rivers": "Seine, Loire, Rhône, Garonne, Rhine",
+      "major_mountains": "Mont Blanc, Barre des Écrins, Vignemale",
+      "national_animal": "Gallic Rooster",
+      "national_sport": "Football (Soccer)",
+      "national_bird": "Gallic Rooster",
+      "exports": "Planes/Helicopters/Spacecraft, Packaged Medicaments, Cars, Gas Turbines, Beauty Products",
+      "imports": "Cars, Gas Turbines, Crude Petroleum, Packaged Medicaments, Refined Petroleum",
+      "geographic_features": "Western Plains, French Alps, Pyrenees Mountains, Massif Central, Loire River basin, Mediterranean coast",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Germany": {
+      "key_cities": "Munich, Frankfurt, Hamburg",
+      "key_industries": "Automotive, Engineering, Chemicals, Electrical Equipment, Pharmaceuticals",
+      "fun_facts": "Germany has over 20,000 castles! It's also the birthplace of the printing press and the automobile.",
+      "famous_animals": "European Badger, Wild Boar, Red Fox",
+      "climate": "Temperate and marine; cool, cloudy, wet winters and summers.",
+      "provinces_states": "Bavaria, Baden-Württemberg, North Rhine-Westphalia, Hamburg, Berlin",
+      "major_rivers": "Rhine, Danube, Elbe, Weser, Main",
+      "major_mountains": "Zugspitze, Watzmann, Feldberg",
+      "national_animal": "Federal Eagle",
+      "national_sport": "Football (Soccer)",
+      "national_bird": "Federal Eagle",
+      "exports": "Cars, Packaged Medicaments, Motor Vehicle Parts, Planes/Helicopters/Spacecraft, Integrated Circuits",
+      "imports": "Cars, Integrated Circuits, Packaged Medicaments, Petroleum Gas, Motor Vehicle Parts",
+      "geographic_features": "North German Plain, Bavarian Alps, Rhine River valley, Black Forest, Central Uplands",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "India": {
+      "key_cities": "Mumbai, Bangalore, Chennai",
+      "key_industries": "Software Services, Information Technology, Textiles, Chemicals, Agriculture, Pharmaceuticals",
+      "fun_facts": "India became the world's most populous country in 2023 according to UN estimates, and is the birthplace of chess, yoga, and the decimal number system.",
+      "famous_animals": "Bengal Tiger, Indian Elephant, Indian Rhinoceros",
+      "climate": "Varies from tropical monsoon in south to temperate in north.",
+      "provinces_states": "Maharashtra, Uttar Pradesh, Tamil Nadu, Karnataka, Gujarat, West Bengal",
+      "major_rivers": "Ganges, Indus, Brahmaputra, Godavari, Krishna, Yamuna",
+      "major_mountains": "Kangchenjunga, Nanda Devi, Anamudi, Western Ghats Peaks",
+      "national_animal": "Bengal Tiger",
+      "national_sport": "Field Hockey",
+      "national_bird": "Indian Peacock",
+      "exports": "Refined Petroleum, Diamonds, Packaged Medicaments, Jewelry, Rice",
+      "imports": "Crude Petroleum, Gold, Coal, Diamonds, Petroleum Gas",
+      "geographic_features": "Thar Desert, Himalayan Mountains, Indo-Gangetic Plains, Deccan Plateau, Western and Eastern Ghats, Sundarbans mangroves",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Indonesia": {
+      "key_cities": "Surabaya, Bandung, Medan",
+      "key_industries": "Petroleum, Natural Gas, Textiles, Agriculture (Palm Oil, Rubber), Mining, Tourism",
+      "fun_facts": "Indonesia is the world's largest island country, with over 17,000 islands! It's home to the Komodo dragon.",
+      "famous_animals": "Komodo Dragon, Orangutan, Sumatran Tiger",
+      "climate": "Tropical; hot, humid; more moderate in highlands.",
+      "provinces_states": "West Java, East Java, Central Java, Bali, North Sumatra, Yogyakarta",
+      "major_rivers": "Kapuas River, Mahakam River, Barito River, Solo River",
+      "major_mountains": "Puncak Jaya, Mount Semeru, Mount Rinjani, Mount Bromo",
+      "national_animal": "Komodo Dragon",
+      "national_sport": "Badminton",
+      "national_bird": "Javan Hawk-eagle",
+      "exports": "Coal Briquettes, Palm Oil, Petroleum Gas, Ferroalloys, Gold",
+      "imports": "Refined Petroleum, Crude Petroleum, Integrated Circuits, Wheat, Motor Vehicle Parts",
+      "geographic_features": "Volcanic archipelagos, tropical rainforests, coastal swamps, high mountain ranges",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Italy": {
+      "key_cities": "Milan, Naples, Turin",
+      "key_industries": "Tourism, Fashion, Automotive, Machinery, Food Processing, Wine",
+      "fun_facts": "Italy has more UNESCO World Heritage sites than any other country. Pizza was invented in Naples!",
+      "famous_animals": "Italian Wolf, Marsican Brown Bear, Apennine Chamois",
+      "climate": "Predominantly Mediterranean; Alpine in far north; hot, dry in south.",
+      "provinces_states": "Lazio, Lombardy, Tuscany, Sicily, Veneto, Piedmont, Campania",
+      "major_rivers": "Po River, Tiber River, Adige River, Arno River",
+      "major_mountains": "Mont Blanc (shared), Monte Rosa, Gran Paradiso, Apennines",
+      "national_animal": "Italian Wolf",
+      "national_sport": "Football (Soccer)",
+      "national_bird": "Italian Sparrow",
+      "exports": "Packaged Medicaments, Cars, Refined Petroleum, Motor Vehicle Parts, Wine",
+      "imports": "Crude Petroleum, Cars, Gas, Packaged Medicaments, Integrated Circuits",
+      "geographic_features": "Apennine Mountains, Alps, Po Valley plain, volcanic islands (Etna/Vesuvius), Amalfi coast",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Japan": {
+      "key_cities": "Osaka, Yokohama, Kyoto",
+      "key_industries": "Automotive, Electronics, Robotics, Machinery, Chemicals, Finance",
+      "fun_facts": "Japan is an archipelago of more than 14,000 islands (updated by its Geospatial Information Authority in 2023), and Mount Fuji is its tallest peak.",
+      "famous_animals": "Japanese Macaque (Snow Monkey), Sika Deer, Red-crowned Crane",
+      "climate": "Mostly temperate, but varies from tropical in the south to cool temperate in the north.",
+      "provinces_states": "Tokyo Prefecture, Osaka Prefecture, Hokkaido, Kyoto Prefecture, Kanagawa",
+      "major_rivers": "Shinano River, Tone River, Ishikari River",
+      "major_mountains": "Mount Fuji, Mount Kita, Mount Yari",
+      "national_animal": "Japanese Macaque (Snow Monkey)",
+      "national_sport": "Sumo Wrestling",
+      "national_bird": "Green Pheasant",
+      "exports": "Cars, Integrated Circuits, Motor Vehicles Parts, Machinery, Passenger and Cargo Ships",
+      "imports": "Crude Petroleum, Petroleum Gas, Coal, Integrated Circuits, Computers",
+      "geographic_features": "Volcanic mountain ranges, coastal plains, Mount Fuji, Ryukyu archipelago, steep valleys",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Mexico": {
+      "key_cities": "Guadalajara, Monterrey, Puebla",
+      "key_industries": "Automotive, Electronics, Oil, Aerospace, Agriculture, Tourism",
+      "fun_facts": "Mexico introduced chocolate, corn, and chilies to the world! The Great Pyramid of Cholula is the largest pyramid by volume in the world.",
+      "famous_animals": "Jaguar, Axolotl, Golden Eagle",
+      "climate": "Varies from tropical to desert.",
+      "provinces_states": "Jalisco, Nuevo León, Estado de México, Veracruz, Yucatán, Quintana Roo",
+      "major_rivers": "Rio Grande, Grijalva River, Balsas River, Lerma River",
+      "major_mountains": "Pico de Orizaba, Popocatépetl, Iztaccihuatl",
+      "national_animal": "Golden Eagle",
+      "national_sport": "Football (Soccer)",
+      "national_bird": "Golden Eagle",
+      "exports": "Cars, Computers, Delivery Trucks, Integrated Circuits, Crude Petroleum",
+      "imports": "Refined Petroleum, Integrated Circuits, Motor Vehicle Parts, Computers, Office Machine Parts",
+      "geographic_features": "Sierra Madre mountain ranges, Chihuahuan Desert, Yucatan limestone plain, volcanic central plateau, tropical rainforests",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Netherlands": {
+      "provinces_states": "North Holland, South Holland, Utrecht, Gelderland, Friesland",
+      "major_rivers": "Rhine, Meuse, Scheldt, Waal",
+      "major_mountains": "Mount Scenery (Caribbean), Vaalserberg",
+      "national_animal": "Lion",
+      "national_sport": "Football (Soccer)",
+      "national_bird": "Black-tailed Godwit",
+      "key_industries": "Agriculture (Horticulture), Logistics/Maritime, Chemicals, High-Tech Machinery (ASML), Finance",
+      "exports": "Refined Petroleum, Integrated Circuits, Machinery, Flowers, Packaged Medicaments",
+      "imports": "Crude Petroleum, Computers, Integrated Circuits, Refined Petroleum, Telephones",
+      "geographic_features": "Flat coastal lowlands, polders (reclaimed land), Rhine-Meuse-Scheldt delta, sandy beaches",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "New Zealand": {
+      "provinces_states": "Auckland Region, Wellington Region, Canterbury, Otago, Waikato",
+      "major_rivers": "Waikato River, Clutha River, Whanganui River",
+      "major_mountains": "Aoraki / Mount Cook, Mount Ruapehu, Mount Aspiring",
+      "national_animal": "Kiwi",
+      "national_sport": "Rugby",
+      "national_bird": "Kiwi",
+      "key_industries": "Agriculture (Dairy, Meat), Tourism, Forestry, Film Production",
+      "exports": "Concentrated Milk, Sheep and Goat Meat, Butter, Sawn Wood, Wine",
+      "imports": "Cars, Crude Petroleum, Refined Petroleum, Delivery Trucks, Computers",
+      "geographic_features": "Southern Alps mountains, Canterbury Plains, volcanic North Island plateau, fjords (Milford Sound), thermal geysers",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Russia": {
+      "provinces_states": "Moscow Oblast, Saint Petersburg, Krasnodar Krai, Novosibirsk, Tatarstan",
+      "major_rivers": "Volga River, Yenisey River, Lena River, Ob River, Amur River",
+      "major_mountains": "Mount Elbrus, Belukha Mountain, Klyuchevskaya Sopka",
+      "national_animal": "Russian Brown Bear",
+      "national_sport": "Bandy",
+      "national_bird": "Double-headed Eagle",
+      "key_industries": "Oil and Gas, Mining, Steel, Aerospace, Defense, Agriculture",
+      "exports": "Crude Petroleum, Refined Petroleum, Petroleum Gas, Coal, Wheat",
+      "imports": "Cars, Integrated Circuits, Computers, Packaged Medicaments, Broadcasting Equipment",
+      "geographic_features": "Siberian Taiga, Ural Mountains, West Siberian Plain, Kamchatka volcanic peninsula, Lake Baikal, Caucasus mountains",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Saudi Arabia": {
+      "provinces_states": "Riyadh Region, Makkah Region, Eastern Province, Madinah Region, Asir Region",
+      "major_rivers": "Wadi Al-Rimah (Dry/Season River Bed)",
+      "major_mountains": "Jabal Sawda, Sarawat Mountains",
+      "national_animal": "Arabian Camel",
+      "national_sport": "Football (Soccer)",
+      "national_bird": "Falcon",
+      "key_industries": "Oil and Gas, Petrochemicals, Construction, Finance",
+      "exports": "Crude Petroleum, Refined Petroleum, Polymers, Acyclic Alcohols",
+      "imports": "Cars, Broadcasting Equipment, Refined Petroleum, Gold, Packaged Medicaments",
+      "geographic_features": "Rub' al Khali (Empty Quarter) desert, Sarawat Mountains, coastal plains, arid central plateau",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Singapore": {
+      "provinces_states": "Central Region, East Region, North-East Region, West Region, North Region",
+      "major_rivers": "Singapore River, Kallang River",
+      "major_mountains": "Bukit Timah Hill",
+      "national_animal": "Lion",
+      "national_sport": "Football / Badminton",
+      "national_bird": "Crimson Sunbird",
+      "key_industries": "Financial Services, Electronics (Semiconductors), Logistics/Shipping, Biotech, Oil Refining",
+      "exports": "Integrated Circuits, Refined Petroleum, Gold, Gas Turbines, Packaged Medicaments",
+      "imports": "Integrated Circuits, Refined Petroleum, Crude Petroleum, Computers, Gold",
+      "geographic_features": "Flat coastal lowlands, reclaimed land, Singapore Strait, urban rainforest reserves",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "South Africa": {
+      "provinces_states": "Gauteng, Western Cape, KwaZulu-Natal, Eastern Cape, Free State",
+      "major_rivers": "Orange River, Limpopo River, Vaal River",
+      "major_mountains": "Mafadi, Drakensberg Range, Table Mountain",
+      "national_animal": "Springbok",
+      "national_sport": "Rugby",
+      "national_bird": "Blue Crane",
+      "key_industries": "Mining (Platinum, Gold, Coal), Agriculture, Finance, Manufacturing",
+      "exports": "Gold, Platinum, Coal, Diamonds, Cars",
+      "imports": "Refined Petroleum, Crude Petroleum, Cars, Integrated Circuits, Broadcasting Equipment",
+      "geographic_features": "Highveld plateau, Drakensberg Mountains, Table Mountain, Kalahari Desert, coastal plains",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "South Korea": {
+      "key_cities": "Busan, Incheon, Daegu",
+      "key_industries": "Electronics, Automotive, Shipbuilding, Petrochemicals, Steel",
+      "fun_facts": "South Korea has the fastest internet speeds in the world! Taekwondo originated here.",
+      "famous_animals": "Siberian Tiger (symbolic), Korean Water Deer, Amur Leopard",
+      "climate": "Temperate, with rainfall heavier in summer than winter.",
+      "provinces_states": "Seoul Capital Area, Gyeonggi Province, Busan, Jeju Province, Gyeongsang",
+      "major_rivers": "Han River, Nakdong River, Geum River",
+      "major_mountains": "Hallasan, Jirisan, Seoraksan",
+      "national_animal": "Siberian Tiger",
+      "national_sport": "Taekwondo",
+      "national_bird": "Korean Magpie",
+      "exports": "Integrated Circuits, Cars, Refined Petroleum, Passenger and Cargo Ships, Vehicle Parts",
+      "imports": "Crude Petroleum, Integrated Circuits, Coal, Gas, Computers",
+      "geographic_features": "Mountainous terrain, coastal plains, Jeju volcanic island, river basins",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Spain": {
+      "key_cities": "Barcelona, Valencia, Seville",
+      "key_industries": "Tourism, Automotive, Agriculture, Renewable Energy, Pharmaceuticals",
+      "fun_facts": "Spain is the world's largest producer of olive oil. The Spanish language originated here.",
+      "famous_animals": "Iberian Lynx, Spanish Imperial Eagle, Iberian Wolf",
+      "climate": "Temperate; clear, hot summers in interior, more moderate and cloudy along coast.",
+      "provinces_states": "Andalusia, Catalonia, Madrid Community, Valencia, Galicia, Basque Country",
+      "major_rivers": "Tagus River, Ebro River, Duero River, Guadiana, Guadalquivir",
+      "major_mountains": "Teide, Mulhacén, Aneto (Pyrenees)",
+      "national_animal": "Bull",
+      "national_sport": "Football (Soccer)",
+      "national_bird": "Spanish Imperial Eagle",
+      "exports": "Cars, Refined Petroleum, Packaged Medicaments, Motor Vehicle Parts, Olive Oil",
+      "imports": "Crude Petroleum, Cars, Petroleum Gas, Packaged Medicaments, Motor Vehicle Parts",
+      "geographic_features": "Meseta Central plateau, Pyrenees Mountains, Andalusian plains, Mediterranean beaches, Canary volcanic islands",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Switzerland": {
+      "provinces_states": "Zurich, Geneva, Bern, Vaud, Basel-Stadt, Ticino",
+      "major_rivers": "Rhine, Rhône, Inn, Aare",
+      "major_mountains": "Matterhorn, Dufourspitze, Eiger, Jungfrau",
+      "national_animal": "St. Bernard Dog",
+      "national_sport": "Schwingen (Swiss Wrestling)",
+      "national_bird": "Red Kite",
+      "key_industries": "Banking and Finance, Pharmaceuticals, Watches, Machinery, Tourism, Chocolate",
+      "exports": "Gold, Packaged Medicaments, Nitrogen Heterocyclic Compounds, Watches",
+      "imports": "Gold, Packaged Medicaments, Cars, Jewelry",
+      "geographic_features": "Swiss Alps, Central Plateau (Mittelland), Jura Mountains, high Alpine valleys, glacial lakes",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "Türkiye": {
+      "provinces_states": "Istanbul, Ankara, Izmir, Antalya, Bursa, Adana",
+      "major_rivers": "Kızılırmak River, Euphrates, Tigris, Sakarya River",
+      "major_mountains": "Mount Ararat, Mount Suphan, Kaçkar Mountains",
+      "national_animal": "Grey Wolf",
+      "national_sport": "Oil Wrestling",
+      "national_bird": "Redwing",
+      "key_industries": "Textiles, Automotive, Machinery, Agriculture, Tourism, Construction",
+      "exports": "Cars, Gold, Delivery Trucks, Knitted Sweaters, Refined Petroleum",
+      "imports": "Gold, Crude Petroleum, Scrap Iron, Petroleum Gas, Cars",
+      "geographic_features": "Anatolian Plateau, Pontic Mountains, Taurus Mountains, Aegean and Mediterranean coastlines, Bosporus strait",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "United Kingdom": {
+      "key_cities": "Birmingham, Manchester, Glasgow",
+      "key_industries": "Finance, Aerospace, Pharmaceuticals, Creative Industries, Tourism",
+      "fun_facts": "Big Ben is actually the nickname of the great bell inside the Elizabeth Tower, not the clock tower itself! The British monarch does not need a passport to travel abroad.",
+      "famous_animals": "Red Deer, Red Fox, European Badger",
+      "climate": "Temperate; moderated by prevailing southwest winds over the North Atlantic Current.",
+      "provinces_states": "England, Scotland, Wales, Northern Ireland, Yorkshire, Greater London",
+      "major_rivers": "River Thames, River Severn, River Trent, River Clyde",
+      "major_mountains": "Ben Nevis, Snowdon, Scafell Pike",
+      "national_animal": "Lion",
+      "national_sport": "Cricket",
+      "national_bird": "European Robin",
+      "exports": "Cars, Gas Turbines, Gold, Crude Petroleum, Packaged Medicaments",
+      "imports": "Cars, Gold, Crude Petroleum, Refined Petroleum, Broadcasting Equipment",
+      "geographic_features": "Rolling hills, rugged highlands, Lake District, coastal cliffs, Pennines range",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    },
+    "United States": {
+      "key_cities": "New York, Los Angeles, Chicago",
+      "key_industries": "Technology, Finance, Healthcare, Aerospace, Automotive, Agriculture",
+      "fun_facts": "The Statue of Liberty was a gift from France in 1886. The United States spans six time zones across its 50 states.",
+      "famous_animals": "Bald Eagle, Bison, Grizzly Bear",
+      "climate": "Varied, mostly temperate, but tropical in Hawaii and Florida, arctic in Alaska.",
+      "provinces_states": "California, Texas, New York, Florida, Illinois, Pennsylvania, Ohio",
+      "major_rivers": "Mississippi River, Missouri River, Colorado River, Columbia River",
+      "major_mountains": "Denali, Mount Rainier, Mount Whitney, Mount Elbert",
+      "national_animal": "American Bison",
+      "national_sport": "Baseball",
+      "national_bird": "Bald Eagle",
+      "exports": "Refined Petroleum, Machinery, Aircraft, Integrated Circuits, Soybeans",
+      "imports": "Cars, Computers, Crude Petroleum, Packaged Medicaments, Broadcasting Equipment",
+      "geographic_features": "Great Plains, Rocky Mountains, Appalachian Mountains, Mojave Desert, coastal basins, Mississippi River valley",
+      "source": "GeoQuest Curated Atlas (CIA World Factbook / Britannica)",
+      "as_of": "2024"
+    }
+  },
+  "native_historic_names": {
+    "Afghanistan": {
+      "native": "افغانستان",
+      "historic": null
+    },
+    "Albania": {
+      "native": "Shqipëria",
+      "historic": null
+    },
+    "Algeria": {
+      "native": "الجزائر",
+      "historic": "Numidia"
+    },
+    "Argentina": {
+      "native": null,
+      "historic": "Río de la Plata"
+    },
+    "Armenia": {
+      "native": "Հայաստան",
+      "historic": "Hayastan"
+    },
+    "Australia": {
+      "native": null,
+      "historic": "New Holland"
+    },
+    "Austria": {
+      "native": "Österreich",
+      "historic": "Austria-Hungary"
+    },
+    "Azerbaijan": {
+      "native": "Azərbaycan",
+      "historic": null
+    },
+    "Bahrain": {
+      "native": "البحرين",
+      "historic": "Dilmun"
+    },
+    "Bangladesh": {
+      "native": "বাংলাদেশ",
+      "historic": "East Pakistan"
+    },
+    "Belarus": {
+      "native": "Беларусь",
+      "historic": "Byelorussia"
+    },
+    "Belgium": {
+      "native": "België / Belgique",
+      "historic": "Belgica"
+    },
+    "Bhutan": {
+      "native": "འབྲུག་ཡུལ",
+      "historic": "Druk Yul"
+    },
+    "Bolivia": {
+      "native": null,
+      "historic": "Upper Peru"
+    },
+    "Bosnia and Herzegovina": {
+      "native": "Bosna i Hercegovina",
+      "historic": null
+    },
+    "Botswana": {
+      "native": null,
+      "historic": "Bechuanaland"
+    },
+    "Brazil": {
+      "native": "Brasil",
+      "historic": "Terra de Santa Cruz"
+    },
+    "Brunei": {
+      "native": "بروني",
+      "historic": null
+    },
+    "Bulgaria": {
+      "native": "България",
+      "historic": "Thrace"
+    },
+    "Burkina Faso": {
+      "native": null,
+      "historic": "Upper Volta"
+    },
+    "Cambodia": {
+      "native": "កម្ពុជា",
+      "historic": "Khmer Empire"
+    },
+    "Cameroon": {
+      "native": "Cameroun",
+      "historic": "Kamerun"
+    },
+    "Canada": {
+      "native": null,
+      "historic": "New France"
+    },
+    "Central African Republic": {
+      "native": "Ködörösêse tî Bêafrîka",
+      "historic": "Ubangi-Shari"
+    },
+    "Chad": {
+      "native": "تشاد",
+      "historic": null
+    },
+    "Chile": {
+      "native": null,
+      "historic": null
+    },
+    "China": {
+      "native": "中国 (Zhōngguó)",
+      "historic": "Cathay / Middle Kingdom"
+    },
+    "Colombia": {
+      "native": null,
+      "historic": "New Granada"
+    },
+    "Comoros": {
+      "native": "جزر القمر",
+      "historic": null
+    },
+    "Congo": {
+      "native": "Congo",
+      "historic": "French Congo"
+    },
+    "Costa Rica": {
+      "native": null,
+      "historic": null
+    },
+    "Croatia": {
+      "native": "Hrvatska",
+      "historic": null
+    },
+    "Cuba": {
+      "native": null,
+      "historic": null
+    },
+    "Cyprus": {
+      "native": "Κύπρος / Kıbrıs",
+      "historic": null
+    },
+    "Czechia": {
+      "native": "Česko",
+      "historic": "Bohemia / Czechoslovakia"
+    },
+    "Democratic Republic of the Congo": {
+      "native": null,
+      "historic": "Zaire / Belgian Congo"
+    },
+    "Denmark": {
+      "native": "Danmark",
+      "historic": null
+    },
+    "Djibouti": {
+      "native": null,
+      "historic": "French Somaliland"
+    },
+    "Dominican Republic": {
+      "native": "República Dominicana",
+      "historic": "Santo Domingo"
+    },
+    "East Timor": {
+      "native": "Timor-Leste",
+      "historic": "Portuguese Timor"
+    },
+    "Ecuador": {
+      "native": null,
+      "historic": "Kingdom of Quito"
+    },
+    "Egypt": {
+      "native": "مصر (Misr)",
+      "historic": "Kemet / Ancient Egypt"
+    },
+    "El Salvador": {
+      "native": null,
+      "historic": "Cuscatlán"
+    },
+    "Equatorial Guinea": {
+      "native": "Guinea Ecuatorial",
+      "historic": "Spanish Guinea"
+    },
+    "Eritrea": {
+      "native": "ኤርትራ",
+      "historic": null
+    },
+    "Estonia": {
+      "native": "Eesti",
+      "historic": null
+    },
+    "Eswatini": {
+      "native": "eSwatini",
+      "historic": "Swaziland"
+    },
+    "Ethiopia": {
+      "native": "ኢትዮጵያ (Ityop'ya)",
+      "historic": "Abyssinia"
+    },
+    "Fiji": {
+      "native": "Viti",
+      "historic": null
+    },
+    "Finland": {
+      "native": "Suomi",
+      "historic": null
+    },
+    "France": {
+      "native": null,
+      "historic": "Gaul"
+    },
+    "Gabon": {
+      "native": null,
+      "historic": "French Equatorial Africa"
+    },
+    "Georgia": {
+      "native": "საქართველო (Sakartvelo)",
+      "historic": "Iberia / Colchis"
+    },
+    "Germany": {
+      "native": "Deutschland",
+      "historic": "Germania / Prussia"
+    },
+    "Ghana": {
+      "native": null,
+      "historic": "Gold Coast"
+    },
+    "Greece": {
+      "native": "Ελλάδα (Elláda)",
+      "historic": "Hellas"
+    },
+    "Guatemala": {
+      "native": null,
+      "historic": null
+    },
+    "Guinea": {
+      "native": "Guinée",
+      "historic": "French Guinea"
+    },
+    "Guyana": {
+      "native": null,
+      "historic": "British Guiana"
+    },
+    "Haiti": {
+      "native": "Ayiti",
+      "historic": "Saint-Domingue"
+    },
+    "Honduras": {
+      "native": null,
+      "historic": null
+    },
+    "Hungary": {
+      "native": "Magyarország",
+      "historic": "Pannonia"
+    },
+    "Iceland": {
+      "native": "Ísland",
+      "historic": "Thule"
+    },
+    "India": {
+      "native": "भारत (Bharat)",
+      "historic": "Hindustan"
+    },
+    "Indonesia": {
+      "native": null,
+      "historic": "Dutch East Indies"
+    },
+    "Iran": {
+      "native": "ایران (Īrān)",
+      "historic": "Persia"
+    },
+    "Iraq": {
+      "native": "العراق",
+      "historic": "Mesopotamia"
+    },
+    "Ireland": {
+      "native": "Éire",
+      "historic": "Hibernia"
+    },
+    "Israel": {
+      "native": "ישראל (Yisra'el)",
+      "historic": "Canaan / Palestine"
+    },
+    "Italy": {
+      "native": "Italia",
+      "historic": "Roman Empire"
+    },
+    "Ivory Coast": {
+      "native": "Côte d'Ivoire",
+      "historic": null
+    },
+    "Jamaica": {
+      "native": null,
+      "historic": "Xaymaca"
+    },
+    "Japan": {
+      "native": "日本 (Nippon / Nihon)",
+      "historic": "Land of the Rising Sun"
+    },
+    "Jordan": {
+      "native": "الأردن",
+      "historic": "Transjordan"
+    },
+    "Kazakhstan": {
+      "native": "Қазақстан",
+      "historic": null
+    },
+    "Kenya": {
+      "native": null,
+      "historic": "British East Africa"
+    },
+    "Kosovo": {
+      "native": "Kosova",
+      "historic": null
+    },
+    "Kuwait": {
+      "native": "الكويت",
+      "historic": null
+    },
+    "Kyrgyzstan": {
+      "native": "Кыргызстан",
+      "historic": null
+    },
+    "Laos": {
+      "native": "ລາວ",
+      "historic": "Lan Xang"
+    },
+    "Latvia": {
+      "native": "Latvija",
+      "historic": "Livonia"
+    },
+    "Lebanon": {
+      "native": "لبنان (Lubnān)",
+      "historic": "Phoenicia"
+    },
+    "Lesotho": {
+      "native": null,
+      "historic": "Basutoland"
+    },
+    "Liberia": {
+      "native": null,
+      "historic": null
+    },
+    "Libya": {
+      "native": "ليبيا",
+      "historic": "Tripolitania"
+    },
+    "Lithuania": {
+      "native": "Lietuva",
+      "historic": null
+    },
+    "Luxembourg": {
+      "native": "Lëtzebuerg",
+      "historic": null
+    },
+    "Madagascar": {
+      "native": "Madagasikara",
+      "historic": "Malagasy Republic"
+    },
+    "Malawi": {
+      "native": null,
+      "historic": "Nyasaland"
+    },
+    "Malaysia": {
+      "native": null,
+      "historic": "Malaya"
+    },
+    "Maldives": {
+      "native": "ދިވެހިރާއްޖެ",
+      "historic": null
+    },
+    "Mali": {
+      "native": null,
+      "historic": "French Sudan / Mali Empire"
+    },
+    "Malta": {
+      "native": null,
+      "historic": "Melita"
+    },
+    "Mauritania": {
+      "native": "موريتانيا",
+      "historic": null
+    },
+    "Mexico": {
+      "native": "México",
+      "historic": "New Spain"
+    },
+    "Moldova": {
+      "native": null,
+      "historic": "Bessarabia"
+    },
+    "Mongolia": {
+      "native": "Монгол Улс",
+      "historic": "Mongol Empire"
+    },
+    "Montenegro": {
+      "native": "Crna Gora",
+      "historic": null
+    },
+    "Morocco": {
+      "native": "المغرب (Al-Maghrib)",
+      "historic": "Mauretania"
+    },
+    "Mozambique": {
+      "native": "Moçambique",
+      "historic": "Portuguese East Africa"
+    },
+    "Myanmar": {
+      "native": "မြန်မာ",
+      "historic": "Burma"
+    },
+    "Namibia": {
+      "native": null,
+      "historic": "South West Africa"
+    },
+    "Nepal": {
+      "native": "नेपाल",
+      "historic": null
+    },
+    "Netherlands": {
+      "native": "Nederland",
+      "historic": "Holland / Low Countries"
+    },
+    "New Zealand": {
+      "native": "Aotearoa",
+      "historic": null
+    },
+    "Nicaragua": {
+      "native": null,
+      "historic": null
+    },
+    "Niger": {
+      "native": null,
+      "historic": "French West Africa"
+    },
+    "Nigeria": {
+      "native": null,
+      "historic": null
+    },
+    "North Korea": {
+      "native": "조선 (Chosŏn)",
+      "historic": "Joseon"
+    },
+    "North Macedonia": {
+      "native": "Северна Македонија",
+      "historic": "Macedonia / FYROM"
+    },
+    "Norway": {
+      "native": "Norge / Noreg",
+      "historic": null
+    },
+    "Oman": {
+      "native": "عُمان",
+      "historic": "Muscat and Oman"
+    },
+    "Pakistan": {
+      "native": "پاکستان",
+      "historic": "West Pakistan"
+    },
+    "Palestine": {
+      "native": "فلسطين",
+      "historic": "Canaan"
+    },
+    "Panama": {
+      "native": null,
+      "historic": null
+    },
+    "Papua New Guinea": {
+      "native": null,
+      "historic": "Territory of Papua"
+    },
+    "Paraguay": {
+      "native": null,
+      "historic": null
+    },
+    "Peru": {
+      "native": "Perú",
+      "historic": "Viceroyalty of Peru"
+    },
+    "Philippines": {
+      "native": "Pilipinas",
+      "historic": "Las Islas Filipinas"
+    },
+    "Poland": {
+      "native": "Polska",
+      "historic": "Polonia"
+    },
+    "Portugal": {
+      "native": null,
+      "historic": "Lusitania"
+    },
+    "Qatar": {
+      "native": "قطر",
+      "historic": null
+    },
+    "Romania": {
+      "native": "România",
+      "historic": "Dacia"
+    },
+    "Russia": {
+      "native": "Россия (Rossiya)",
+      "historic": "Soviet Union / Muscovy"
+    },
+    "Rwanda": {
+      "native": null,
+      "historic": null
+    },
+    "Saudi Arabia": {
+      "native": "المملكة العربية السعودية",
+      "historic": "Hejaz / Arabia"
+    },
+    "Senegal": {
+      "native": "Sénégal",
+      "historic": null
+    },
+    "Serbia": {
+      "native": "Србија (Srbija)",
+      "historic": "Yugoslavia"
+    },
+    "Sierra Leone": {
+      "native": null,
+      "historic": null
+    },
+    "Singapore": {
+      "native": "新加坡 / Singapura",
+      "historic": "Singapura / Temasek"
+    },
+    "Slovakia": {
+      "native": "Slovensko",
+      "historic": "Czechoslovakia"
+    },
+    "Slovenia": {
+      "native": "Slovenija",
+      "historic": null
+    },
+    "Somalia": {
+      "native": "Soomaaliya",
+      "historic": "Italian Somaliland"
+    },
+    "South Africa": {
+      "native": null,
+      "historic": "Cape Colony / Azania"
+    },
+    "South Korea": {
+      "native": "대한민국 (Daehan Minguk)",
+      "historic": "Joseon / Korea"
+    },
+    "South Sudan": {
+      "native": null,
+      "historic": "Anglo-Egyptian Sudan"
+    },
+    "Spain": {
+      "native": "España",
+      "historic": "Hispania"
+    },
+    "Sri Lanka": {
+      "native": "ශ්‍රී ලංකා",
+      "historic": "Ceylon"
+    },
+    "Sudan": {
+      "native": "السودان",
+      "historic": "Nubia"
+    },
+    "Suriname": {
+      "native": null,
+      "historic": "Dutch Guiana"
+    },
+    "Sweden": {
+      "native": "Sverige",
+      "historic": null
+    },
+    "Switzerland": {
+      "native": "Schweiz / Suisse / Svizzera",
+      "historic": "Helvetia"
+    },
+    "Syria": {
+      "native": "سوريا (Sūriyā)",
+      "historic": "Aram / Levant"
+    },
+    "Taiwan": {
+      "native": "臺灣 (Táiwān)",
+      "historic": "Formosa"
+    },
+    "Tajikistan": {
+      "native": "Тоҷикистон",
+      "historic": null
+    },
+    "Tanzania": {
+      "native": null,
+      "historic": "Tanganyika / German East Africa"
+    },
+    "Thailand": {
+      "native": "ประเทศไทย (Prathet Thai)",
+      "historic": "Siam"
+    },
+    "Togo": {
+      "native": null,
+      "historic": "Togoland"
+    },
+    "Trinidad and Tobago": {
+      "native": null,
+      "historic": null
+    },
+    "Tunisia": {
+      "native": "تونس (Tūnis)",
+      "historic": "Ifriqiya / Carthage"
+    },
+    "Turkmenistan": {
+      "native": "Türkmenistan",
+      "historic": null
+    },
+    "Türkiye": {
+      "native": "Türkiye",
+      "historic": "Ottoman Empire / Anatolia"
+    },
+    "Uganda": {
+      "native": null,
+      "historic": "British Uganda"
+    },
+    "Ukraine": {
+      "native": "Україна (Ukraina)",
+      "historic": "Kievan Rus"
+    },
+    "United Arab Emirates": {
+      "native": "الإمارات العربية المتحدة",
+      "historic": "Trucial States"
+    },
+    "United Kingdom": {
+      "native": null,
+      "historic": "Britannia / Great Britain"
+    },
+    "United States": {
+      "native": null,
+      "historic": "Turtle Island (Indigenous)"
+    },
+    "Uruguay": {
+      "native": null,
+      "historic": "Banda Oriental"
+    },
+    "Uzbekistan": {
+      "native": "O'zbekiston",
+      "historic": null
+    },
+    "Venezuela": {
+      "native": null,
+      "historic": "Little Venice"
+    },
+    "Vietnam": {
+      "native": "Việt Nam",
+      "historic": "Annam / French Indochina"
+    },
+    "Yemen": {
+      "native": "اليمن",
+      "historic": "Arabia Felix"
+    },
+    "Zambia": {
+      "native": null,
+      "historic": "Northern Rhodesia"
+    },
+    "Zimbabwe": {
+      "native": null,
+      "historic": "Rhodesia / Great Zimbabwe"
+    }
+  },
+  "greetings": {
+    "Afrikaans": {
+      "phrase": "Hallo",
+      "pronunciation": "huh-LOW",
+      "language": "Afrikaans"
+    },
+    "Albanian": {
+      "phrase": "Përshëndetje",
+      "pronunciation": "per-shen-DET-ye",
+      "language": "Albanian"
+    },
+    "Amharic": {
+      "phrase": "ሰላም",
+      "pronunciation": "se-LAHM",
+      "language": "Amharic"
+    },
+    "Arabic": {
+      "phrase": "مرحبا",
+      "pronunciation": "mar-HA-ba",
+      "language": "Arabic"
+    },
+    "Armenian": {
+      "phrase": "Բարև",
+      "pronunciation": "ba-REV",
+      "language": "Armenian"
+    },
+    "Azerbaijani": {
+      "phrase": "Salam",
+      "pronunciation": "sa-LAHM",
+      "language": "Azerbaijani"
+    },
+    "Bengali": {
+      "phrase": "নমস্কার",
+      "pronunciation": "no-mo-SHKAR",
+      "language": "Bengali"
+    },
+    "Bosnian": {
+      "phrase": "Zdravo",
+      "pronunciation": "ZDRAH-voh",
+      "language": "Bosnian"
+    },
+    "Bulgarian": {
+      "phrase": "Здравей",
+      "pronunciation": "zdra-VEY",
+      "language": "Bulgarian"
+    },
+    "Burmese": {
+      "phrase": "မင်္ဂလာပါ",
+      "pronunciation": "min-ga-LA-ba",
+      "language": "Burmese"
+    },
+    "Catalan": {
+      "phrase": "Hola",
+      "pronunciation": "OH-lah",
+      "language": "Catalan"
+    },
+    "Chinese": {
+      "phrase": "你好",
+      "pronunciation": "nee-HOW",
+      "language": "Mandarin Chinese"
+    },
+    "Croatian": {
+      "phrase": "Bok",
+      "pronunciation": "bohk",
+      "language": "Croatian"
+    },
+    "Czech": {
+      "phrase": "Ahoj",
+      "pronunciation": "AH-hoy",
+      "language": "Czech"
+    },
+    "Danish": {
+      "phrase": "Hej",
+      "pronunciation": "hi",
+      "language": "Danish"
+    },
+    "Dari": {
+      "phrase": "سلام",
+      "pronunciation": "sa-LAHM",
+      "language": "Dari"
+    },
+    "Dutch": {
+      "phrase": "Hallo",
+      "pronunciation": "HAH-loh",
+      "language": "Dutch"
+    },
+    "Dzongkha": {
+      "phrase": "Kuzu zangpo",
+      "pronunciation": "KOO-zoo ZAHNG-po",
+      "language": "Dzongkha"
+    },
+    "English": {
+      "phrase": "Hello",
+      "pronunciation": "heh-LOH",
+      "language": "English"
+    },
+    "Estonian": {
+      "phrase": "Tere",
+      "pronunciation": "TEH-reh",
+      "language": "Estonian"
+    },
+    "Faroese": {
+      "phrase": "Hey",
+      "pronunciation": "hey",
+      "language": "Faroese"
+    },
+    "Fijian": {
+      "phrase": "Bula",
+      "pronunciation": "BOO-la",
+      "language": "Fijian"
+    },
+    "Filipino": {
+      "phrase": "Kumusta",
+      "pronunciation": "koo-moo-STAH",
+      "language": "Filipino"
+    },
+    "Finnish": {
+      "phrase": "Hei",
+      "pronunciation": "hey",
+      "language": "Finnish"
+    },
+    "French": {
+      "phrase": "Bonjour",
+      "pronunciation": "bon-ZHOOR",
+      "language": "French"
+    },
+    "Georgian": {
+      "phrase": "გამარჯობა",
+      "pronunciation": "ga-mar-JO-ba",
+      "language": "Georgian"
+    },
+    "German": {
+      "phrase": "Hallo",
+      "pronunciation": "HAH-loh",
+      "language": "German"
+    },
+    "Greek": {
+      "phrase": "Γεια σου",
+      "pronunciation": "YAH-soo",
+      "language": "Greek"
+    },
+    "Guaraní": {
+      "phrase": "Mba'éichapa",
+      "pronunciation": "mbah-ay-ee-CHA-pa",
+      "language": "Guaraní"
+    },
+    "Hebrew": {
+      "phrase": "שלום",
+      "pronunciation": "sha-LOHM",
+      "language": "Hebrew"
+    },
+    "Hindi": {
+      "phrase": "नमस्ते",
+      "pronunciation": "na-ma-STAY",
+      "language": "Hindi"
+    },
+    "Hungarian": {
+      "phrase": "Szia",
+      "pronunciation": "SEE-yah",
+      "language": "Hungarian"
+    },
+    "Icelandic": {
+      "phrase": "Halló",
+      "pronunciation": "HAL-oh",
+      "language": "Icelandic"
+    },
+    "Indonesian": {
+      "phrase": "Halo",
+      "pronunciation": "HA-loh",
+      "language": "Indonesian"
+    },
+    "Irish": {
+      "phrase": "Dia duit",
+      "pronunciation": "DEE-ah gwit",
+      "language": "Irish"
+    },
+    "Italian": {
+      "phrase": "Ciao",
+      "pronunciation": "chow",
+      "language": "Italian"
+    },
+    "Japanese": {
+      "phrase": "こんにちは",
+      "pronunciation": "kon-NEE-chee-wah",
+      "language": "Japanese"
+    },
+    "Kazakh": {
+      "phrase": "Сәлем",
+      "pronunciation": "sa-LEM",
+      "language": "Kazakh"
+    },
+    "Khmer": {
+      "phrase": "សួស្តី",
+      "pronunciation": "soo-AH-sdey",
+      "language": "Khmer"
+    },
+    "Kinyarwanda": {
+      "phrase": "Muraho",
+      "pronunciation": "moo-RAH-hoh",
+      "language": "Kinyarwanda"
+    },
+    "Kirundi": {
+      "phrase": "Amahoro",
+      "pronunciation": "ah-mah-HOH-roh",
+      "language": "Kirundi"
+    },
+    "Korean": {
+      "phrase": "안녕하세요",
+      "pronunciation": "an-nyeong-ha-SE-yo",
+      "language": "Korean"
+    },
+    "Lao": {
+      "phrase": "ສະບາຍດີ",
+      "pronunciation": "sa-BAI-dee",
+      "language": "Lao"
+    },
+    "Latvian": {
+      "phrase": "Sveiki",
+      "pronunciation": "SVEY-kee",
+      "language": "Latvian"
+    },
+    "Lithuanian": {
+      "phrase": "Labas",
+      "pronunciation": "LAH-bahs",
+      "language": "Lithuanian"
+    },
+    "Macedonian": {
+      "phrase": "Здраво",
+      "pronunciation": "ZDRAH-voh",
+      "language": "Macedonian"
+    },
+    "Malagasy": {
+      "phrase": "Manahoana",
+      "pronunciation": "ma-na-HOO-na",
+      "language": "Malagasy"
+    },
+    "Malay": {
+      "phrase": "Helo",
+      "pronunciation": "HEH-loh",
+      "language": "Malay"
+    },
+    "Maltese": {
+      "phrase": "Bongu",
+      "pronunciation": "BON-joo",
+      "language": "Maltese"
+    },
+    "Mongolian": {
+      "phrase": "Сайн уу",
+      "pronunciation": "SAYN oo",
+      "language": "Mongolian"
+    },
+    "Māori": {
+      "phrase": "Kia ora",
+      "pronunciation": "KEE-ah OH-rah",
+      "language": "Māori"
+    },
+    "Nepali": {
+      "phrase": "नमस्ते",
+      "pronunciation": "na-ma-STAY",
+      "language": "Nepali"
+    },
+    "Norwegian": {
+      "phrase": "Hei",
+      "pronunciation": "hey",
+      "language": "Norwegian"
+    },
+    "Norwegian Bokmål": {
+      "phrase": "Hei",
+      "pronunciation": "hey",
+      "language": "Norwegian"
+    },
+    "Norwegian Nynorsk": {
+      "phrase": "Hei",
+      "pronunciation": "hey",
+      "language": "Norwegian"
+    },
+    "Pashto": {
+      "phrase": "سلام",
+      "pronunciation": "sa-LAHM",
+      "language": "Pashto"
+    },
+    "Persian (Farsi)": {
+      "phrase": "سلام",
+      "pronunciation": "sa-LAHM",
+      "language": "Persian"
+    },
+    "Polish": {
+      "phrase": "Cześć",
+      "pronunciation": "cheshch",
+      "language": "Polish"
+    },
+    "Portuguese": {
+      "phrase": "Olá",
+      "pronunciation": "oh-LAH",
+      "language": "Portuguese"
+    },
+    "Romanian": {
+      "phrase": "Salut",
+      "pronunciation": "sa-LOOT",
+      "language": "Romanian"
+    },
+    "Russian": {
+      "phrase": "Привет",
+      "pronunciation": "pree-VYET",
+      "language": "Russian"
+    },
+    "Samoan": {
+      "phrase": "Talofa",
+      "pronunciation": "ta-LOH-fa",
+      "language": "Samoan"
+    },
+    "Serbian": {
+      "phrase": "Здраво",
+      "pronunciation": "ZDRAH-voh",
+      "language": "Serbian"
+    },
+    "Sinhala": {
+      "phrase": "ආයුබෝවන්",
+      "pronunciation": "AH-yu-BOH-wan",
+      "language": "Sinhala"
+    },
+    "Slovak": {
+      "phrase": "Ahoj",
+      "pronunciation": "AH-hoy",
+      "language": "Slovak"
+    },
+    "Slovene": {
+      "phrase": "Živjo",
+      "pronunciation": "ZHEE-vyo",
+      "language": "Slovene"
+    },
+    "Somali": {
+      "phrase": "Salaan",
+      "pronunciation": "sa-LAHN",
+      "language": "Somali"
+    },
+    "Sotho": {
+      "phrase": "Lumela",
+      "pronunciation": "loo-MEH-lah",
+      "language": "Sotho"
+    },
+    "Spanish": {
+      "phrase": "Hola",
+      "pronunciation": "OH-lah",
+      "language": "Spanish"
+    },
+    "Swahili": {
+      "phrase": "Jambo",
+      "pronunciation": "JAHM-boh",
+      "language": "Swahili"
+    },
+    "Swazi": {
+      "phrase": "Sawubona",
+      "pronunciation": "sah-woo-BOH-nah",
+      "language": "Swazi"
+    },
+    "Swedish": {
+      "phrase": "Hej",
+      "pronunciation": "hey",
+      "language": "Swedish"
+    },
+    "Tamil": {
+      "phrase": "வணக்கம்",
+      "pronunciation": "va-NA-kam",
+      "language": "Tamil"
+    },
+    "Tetum": {
+      "phrase": "Bondia",
+      "pronunciation": "bon-DEE-ah",
+      "language": "Tetum"
+    },
+    "Thai": {
+      "phrase": "สวัสดี",
+      "pronunciation": "sa-wat-DEE",
+      "language": "Thai"
+    },
+    "Tigrinya": {
+      "phrase": "ሰላም",
+      "pronunciation": "se-LAHM",
+      "language": "Tigrinya"
+    },
+    "Tok Pisin": {
+      "phrase": "Halo",
+      "pronunciation": "HA-loh",
+      "language": "Tok Pisin"
+    },
+    "Tongan": {
+      "phrase": "Mālō e lelei",
+      "pronunciation": "MAH-loh eh leh-LAY",
+      "language": "Tongan"
+    },
+    "Tswana": {
+      "phrase": "Dumela",
+      "pronunciation": "doo-MEH-lah",
+      "language": "Tswana"
+    },
+    "Turkish": {
+      "phrase": "Merhaba",
+      "pronunciation": "mer-HA-ba",
+      "language": "Turkish"
+    },
+    "Ukrainian": {
+      "phrase": "Привіт",
+      "pronunciation": "pree-VEET",
+      "language": "Ukrainian"
+    },
+    "Urdu": {
+      "phrase": "السلام علیکم",
+      "pronunciation": "as-sa-LAH-mu a-LAY-kum",
+      "language": "Urdu"
+    },
+    "Uzbek": {
+      "phrase": "Salom",
+      "pronunciation": "sa-LOHM",
+      "language": "Uzbek"
+    },
+    "Vietnamese": {
+      "phrase": "Xin chào",
+      "pronunciation": "sin chow",
+      "language": "Vietnamese"
+    },
+    "Xhosa": {
+      "phrase": "Molo",
+      "pronunciation": "MOH-loh",
+      "language": "Xhosa"
+    },
+    "Zulu": {
+      "phrase": "Sawubona",
+      "pronunciation": "sah-woo-BOH-nah",
+      "language": "Zulu"
+    }
+  },
+  "iana_timezones": {
+    "USA": [
+      "UTC-05:00",
+      "UTC-06:00",
+      "UTC-07:00",
+      "UTC-08:00",
+      "UTC-09:00",
+      "UTC-10:00"
+    ],
+    "CAN": [
+      "UTC-03:30",
+      "UTC-04:00",
+      "UTC-05:00",
+      "UTC-06:00",
+      "UTC-07:00",
+      "UTC-08:00"
+    ],
+    "MEX": [
+      "UTC-06:00",
+      "UTC-07:00",
+      "UTC-08:00"
+    ],
+    "BRA": [
+      "UTC-02:00",
+      "UTC-03:00",
+      "UTC-04:00",
+      "UTC-05:00"
+    ],
+    "ARG": [
+      "UTC-03:00"
+    ],
+    "CHL": [
+      "UTC-04:00"
+    ],
+    "PER": [
+      "UTC-05:00"
+    ],
+    "COL": [
+      "UTC-05:00"
+    ],
+    "ECU": [
+      "UTC-05:00",
+      "UTC-06:00"
+    ],
+    "BOL": [
+      "UTC-04:00"
+    ],
+    "URY": [
+      "UTC-03:00"
+    ],
+    "GBR": [
+      "UTC+00:00"
+    ],
+    "IRL": [
+      "UTC+00:00"
+    ],
+    "PRT": [
+      "UTC+00:00"
+    ],
+    "ISL": [
+      "UTC+00:00"
+    ],
+    "FRA": [
+      "UTC+01:00"
+    ],
+    "DEU": [
+      "UTC+01:00"
+    ],
+    "ESP": [
+      "UTC+01:00"
+    ],
+    "ITA": [
+      "UTC+01:00"
+    ],
+    "CHE": [
+      "UTC+01:00"
+    ],
+    "AUT": [
+      "UTC+01:00"
+    ],
+    "NLD": [
+      "UTC+01:00"
+    ],
+    "BEL": [
+      "UTC+01:00"
+    ],
+    "POL": [
+      "UTC+01:00"
+    ],
+    "CZE": [
+      "UTC+01:00"
+    ],
+    "SWE": [
+      "UTC+01:00"
+    ],
+    "NOR": [
+      "UTC+01:00"
+    ],
+    "DNK": [
+      "UTC+01:00"
+    ],
+    "FIN": [
+      "UTC+02:00"
+    ],
+    "GRC": [
+      "UTC+02:00"
+    ],
+    "UKR": [
+      "UTC+02:00"
+    ],
+    "ROU": [
+      "UTC+02:00"
+    ],
+    "TUR": [
+      "UTC+03:00"
+    ],
+    "RUS": [
+      "UTC+02:00",
+      "UTC+03:00",
+      "UTC+05:00",
+      "UTC+07:00",
+      "UTC+09:00",
+      "UTC+12:00"
+    ],
+    "EGY": [
+      "UTC+02:00"
+    ],
+    "ZAF": [
+      "UTC+02:00"
+    ],
+    "KEN": [
+      "UTC+03:00"
+    ],
+    "ETH": [
+      "UTC+03:00"
+    ],
+    "NGA": [
+      "UTC+01:00"
+    ],
+    "GHA": [
+      "UTC+00:00"
+    ],
+    "MAR": [
+      "UTC+01:00"
+    ],
+    "DZA": [
+      "UTC+01:00"
+    ],
+    "SAU": [
+      "UTC+03:00"
+    ],
+    "ARE": [
+      "UTC+04:00"
+    ],
+    "ISR": [
+      "UTC+02:00"
+    ],
+    "JOR": [
+      "UTC+03:00"
+    ],
+    "IRN": [
+      "UTC+03:30"
+    ],
+    "IND": [
+      "UTC+05:30"
+    ],
+    "PAK": [
+      "UTC+05:00"
+    ],
+    "BGD": [
+      "UTC+06:00"
+    ],
+    "LKA": [
+      "UTC+05:30"
+    ],
+    "NPL": [
+      "UTC+05:45"
+    ],
+    "CHN": [
+      "UTC+08:00"
+    ],
+    "JPN": [
+      "UTC+09:00"
+    ],
+    "KOR": [
+      "UTC+09:00"
+    ],
+    "THA": [
+      "UTC+07:00"
+    ],
+    "VNM": [
+      "UTC+07:00"
+    ],
+    "IDN": [
+      "UTC+07:00",
+      "UTC+08:00",
+      "UTC+09:00"
+    ],
+    "SGP": [
+      "UTC+08:00"
+    ],
+    "MYS": [
+      "UTC+08:00"
+    ],
+    "PHL": [
+      "UTC+08:00"
+    ],
+    "AUS": [
+      "UTC+08:00",
+      "UTC+09:30",
+      "UTC+10:00"
+    ],
+    "NZL": [
+      "UTC+12:00"
+    ],
+    "FJI": [
+      "UTC+12:00"
+    ],
+    "PNG": [
+      "UTC+10:00"
+    ]
+  }
+}

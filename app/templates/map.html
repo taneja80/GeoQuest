@@ -16,7 +16,7 @@
     max-width: 100%;
     padding: 0;
     position: relative;
-    height: calc(100vh - 64px);   /* nav is 64px */
+    height: calc(100vh - var(--nav-height, 64px));
   }
 
   /* ── Map canvas ── */
@@ -415,6 +415,6 @@
 
 {% block scripts_extra %}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN/WLs=" crossorigin=""></script>
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="{{ url_for('static', filename='js/map.js') }}"></script>
 {% endblock %}

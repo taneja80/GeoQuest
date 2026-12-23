@@ -6,36 +6,27 @@
   .fm-card {
     background: var(--bg-card); border: 1px solid var(--border);
     border-radius: var(--radius-md); padding: 32px 28px;
-    max-width: 800px; margin: 0 auto;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.37);
+    max-width: 820px; margin: 0 auto;
   }
-  .fm-subtitle { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px; }
-  .fm-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
-  }
+  .fm-subtitle { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
+  .fm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px) { .fm-grid { grid-template-columns: 1fr; } }
   .fm-col-title { font-weight: 800; color: var(--primary); margin-bottom: 12px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
   .fm-item {
-    display: flex; align-items: center; gap: 10px;
-    background: rgba(255,255,255,0.03); border: 2px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    background: rgba(255,255,255,0.03); border: 2px solid var(--border);
     border-radius: var(--radius-sm); padding: 12px 14px;
-    cursor: pointer; transition: all var(--transition);
-    user-select: none;
+    color: var(--text); text-align: left; box-shadow: none;
+    margin-bottom: 8px; justify-content: flex-start;
   }
-  .fm-item:hover:not(.matched):not(.wrong) {
-    border-color: var(--primary); background: rgba(99,202,183,0.08);
-  }
-  .fm-item.selected { border-color: var(--accent); background: rgba(247,201,72,0.12); }
-  .fm-item.matched { border-color: var(--success); background: rgba(74,222,128,0.1); opacity: 0.6; pointer-events: none; }
-  .fm-item.wrong { border-color: var(--danger); background: rgba(248,113,113,0.1); animation: fm-shake 0.4s; }
-  @keyframes fm-shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-6px); }
-    75% { transform: translateX(6px); }
-  }
-  .fm-flag { width: 36px; height: 24px; object-fit: cover; border-radius: 4px; }
-  .fm-name { font-weight: 700; font-size: 0.9rem; }
+  .fm-item:hover:not(:disabled) { border-color: var(--primary); color: var(--text); background: rgba(99,202,183,0.08); }
+  .fm-item.selected { border-color: var(--accent); background: rgba(247,201,72,0.14); }
+  .fm-item.matched { border-color: var(--success); background: rgba(74,222,128,0.12); opacity: 0.7; }
+  .fm-item.wrong { border-color: var(--danger); background: rgba(248,113,113,0.14); }
+  .fm-flag { width: 36px; height: 24px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
+  .fm-name { font-weight: 700; font-size: 0.92rem; }
   .fm-results { text-align: center; margin-top: 24px; }
-  .fm-results .score { font-size: 1.6rem; font-weight: 800; }
+  .fm-results .score { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
   .fm-results .score.win { color: var(--success); }
 </style>
 {% endblock %}
@@ -44,40 +35,40 @@
 <div class="animate-fade">
   <span class="section-label">🔗 Fact Match</span>
   <h1 style="margin-bottom: 8px;">Match 'Em Up!</h1>
-  <p style="margin-bottom: 32px;">Match each country with its {{ round_data.fact_label if round_data else 'fact' }}.</p>
+  <p style="margin-bottom: 24px;">Match each country with its unique {{ round_data.fact_label if round_data else 'fact' }}.</p>
 
   {% if round_data %}
-  <div class="fm-card" id="fmCard">
-    <div class="fm-subtitle">Tap a country, then tap its matching {{ round_data.fact_label }}.</div>
+  <div class="fm-card" id="fmCard" data-token="{{ challenge_token }}">
+    <div class="fm-subtitle">Select a country button, then select its matching {{ round_data.fact_label }} button. (Wrong tries never lock you out!)</div>
     <div class="fm-grid">
       <div>
         <div class="fm-col-title">🌍 Countries</div>
         <div id="countriesCol">
           {% for p in round_data.pairs %}
-          <div class="fm-item fm-country" data-id="{{ p.country_id }}" style="margin-bottom: 8px;" onclick="selectCountry(this)">
+          <button type="button" class="fm-item fm-country" data-id="{{ p.country_id }}" aria-pressed="false">
             {% if p.flag %}
-            <img src="{{ p.flag }}" class="fm-flag" alt="{{ p.country_name }}">
+            <img src="{{ p.flag }}" class="fm-flag" alt="">
             {% endif %}
             <span class="fm-name">{{ p.country_name }}</span>
-          </div>
+          </button>
           {% endfor %}
         </div>
       </div>
       <div>
         <div class="fm-col-title">📋 {{ round_data.fact_label }}</div>
-        <div id="factsCol">
-        </div>
+        <div id="factsCol"></div>
       </div>
     </div>
-    <div class="fm-results" id="fmResults" style="display:none;">
+    <div id="fmStatus" class="sr-only" aria-live="polite"></div>
+    <div class="fm-results" id="fmResults" role="status" aria-live="polite" style="display:none;">
       <div class="score" id="fmScore"></div>
-      <a href="{{ url_for('main.fact_match') }}" class="btn btn-primary" style="margin-top: 16px;">Play Again →</a>
+      <a href="{{ url_for('main.fact_match') }}" class="btn btn-accent" style="margin-top: 16px;">Play Another Round →</a>
     </div>
   </div>
   {% else %}
   <div class="fm-card" style="text-align:center;">
     <p>Not enough country data to generate a match round.</p>
-    <a href="{{ url_for('main.quiz') }}" class="btn btn-primary" style="margin-top: 16px;">Play Quiz 🎮</a>
+    <a href="{{ url_for('main.quiz') }}" class="btn" style="margin-top: 16px;">Play Quiz</a>
   </div>
   {% endif %}
 </div>
@@ -87,72 +78,92 @@
 {% if round_data %}
 <script>
 const pairs = {{ round_data.pairs | tojson }};
-// Shuffle facts
 const shuffledFacts = [...pairs].sort(() => Math.random() - 0.5);
 const factsCol = document.getElementById('factsCol');
+const fmCard = document.getElementById('fmCard');
+const statusEl = document.getElementById('fmStatus');
+
 shuffledFacts.forEach(p => {
-  const div = document.createElement('div');
-  div.className = 'fm-item fm-fact';
-  div.dataset.id = p.country_id;
-  div.style.marginBottom = '8px';
-  div.innerHTML = `<span class="fm-name">${p.fact}</span>`;
-  div.onclick = function() { selectFact(this); };
-  factsCol.appendChild(div);
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'fm-item fm-fact';
+  btn.dataset.id = String(p.country_id);
+  const span = document.createElement('span');
+  span.className = 'fm-name';
+  span.textContent = p.fact;
+  btn.appendChild(span);
+  btn.addEventListener('click', () => selectFact(btn));
+  factsCol.appendChild(btn);
+});
+
+document.querySelectorAll('.fm-country').forEach(btn => {
+  btn.addEventListener('click', () => selectCountry(btn));
 });
 
 let selectedCountry = null;
-let matchedCount = 0;
-let correctCount = 0;
+let matchedPairs = 0;
+let tries = 0;
+const completedMatches = [];
 const total = pairs.length;
 
 function selectCountry(el) {
-  if (el.classList.contains('matched')) return;
-  document.querySelectorAll('.fm-country').forEach(c => c.classList.remove('selected'));
+  if (el.disabled) return;
+  document.querySelectorAll('.fm-country').forEach(c => {
+    c.classList.remove('selected');
+    c.setAttribute('aria-pressed', 'false');
+  });
   el.classList.add('selected');
+  el.setAttribute('aria-pressed', 'true');
   selectedCountry = el;
 }
 
 function selectFact(el) {
-  if (!selectedCountry || el.classList.contains('matched')) return;
-
-  const countryId = selectedCountry.dataset.id;
-  const factId = el.dataset.id;
+  if (!selectedCountry || el.disabled) return;
+  tries++;
+  const countryId = Number(selectedCountry.dataset.id);
+  const factId = Number(el.dataset.id);
 
   if (countryId === factId) {
     selectedCountry.classList.remove('selected');
     selectedCountry.classList.add('matched');
+    selectedCountry.disabled = true;
+    selectedCountry.setAttribute('aria-pressed', 'false');
     el.classList.add('matched');
-    matchedCount++;
-    correctCount++;
+    el.disabled = true;
+    matchedPairs++;
+    completedMatches.push({ country_id: countryId, fact_id: factId });
+    if (statusEl) statusEl.textContent = `Matched ${matchedPairs} of ${total}.`;
+    selectedCountry = null;
+
+    if (matchedPairs === total) {
+      window.csrfFetch('{{ url_for("main.fact_match_complete") }}', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          challenge_token: fmCard.dataset.token,
+          matches: completedMatches,
+        }),
+      })
+        .then(r => r.json())
+        .then(data => {
+          const res = document.getElementById('fmResults');
+          const score = document.getElementById('fmScore');
+          score.className = 'score' + (tries === total ? ' win' : '');
+          score.textContent = `🎉 All ${data.correct}/${data.total} Matched in ${tries} tries! +${data.xp_earned} XP`;
+          res.style.display = 'block';
+        });
+    }
   } else {
+    const prev = selectedCountry;
     el.classList.add('wrong');
-    selectedCountry.classList.add('wrong');
-    matchedCount++;
+    prev.classList.add('wrong');
+    if (statusEl) statusEl.textContent = 'Not a match — try another pair!';
+    selectedCountry = null;
     setTimeout(() => {
       el.classList.remove('wrong');
-      selectedCountry.classList.remove('wrong', 'selected');
-      selectedCountry = null;
+      prev.classList.remove('wrong', 'selected');
+      prev.setAttribute('aria-pressed', 'false');
     }, 500);
-    return;
-  }
-
-  selectedCountry = null;
-
-  if (matchedCount === total) {
-    // Submit results
-    fetch('{{ url_for("main.fact_match_complete") }}', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ correct: correctCount, total: total }),
-    })
-      .then(r => r.json())
-      .then(data => {
-        const res = document.getElementById('fmResults');
-        const score = document.getElementById('fmScore');
-        score.className = 'score' + (correctCount === total ? ' win' : '');
-        score.textContent = `${correctCount}/${total} Matched! +${data.xp_earned} XP`;
-        res.style.display = 'block';
-      });
   }
 }
 </script>

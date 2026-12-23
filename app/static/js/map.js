@@ -1,10 +1,7 @@
 /* ===================================================
-   GeoQuest — Interactive World Map
-   Leaflet.js + CartoDB Dark Matter tiles
-   Markers colored by continent, sized by population
+   GeoQuest — Interactive World Map (Safe DOM + Reduced Motion)
    =================================================== */
 
-// --- Continent config ---
 const CONTINENT_COLORS = {
   'Africa':        '#f59e0b',
   'Asia':          '#22d3ee',
@@ -22,12 +19,15 @@ const CONTINENT_EMOJIS = {
   'Oceania': '🦘', 'Antarctica': '🧊',
 };
 
-// --- State ---
 let map;
-let allMarkers   = [];
+let allMarkers = [];
 let activeMarker = null;
 
-// --- Init ---
+function prefersReducedMotion() {
+  return Boolean(window.REDUCED_MOTION) ||
+    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initMap();
   loadCountries();
@@ -45,23 +45,22 @@ function initMap() {
 
   L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-  // CartoDB Dark Matter (no labels) — free, no API key
-  L.tileLayer(
-    'https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',
-    {
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ' +
-        '&copy; <a href="https://carto.com/attributions">CARTO</a>',
-      subdomains: 'abcd',
-      maxZoom: 19,
-    }
-  ).addTo(map);
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const tileUrl = isLight
+    ? 'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png'
+    : 'https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png';
 
-  // Close info panel on map click
+  L.tileLayer(tileUrl, {
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ' +
+      '&copy; <a href="https://carto.com/attributions">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 19,
+  }).addTo(map);
+
   map.on('click', () => closeInfoPanel());
 }
 
-// --- Load country data from Flask API ---
 function loadCountries() {
   setLoading(true);
   fetch('/api/countries')
@@ -69,8 +68,9 @@ function loadCountries() {
     .then(countries => {
       setLoading(false);
       if (!countries.length) {
-        document.getElementById('map-status').textContent =
-          'No country data found. Try running flask update-data first.';
+        const st = document.getElementById('map-status');
+        st.style.display = 'flex';
+        st.textContent = 'No country data found. Run flask update-data first.';
         return;
       }
       buildMarkers(countries);
@@ -82,20 +82,19 @@ function loadCountries() {
     .catch(err => {
       setLoading(false);
       console.error('Map load error:', err);
-      document.getElementById('map-status').textContent =
-        'Failed to load country data.';
+      const st = document.getElementById('map-status');
+      st.style.display = 'flex';
+      st.textContent = 'Failed to load country data.';
     });
 }
 
-// --- Helpers ---
 function getColor(continent) {
   return CONTINENT_COLORS[continent] || CONTINENT_COLORS['Unknown'];
 }
 
 function getRadius(pop) {
   if (!pop || pop < 1000) return 5;
-  const r = (Math.log10(pop) - 3) * 2.4;
-  return Math.max(5, Math.min(22, r));
+  return Math.max(5, Math.min(22, (Math.log10(pop) - 3) * 2.4));
 }
 
 function fmtPop(n) {
@@ -103,7 +102,7 @@ function fmtPop(n) {
   if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
   if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
   if (n >= 1e3) return Math.round(n / 1e3) + 'K';
-  return n.toString();
+  return String(n);
 }
 
 function fmtArea(n) {
@@ -115,87 +114,91 @@ function setLoading(on) {
   document.getElementById('map-status').style.display = on ? 'flex' : 'none';
 }
 
-// --- Markers ---
+function buildTooltipNode(c) {
+  const wrap = document.createElement('div');
+  wrap.className = 'gq-tip-inner';
+  if (c.flag_svg) {
+    const img = document.createElement('img');
+    img.src = c.flag_svg;
+    img.className = 'tip-flag';
+    img.alt = '';
+    wrap.appendChild(img);
+  }
+  const textDiv = document.createElement('div');
+  const strong = document.createElement('strong');
+  strong.textContent = c.name;
+  textDiv.appendChild(strong);
+  if (c.capital) {
+    textDiv.appendChild(document.createElement('br'));
+    const small = document.createElement('small');
+    small.textContent = `🏙️ ${c.capital}`;
+    textDiv.appendChild(small);
+  }
+  wrap.appendChild(textDiv);
+  return wrap;
+}
+
 function buildMarkers(countries) {
   countries.forEach(country => {
-    const color  = getColor(country.continent);
+    const color = getColor(country.continent);
     const radius = getRadius(country.population);
-
     const marker = L.circleMarker([country.lat, country.lng], {
       radius,
       fillColor: color,
       fillOpacity: 0.82,
-      color: color,
+      color,
       weight: 1.5,
       opacity: 0.95,
     });
-
     marker._data = country;
     marker._radius = radius;
-    marker._color  = color;
+    marker._color = color;
 
-    // Hover tooltip
-    marker.bindTooltip(buildTooltip(country), {
+    marker.bindTooltip(buildTooltipNode(country), {
       direction: 'top',
       offset: L.point(0, -radius - 6),
       className: 'gq-tooltip',
       sticky: false,
     });
 
-    marker.on('mouseover', function () {
+    marker.on('mouseover', function() {
       if (this !== activeMarker) {
         this.setStyle({ fillOpacity: 1, weight: 2.5 });
         this.setRadius(radius + 4);
       }
     });
-
-    marker.on('mouseout', function () {
+    marker.on('mouseout', function() {
       if (this !== activeMarker) {
         this.setStyle({ fillOpacity: 0.82, weight: 1.5 });
         this.setRadius(radius);
       }
     });
-
-    marker.on('click', function (e) {
+    marker.on('click', function(e) {
       L.DomEvent.stopPropagation(e);
       selectMarker(this);
     });
-
     marker.addTo(map);
     allMarkers.push(marker);
   });
 }
 
-function buildTooltip(c) {
-  return `
-    <div class="gq-tip-inner">
-      ${c.flag_svg ? `<img src="${c.flag_svg}" class="tip-flag" alt="">` : ''}
-      <div>
-        <strong>${c.name}</strong>
-        ${c.capital ? `<br><small>🏙️ ${c.capital}</small>` : ''}
-      </div>
-    </div>`;
-}
-
 function selectMarker(marker) {
-  // Deselect previous
   if (activeMarker && activeMarker !== marker) {
     const prev = activeMarker;
     prev.setStyle({ fillOpacity: 0.82, weight: 1.5, color: prev._color });
     prev.setRadius(prev._radius);
   }
   activeMarker = marker;
-  // Highlight selected
   marker.setStyle({ fillOpacity: 1, weight: 3, color: '#ffffff' });
   marker.setRadius(marker._radius + 5);
   showInfoPanel(marker._data);
 
-  // Fly to, slightly offset left so panel doesn't cover marker
-  map.flyTo(
-    [marker._data.lat, marker._data.lng],
-    Math.max(map.getZoom(), 4),
-    { duration: 1, easeLinearity: 0.4 }
-  );
+  const targetZoom = Math.max(map.getZoom(), 4);
+  if (prefersReducedMotion()) {
+    map.setView([marker._data.lat, marker._data.lng], targetZoom, { animate: false });
+  } else {
+    map.flyTo([marker._data.lat, marker._data.lng], targetZoom, { duration: 0.9, easeLinearity: 0.4 });
+  }
 }
 
 function deselectMarker() {
@@ -206,33 +209,75 @@ function deselectMarker() {
   }
 }
 
-// --- Info Panel ---
+function makeStatRow(icon, label, value) {
+  const row = document.createElement('div');
+  row.className = 'pstat';
+  const ic = document.createElement('div');
+  ic.className = 'pstat-icon';
+  ic.textContent = icon;
+  const info = document.createElement('div');
+  const lbl = document.createElement('div');
+  lbl.className = 'pstat-label';
+  lbl.textContent = label;
+  const val = document.createElement('div');
+  val.className = 'pstat-val';
+  val.textContent = value;
+  info.appendChild(lbl);
+  info.appendChild(val);
+  row.appendChild(ic);
+  row.appendChild(info);
+  return row;
+}
+
 function showInfoPanel(c) {
   const panel = document.getElementById('info-panel');
+  const body = document.getElementById('panel-body');
   const color = getColor(c.continent);
   const emoji = CONTINENT_EMOJIS[c.continent] || '🌍';
 
-  document.getElementById('panel-body').innerHTML = `
-    <div class="panel-flag-wrap">
-      ${c.flag_svg
-        ? `<img src="${c.flag_svg}" class="panel-flag" alt="Flag of ${c.name}">`
-        : `<div class="panel-flag-ph">🌐</div>`}
-    </div>
-    <div class="panel-name">${c.name}</div>
-    <span class="panel-continent-tag" style="background:${color}22;color:${color};border:1px solid ${color}44">
-      ${emoji} ${c.continent}
-    </span>
+  body.innerHTML = '';
 
-    <div class="panel-stats">
-      ${c.capital    ? `<div class="pstat"><div class="pstat-icon">🏙️</div><div><div class="pstat-label">Capital</div><div class="pstat-val">${c.capital}</div></div></div>` : ''}
-      ${c.population ? `<div class="pstat"><div class="pstat-icon">👥</div><div><div class="pstat-label">Population</div><div class="pstat-val">${fmtPop(c.population)}</div></div></div>` : ''}
-      ${c.area       ? `<div class="pstat"><div class="pstat-icon">📐</div><div><div class="pstat-label">Area</div><div class="pstat-val">${fmtArea(c.area)}</div></div></div>` : ''}
-    </div>
+  const flagWrap = document.createElement('div');
+  flagWrap.className = 'panel-flag-wrap';
+  if (c.flag_svg) {
+    const img = document.createElement('img');
+    img.src = c.flag_svg;
+    img.className = 'panel-flag';
+    img.alt = `Flag of ${c.name}`;
+    flagWrap.appendChild(img);
+  } else {
+    const ph = document.createElement('div');
+    ph.className = 'panel-flag-ph';
+    ph.textContent = '🌐';
+    flagWrap.appendChild(ph);
+  }
+  body.appendChild(flagWrap);
 
-    <a href="${c.url}" class="panel-link-btn">
-      Explore ${c.name} →
-    </a>
-  `;
+  const nameEl = document.createElement('div');
+  nameEl.className = 'panel-name';
+  nameEl.textContent = c.name;
+  body.appendChild(nameEl);
+
+  const tag = document.createElement('span');
+  tag.className = 'panel-continent-tag';
+  tag.style.background = `${color}22`;
+  tag.style.color = color;
+  tag.style.border = `1px solid ${color}44`;
+  tag.textContent = `${emoji} ${c.continent}`;
+  body.appendChild(tag);
+
+  const stats = document.createElement('div');
+  stats.className = 'panel-stats';
+  if (c.capital) stats.appendChild(makeStatRow('🏙️', 'Capital', c.capital));
+  if (c.population) stats.appendChild(makeStatRow('👥', 'Population', fmtPop(c.population)));
+  if (c.area) stats.appendChild(makeStatRow('📐', 'Area', fmtArea(c.area)));
+  body.appendChild(stats);
+
+  const link = document.createElement('a');
+  link.href = c.url;
+  link.className = 'panel-link-btn';
+  link.textContent = `Explore ${c.name} →`;
+  body.appendChild(link);
 
   panel.classList.add('open');
 }
@@ -242,23 +287,24 @@ function closeInfoPanel() {
   deselectMarker();
 }
 
-// --- Continent Filter ---
 function buildFilters(countries) {
-  const continents = ['All', ...new Set(
-    countries.map(c => c.continent).filter(Boolean).sort()
-  )];
+  const continents = ['All', ...new Set(countries.map(c => c.continent).filter(Boolean).sort())];
   const wrap = document.getElementById('filter-wrap');
+  wrap.innerHTML = '';
 
-  wrap.innerHTML = continents.map(cont => {
-    const color = cont === 'All' ? null : getColor(cont);
-    const style = color
-      ? `style="border-color:${color}55;color:${color}"`
-      : '';
-    return `<button class="gq-filter ${cont === 'All' ? 'active' : ''}"
-                    data-continent="${cont}" ${style}>
-              ${CONTINENT_EMOJIS[cont] || ''} ${cont}
-            </button>`;
-  }).join('');
+  continents.forEach(cont => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gq-filter' + (cont === 'All' ? ' active' : '');
+    btn.dataset.continent = cont;
+    if (cont !== 'All') {
+      const color = getColor(cont);
+      btn.style.borderColor = `${color}55`;
+      btn.style.color = color;
+    }
+    btn.textContent = `${CONTINENT_EMOJIS[cont] || ''} ${cont}`.trim();
+    wrap.appendChild(btn);
+  });
 
   wrap.addEventListener('click', e => {
     const btn = e.target.closest('.gq-filter');
@@ -280,64 +326,102 @@ function applyFilter(continent) {
     const visible = allMarkers.filter(m => m._data.continent === continent);
     if (visible.length) {
       const group = L.featureGroup(visible);
-      map.flyToBounds(group.getBounds().pad(0.3), { duration: 1.4 });
+      if (prefersReducedMotion()) {
+        map.fitBounds(group.getBounds().pad(0.3), { animate: false });
+      } else {
+        map.flyToBounds(group.getBounds().pad(0.3), { duration: 1.1 });
+      }
     }
   } else {
-    map.flyTo([20, 10], 2, { duration: 1.2 });
+    if (prefersReducedMotion()) {
+      map.setView([20, 10], 2, { animate: false });
+    } else {
+      map.flyTo([20, 10], 2, { duration: 1.0 });
+    }
   }
 }
 
-// --- Legend ---
 function buildLegend() {
   const wrap = document.getElementById('legend-wrap');
-  wrap.innerHTML = Object.entries(CONTINENT_COLORS)
+  wrap.innerHTML = '';
+  Object.entries(CONTINENT_COLORS)
     .filter(([k]) => k !== 'Unknown')
-    .map(([cont, color]) =>
-      `<div class="leg-item">
-         <span class="leg-dot" style="background:${color};box-shadow:0 0 6px ${color}88"></span>
-         <span class="leg-label">${cont}</span>
-       </div>`
-    ).join('');
+    .forEach(([cont, color]) => {
+      const item = document.createElement('div');
+      item.className = 'leg-item';
+      const dot = document.createElement('span');
+      dot.className = 'leg-dot';
+      dot.style.background = color;
+      dot.style.boxShadow = `0 0 6px ${color}88`;
+      const lbl = document.createElement('span');
+      lbl.className = 'leg-label';
+      lbl.textContent = cont;
+      item.appendChild(dot);
+      item.appendChild(lbl);
+      wrap.appendChild(item);
+    });
 }
 
-// --- Stat bar ---
 function updateStatBar(countries) {
   document.getElementById('stat-total').textContent = countries.length;
   const conts = new Set(countries.map(c => c.continent).filter(c => c && c !== 'Unknown'));
   document.getElementById('stat-conts').textContent = conts.size;
 }
 
-// --- Search ---
 function initSearch(countries) {
-  const input   = document.getElementById('map-search-input');
+  const input = document.getElementById('map-search-input');
   const results = document.getElementById('map-search-results');
 
   input.addEventListener('input', () => {
     const q = input.value.trim().toLowerCase();
-    if (q.length < 2) { results.innerHTML = ''; results.hidden = true; return; }
-
-    const hits = countries
-      .filter(c => c.name.toLowerCase().includes(q))
-      .slice(0, 7);
-
-    if (!hits.length) { results.innerHTML = ''; results.hidden = true; return; }
-
-    results.innerHTML = hits.map(c => `
-      <div class="sr-item" data-name="${c.name}">
-        ${c.flag_svg ? `<img src="${c.flag_svg}" class="sr-flag" alt="">` : '<span class="sr-flag-ph">🌐</span>'}
-        <span class="sr-name">${c.name}</span>
-        ${c.capital ? `<span class="sr-cap">${c.capital}</span>` : ''}
-      </div>`).join('');
+    results.innerHTML = '';
+    if (q.length < 2) {
+      results.hidden = true;
+      return;
+    }
+    const hits = countries.filter(c => c.name.toLowerCase().includes(q)).slice(0, 7);
+    if (!hits.length) {
+      results.hidden = true;
+      return;
+    }
+    hits.forEach(c => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'sr-item';
+      item.dataset.name = c.name;
+      if (c.flag_svg) {
+        const img = document.createElement('img');
+        img.src = c.flag_svg;
+        img.className = 'sr-flag';
+        img.alt = '';
+        item.appendChild(img);
+      } else {
+        const ph = document.createElement('span');
+        ph.className = 'sr-flag-ph';
+        ph.textContent = '🌐';
+        item.appendChild(ph);
+      }
+      const nm = document.createElement('span');
+      nm.className = 'sr-name';
+      nm.textContent = c.name;
+      item.appendChild(nm);
+      if (c.capital) {
+        const cap = document.createElement('span');
+        cap.className = 'sr-cap';
+        cap.textContent = c.capital;
+        item.appendChild(cap);
+      }
+      results.appendChild(item);
+    });
     results.hidden = false;
   });
 
   results.addEventListener('click', e => {
     const item = e.target.closest('.sr-item');
     if (!item) return;
-    const name = item.dataset.name;
-    const marker = allMarkers.find(m => m._data.name === name);
+    const marker = allMarkers.find(m => m._data.name === item.dataset.name);
     if (marker) selectMarker(marker);
-    input.value = name;
+    input.value = item.dataset.name;
     results.hidden = true;
   });
 
@@ -346,6 +430,9 @@ function initSearch(countries) {
   });
 
   input.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { results.hidden = true; input.blur(); }
+    if (e.key === 'Escape') {
+      results.hidden = true;
+      input.blur();
+    }
   });
 }

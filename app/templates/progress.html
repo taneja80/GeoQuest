@@ -168,7 +168,7 @@
     </div>
     <div class="summary-chip">
       <div class="chip-value">{{ report.new_countries_mastered }}</div>
-      <div class="chip-label">Mastered 🌟</div>
+      <div class="chip-label">Newly Mastered (7d)</div>
     </div>
   </div>
 
@@ -186,6 +186,11 @@
         {% endif %}
         {% if report.weakest %}
           <span class="strength-badge weak">📖 {{ report.weakest }}</span>
+          <div style="margin-top: 10px;">
+            <a href="{{ url_for('main.quiz', mode='practice', skill=report.weakest_key) }}" class="btn" style="font-size: 0.82rem; padding: 8px 16px;">
+              Practice {{ report.weakest }} →
+            </a>
+          </div>
         {% endif %}
       </div>
       {% endif %}
@@ -198,12 +203,16 @@
         {% set max_total = report.by_day|map(attribute='total')|max %}
         {% for d in report.by_day %}
         <div class="day-col">
-          {% if max_total > 0 %}
-          <div class="day-bar total" style="height: {{ (d.total / max_total * 100) | int }}px;"></div>
-          <div class="day-bar correct" style="height: {{ (d.correct / max_total * 100) | int }}px; margin-top: -{{ (d.correct / max_total * 100) | int }}px;"></div>
-          {% else %}
-          <div class="day-bar total" style="height: 4px;"></div>
-          {% endif %}
+          <div style="position: relative; width: 100%; height: 100px; display: flex; align-items: flex-end;">
+            {% if max_total > 0 and d.total > 0 %}
+            <div class="day-bar total" style="width: 100%; height: {{ (d.total / max_total * 100) | int }}px;" title="{{ d.date_label }}: {{ d.correct }}/{{ d.total }}"></div>
+            {% if d.correct > 0 %}
+            <div class="day-bar correct" style="position: absolute; bottom: 0; left: 0; width: 100%; height: {{ (d.correct / max_total * 100) | int }}px;"></div>
+            {% endif %}
+            {% else %}
+            <div class="day-bar total" style="width: 100%; height: 2px;"></div>
+            {% endif %}
+          </div>
           <span class="day-label">{{ d.day }}</span>
         </div>
         {% endfor %}

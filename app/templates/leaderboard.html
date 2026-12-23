@@ -4,16 +4,16 @@
 {% block content %}
 <div class="animate-fade" style="max-width: 700px; margin: 0 auto;">
     <span class="section-label">🏆 Hall of Fame</span>
-    <h1>Leaderboard</h1>
-    <p style="margin-bottom: 28px;">Top geography champions. Can you claim the crown? 👑</p>
+    <h1>Opt-In Leaderboard</h1>
+    <p style="margin-bottom: 24px;">Only explorers who opt in appear here, shown by their kid-safe handle. Turn it on or off anytime in <a href="{{ url_for('main.settings') }}">Settings</a>.</p>
 
     {% if users %}
     <table class="leaderboard-table">
         <thead>
             <tr>
                 <th>Rank</th>
-                <th>Hero</th>
-                <th>Score</th>
+                <th>Explorer</th>
+                <th>XP</th>
             </tr>
         </thead>
         <tbody>
@@ -30,22 +30,22 @@
                     <span class="rank-badge">{{ loop.index }}</span>
                     {% endif %}
                 </td>
-                <td>{{ user.username }}</td>
-                <td><span class="score-pill">{{ user.score }} pts</span></td>
+                <td>{{ user.safe_display_name }}</td>
+                <td><span class="score-pill">{{ user.xp or 0 }} XP</span></td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
     {% else %}
-    <div style="text-align:center; padding: 60px 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md);">
-        <div style="font-size: 3rem; margin-bottom: 16px;">🎮</div>
-        <p style="font-size: 1.1rem;">No scores yet — be the first on the board!</p>
-        <a href="{{ url_for('main.quiz') }}" class="btn" style="margin-top: 16px;">Play Now 🚀</a>
+    <div style="text-align:center; padding: 52px 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md);">
+        <div style="font-size: 3rem; margin-bottom: 12px;" aria-hidden="true">🌟</div>
+        <p style="font-size: 1.05rem;">No explorers have opted in to the leaderboard yet!</p>
+        <p style="font-size: 0.9rem; margin-top: 6px;">Profiles stay private by default. Visit <a href="{{ url_for('main.settings') }}">Settings</a> if you'd like to share your handle.</p>
     </div>
     {% endif %}
 
     <div class="flex-center mt-4">
-        <a href="{{ url_for('main.quiz') }}" class="btn">🎮 Play Quiz</a>
+        <a href="{{ url_for('main.quiz', mode='practice') }}" class="btn">🌱 Practice Quiz</a>
     </div>
 </div>
 {% endblock %}

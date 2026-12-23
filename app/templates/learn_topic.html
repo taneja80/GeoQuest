@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.title }}{% endblock %}
+
+{% block content %}
+<div class="animate-fade" style="max-width: 780px; margin: 0 auto;">
+    <a href="{{ url_for('main.learn_index') }}" class="btn btn-ghost" style="font-size: 0.85rem; margin-bottom: 18px;">← All Mini-Lessons</a>
+    <div><span class="section-label">{{ topic.icon }} ~{{ topic.minutes }} min read</span></div>
+    <h1 style="margin-bottom: 8px;">{{ topic.title }}</h1>
+    <p style="font-size: 1.08rem; margin-bottom: 24px;">{{ topic.summary }}</p>
+
+    {% for sec in topic.sections %}
+    <section class="detail-card mb-4">
+        <h2>{{ sec.heading }}</h2>
+        <p style="font-size: 1rem; color: var(--text); line-height: 1.7;">{{ sec.body }}</p>
+    </section>
+    {% endfor %}
+
+    {% if examples %}
+    <section class="detail-card mb-4">
+        <h2>🌍 Real Country Examples</h2>
+        <div class="borders-grid">
+            {% for c in examples %}
+            <a href="{{ url_for('main.country_detail', name=c.name) }}" class="border-badge">
+                {% if c.flag_url_svg or c.flag_url_png %}
+                <img src="{{ c.flag_url_svg or c.flag_url_png }}" alt="" class="border-flag-circle">
+                {% endif %}
+                <span>{{ c.name }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="detail-card mb-4" aria-labelledby="mini-quiz-heading">
+        <h2 id="mini-quiz-heading">✅ Check Your Understanding</h2>
+        {% for q in topic.mini_quiz %}
+        <div class="mini-q" data-correct="{{ q.correct }}" data-explanation="{{ q.explanation }}" style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border);">
+            <p style="color: var(--text); font-weight: 800; margin-bottom: 10px;">{{ loop.index }}. {{ q.question }}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                {% for opt in q.options %}
+                <button type="button" class="btn btn-secondary mini-opt" data-value="{{ opt }}" style="padding: 8px 16px; font-size: 0.88rem;">{{ opt }}</button>
+                {% endfor %}
+            </div>
+            <div class="mini-feedback explanation-card" role="status" aria-live="polite" style="display: none;"></div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <div class="flex-center mt-4">
+        <a href="{{ url_for('main.quiz', mode='practice') }}" class="btn">🌱 Practice in Quiz</a>
+        <a href="{{ url_for('main.learn_index') }}" class="btn btn-ghost">More Lessons →</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script>
+document.querySelectorAll('.mini-q').forEach(block => {
+    const correct = block.dataset.correct;
+    const explanation = block.dataset.explanation;
+    const feedback = block.querySelector('.mini-feedback');
+    const btns = block.querySelectorAll('.mini-opt');
+    btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            btns.forEach(b => {
+                b.disabled = true;
+                if (b.dataset.value === correct) b.classList.add('option-correct');
+            });
+            const ok = btn.dataset.value === correct;
+            if (!ok) btn.classList.add('option-wrong');
+            feedback.textContent = (ok ? '🎉 Spot on! ' : `Good try — the answer is ${correct}. `) + explanation;
+            feedback.style.display = 'block';
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}For Parents & Teachers{% endblock %}
+
+{% block content %}
+<div class="animate-fade" style="max-width: 820px; margin: 0 auto;">
+    <span class="section-label">👨‍👩‍👧 Safety, Privacy &amp; Sources</span>
+    <h1>For Parents &amp; Teachers</h1>
+    <p style="font-size: 1.05rem; margin: 12px 0 28px;">
+        GeoQuest is built to help students genuinely understand world geography — with minimal data collection, zero ads, and transparent official sources.
+    </p>
+
+    <div class="detail-card mb-4">
+        <h2>🛡️ What We Store (and Don't Store)</h2>
+        <ul>
+            <li><strong>Stored:</strong> Account username, securely hashed password, auto-generated kid-safe display name, quiz history/progress, and accessibility/reading-level preferences.</li>
+            <li><strong>NOT collected:</strong> No email address, no real name required, no phone number, no precise location tracking, no ads, no behavioral trackers, and no chat or messaging.</li>
+            <li><strong>Private by default:</strong> New profiles are private and <strong>opted out</strong> of the public leaderboard until a parent or user explicitly turns them on in Settings.</li>
+            <li><strong>Full control:</strong> From <a href="{{ url_for('main.settings') }}">Settings &amp; Privacy</a>, you can export all quiz history as JSON or permanently delete an account and all associated records at any time.</li>
+        </ul>
+    </div>
+
+    <div class="detail-card mb-4">
+        <h2>🌐 External Services Used</h2>
+        <ul>
+            <li><strong>Map tiles:</strong> OpenStreetMap / CARTO basemaps loaded directly in the browser for interactive world and quiz maps.</li>
+            <li><strong>Flag &amp; coat of arms images:</strong> Provided via FlagCDN (open public flag images).</li>
+            <li><strong>Official data APIs (server-side only):</strong> mledoze/countries open dataset and World Bank Open Data API v2 — student accounts are never shared with these APIs.</li>
+            <li><strong>Web fonts:</strong> Google Fonts (Nunito &amp; Outfit).</li>
+        </ul>
+    </div>
+
+    <div class="detail-card mb-4">
+        <h2>📚 Authoritative Data Sources</h2>
+        <p style="margin-bottom: 12px;">GeoQuest does <strong>not</strong> invent facts for uncurated countries. If a verified source does not have a metric yet, that card stays blank rather than guessing.</p>
+        {% if sources %}
+        <div style="overflow-x: auto;">
+            <table class="leaderboard-table" style="margin: 0;">
+                <thead>
+                    <tr>
+                        <th>Source</th>
+                        <th>Reference Year</th>
+                        <th>Records</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in sources %}
+                    <tr>
+                        <td>
+                            {% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}
+                        </td>
+                        <td>{{ s.reference_year or '—' }}</td>
+                        <td>{{ s.record_count }}</td>
+                        <td>{{ s.status | title }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>Source sync metadata will appear after running <code>flask update-data</code>.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

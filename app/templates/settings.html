@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Settings & Privacy{% endblock %}
+
+{% block content %}
+<div class="animate-fade" style="max-width: 680px; margin: 0 auto;">
+    <span class="section-label">⚙️ Account &amp; Privacy</span>
+    <h1>Settings</h1>
+    <p style="margin-bottom: 24px;">Customize reading level, accessibility, and privacy for <strong>{{ user.safe_display_name }}</strong>.</p>
+
+    {% if message %}
+    <div id="result" class="correct" role="status" style="margin: 0 0 20px;">{{ message }}</div>
+    {% endif %}
+    {% if error %}
+    <div id="result" class="incorrect" role="alert" style="margin: 0 0 20px;">{{ error }}</div>
+    {% endif %}
+
+    <div class="detail-card mb-4">
+        <h2>🪪 Kid-Safe Display Name</h2>
+        <p style="margin-bottom: 12px;">Shown if you opt in to the leaderboard. Your login username stays private.</p>
+        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+            <span class="badge" style="font-size: 1.05rem; padding: 8px 18px;">{{ user.safe_display_name }}</span>
+            <form method="POST" action="{{ url_for('main.settings') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="action" value="shuffle_handle">
+                <button type="submit" class="btn btn-secondary" style="padding: 8px 18px; font-size: 0.88rem;">🎲 Shuffle Handle</button>
+            </form>
+        </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('main.settings') }}" class="detail-card mb-4">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="save">
+
+        <h2>🎓 Learning &amp; Accessibility</h2>
+        <div style="margin-bottom: 16px;">
+            <label for="reading_level" style="display:block; font-weight:700; margin-bottom:6px;">Reading &amp; Difficulty Level</label>
+            <select id="reading_level" name="reading_level">
+                <option value="explorer" {% if user.reading_level == 'explorer' %}selected{% endif %}>Explorer (Ages 6–9) — Starter countries &amp; friendly concepts</option>
+                <option value="navigator" {% if user.reading_level == 'navigator' %}selected{% endif %}>Navigator (Ages 10–13) — Balanced world &amp; comprehension</option>
+                <option value="scholar" {% if user.reading_level == 'scholar' %}selected{% endif %}>Scholar (14+) — All countries &amp; full data</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 16px;">
+            <label for="theme_pref" style="display:block; font-weight:700; margin-bottom:6px;">Color Theme</label>
+            <select id="theme_pref" name="theme_pref">
+                <option value="dark" {% if user.theme_pref == 'dark' %}selected{% endif %}>Dark (Default)</option>
+                <option value="light" {% if user.theme_pref == 'light' %}selected{% endif %}>Light (Easy Daylight Reading)</option>
+                <option value="high-contrast" {% if user.theme_pref == 'high-contrast' %}selected{% endif %}>High Contrast</option>
+            </select>
+        </div>
+
+        <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px; cursor: pointer; font-weight: 700;">
+            <input type="checkbox" name="reduced_motion" {% if user.reduced_motion %}checked{% endif %}>
+            <span>Reduce animations and map zoom transitions</span>
+        </label>
+
+        <h2>🔒 Privacy (Opt-In)</h2>
+        <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; cursor: pointer; font-weight: 700;">
+            <input type="checkbox" name="show_on_leaderboard" {% if user.show_on_leaderboard %}checked{% endif %}>
+            <span>Show my kid-safe handle ({{ user.safe_display_name }}) on the public leaderboard</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 22px; cursor: pointer; font-weight: 700;">
+            <input type="checkbox" name="profile_public" {% if user.profile_public %}checked{% endif %}>
+            <span>Allow other signed-in visitors to view my profile page</span>
+        </label>
+
+        <button type="submit" class="btn">Save Settings</button>
+    </form>
+
+    <div class="detail-card mb-4">
+        <h2>📦 Your Data</h2>
+        <p style="margin-bottom: 14px;">Download a copy of your learning history anytime.</p>
+        <a href="{{ url_for('main.export_account') }}" class="btn btn-ghost">⬇️ Export Progress (JSON)</a>
+    </div>
+
+    <div class="detail-card" style="border-color: rgba(248,113,113,0.4);">
+        <h2 style="color: var(--danger);">🗑️ Delete Account</h2>
+        <p style="margin-bottom: 14px;">Permanently delete your account, progress, badges, and quiz history. This cannot be undone.</p>
+        <form method="POST" action="{{ url_for('main.delete_account') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="confirm_password" style="display:block; font-weight:700; margin-bottom:6px;">Confirm your password</label>
+            <input type="password" id="confirm_password" name="confirm_password" required style="margin-bottom: 12px; display: block;">
+            <button type="submit" class="btn btn-danger">Permanently Delete My Account</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

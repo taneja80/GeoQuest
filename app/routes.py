@@ -1,157 +1,516 @@
-# File: geography_app/app/routes.py
-
-from flask import Blueprint, render_template, request, jsonify, session, redirect, url_for, current_app
-from .models import db, Country, Continent, User, UserAchievement, CollectedCountry, RegionProgress, DailyCompletion, QuizAttempt, CountryMastery, MissionProgress
-from . import game_logic
+import time
+from collections import defaultdict
 from datetime import date
-import random
+from functools import wraps
+
+from flask import (
+    Blueprint,
+    Response,
+    abort,
+    current_app,
+    jsonify,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
+
+from . import game_logic, geo_shapes
+from .learn_content import LEARN_TOPICS, get_topic
+from .models import (
+    ActiveChallenge,
+    CollectedCountry,
+    Continent,
+    Country,
+    DailyCompletion,
+    DataSourceMeta,
+    Desert,
+    Forest,
+    MissionProgress,
+    Mountain,
+    Ocean,
+    QuizAttempt,
+    River,
+    User,
+    UserAchievement,
+    Volcano,
+    Wonder,
+    db,
+    utcnow,
+)
 
 main_bp = Blueprint('main', __name__)
 
+# Simple in-memory login throttle: {(ip, username): [timestamps]}
+_LOGIN_FAILURES = defaultdict(list)
+_LOGIN_WINDOW_SEC = 600
+_LOGIN_MAX_FAILS = 10
+
+
+def _is_rate_limited(ip, username):
+    if not current_app.config.get('RATE_LIMIT_ENABLED', True):
+        return False
+    now = time.time()
+    key = (ip or 'unknown', (username or '').lower())
+    recent = [t for t in _LOGIN_FAILURES[key] if now - t < _LOGIN_WINDOW_SEC]
+    _LOGIN_FAILURES[key] = recent
+    return len(recent) >= _LOGIN_MAX_FAILS
+
+
+def _record_login_failure(ip, username):
+    if not current_app.config.get('RATE_LIMIT_ENABLED', True):
+        return
+    key = (ip or 'unknown', (username or '').lower())
+    _LOGIN_FAILURES[key].append(time.time())
+
+
+def _clear_login_failures(ip, username):
+    key = (ip or 'unknown', (username or '').lower())
+    _LOGIN_FAILURES.pop(key, None)
+
+
+def get_current_user():
+    """Return authenticated User strictly from server-verified session user_id."""
+    user_id = session.get('user_id')
+    if not user_id:
+        return None
+    user = db.session.get(User, user_id)
+    if not user:
+        session.clear()
+        return None
+    return user
+
+
+def _is_json_request():
+    if request.path.startswith('/api/') or request.path.endswith('/complete'):
+        return True
+    if request.is_json:
+        return True
+    accept = request.headers.get('Accept', '')
+    return 'application/json' in accept and 'text/html' not in accept
+
+
+def login_required(view):
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        user = get_current_user()
+        if not user:
+            if _is_json_request():
+                return jsonify({'error': 'Authentication required.'}), 401
+            return redirect(url_for('main.login', next=request.path))
+        return view(*args, **kwargs)
+    return wrapped
+
+
+def _active_reading_level(user=None):
+    if user:
+        return user.reading_level or 'navigator'
+    return session.get('reading_level', 'navigator')
+
+
+def _reset_round_session():
+    for key in (
+        'lives', 'streak', 'round_score', 'streak_no_hints',
+        'session_speed_bonuses', 'session_fast_answers',
+        'quiz_mode', 'questions_answered_in_mode', 'quiz_skill',
+        'current_challenge_token',
+    ):
+        session.pop(key, None)
+
+
+@main_bp.app_context_processor
+def inject_globals():
+    user = get_current_user()
+    theme = user.theme_pref if user else session.get('theme_pref', 'dark')
+    reduced_motion = user.reduced_motion if user else session.get('reduced_motion', False)
+    reading_level = _active_reading_level(user)
+    return {
+        'current_user': user,
+        'active_theme': theme,
+        'active_reduced_motion': reduced_motion,
+        'active_reading_level': reading_level,
+    }
+
+
+# ─────────────────────────────────────────────
+# Public Exploration Routes
+# ─────────────────────────────────────────────
+
 @main_bp.route('/')
 def index():
-    continents = Continent.query.all()
-    # For a more engaging home, pick a few random countries or facts
-    random_countries_query = Country.query.filter(Country.flag_url_svg != None).order_by(db.func.random()).limit(3)
-    random_countries = random_countries_query.all()
-    
-    # If not enough countries with SVG flags, try PNG or just any
+    continents = Continent.query.order_by(Continent.name).all()
+    random_countries = (
+        Country.query
+        .filter((Country.flag_url_svg.isnot(None)) | (Country.flag_url_png.isnot(None)))
+        .order_by(db.func.random())
+        .limit(3)
+        .all()
+    )
     if len(random_countries) < 3:
         random_countries = Country.query.order_by(db.func.random()).limit(3).all()
+    country_count = Country.query.count()
+    return render_template(
+        'index.html',
+        continents=continents,
+        random_countries=random_countries,
+        country_count=country_count,
+    )
 
-    return render_template('index.html', continents=continents, random_countries=random_countries)
 
 @main_bp.route('/countries')
 def list_countries():
     page = request.args.get('page', 1, type=int)
-    search_term = request.args.get('search', '')
-    
+    search_term = request.args.get('search', '').strip()
     query = Country.query
     if search_term:
         query = query.filter(Country.name.ilike(f'%{search_term}%'))
-    
     countries_pagination = query.order_by(Country.name).paginate(page=page, per_page=20, error_out=False)
-    return render_template('countries.html', countries_pagination=countries_pagination, search_term=search_term)
+    return render_template(
+        'countries.html',
+        countries_pagination=countries_pagination,
+        search_term=search_term,
+    )
+
 
 @main_bp.route('/country/<name>')
 def country_detail(name):
-    # Try to URL decode the name, as some country names might have spaces or special chars
-    # that get URL-encoded. However, REST Countries API uses common names directly.
-    # For now, assume name is as stored. If issues, consider unquote from urllib.parse
     country = Country.query.filter_by(name=name).first_or_404()
-    
     border_countries = []
     if country.borders:
         border_countries = Country.query.filter(Country.cca3.in_(country.borders)).order_by(Country.name).all()
-        
-    return render_template('country_detail.html', country=country, border_countries=border_countries)
+    wb_meta = DataSourceMeta.query.filter_by(source_key='world_bank').first()
+    hdi_meta = DataSourceMeta.query.filter_by(source_key='undp_hdi').first()
+    rc_meta = DataSourceMeta.query.filter_by(source_key='countries_dataset').first()
+    return render_template(
+        'country_detail.html',
+        country=country,
+        border_countries=border_countries,
+        wb_meta=wb_meta,
+        hdi_meta=hdi_meta,
+        rc_meta=rc_meta,
+    )
+
 
 @main_bp.route('/continents')
 def list_continents():
     continents = Continent.query.order_by(Continent.name).all()
     return render_template('continents.html', continents=continents)
 
+
 @main_bp.route('/continent/<name>')
 def continent_detail(name):
     continent = Continent.query.filter_by(name=name).first_or_404()
     countries_in_continent = Country.query.filter_by(continent_name=name).order_by(Country.name).all()
-    return render_template('continent_detail.html', continent=continent, countries=countries_in_continent)
+    return render_template(
+        'continent_detail.html',
+        continent=continent,
+        countries=countries_in_continent,
+    )
 
 
-# --- User Authentication & Profiles ---
+def get_model_by_name(model_name_singular):
+    model_map = {
+        'ocean': Ocean,
+        'mountain': Mountain,
+        'river': River,
+        'forest': Forest,
+        'desert': Desert,
+        'volcano': Volcano,
+        'wonder': Wonder,
+    }
+    return model_map.get(model_name_singular.lower())
+
+
+@main_bp.route('/explore/<feature_type>')
+def explore_feature(feature_type):
+    items = []
+    if feature_type.endswith('oes'):
+        singular_name = feature_type[:-2]
+    elif feature_type.endswith('s'):
+        singular_name = feature_type[:-1]
+    else:
+        singular_name = feature_type
+    model_cls = get_model_by_name(singular_name)
+    if model_cls:
+        items = model_cls.query.order_by(model_cls.name).all()
+    else:
+        current_app.logger.warning('No model found for feature type: %s', feature_type)
+    return render_template('explore.html', items=items, feature_type=feature_type.capitalize())
+
+
+@main_bp.route('/map')
+def world_map():
+    return render_template('map.html')
+
+
+@main_bp.route('/learn')
+def learn_index():
+    return render_template('learn.html', topics=LEARN_TOPICS)
+
+
+@main_bp.route('/learn/<slug>')
+def learn_topic(slug):
+    topic = get_topic(slug)
+    if not topic:
+        abort(404)
+    examples = Country.query.filter(Country.name.in_(topic['example_countries'])).order_by(Country.name).all()
+    return render_template('learn_topic.html', topic=topic, examples=examples, all_topics=LEARN_TOPICS)
+
+
+@main_bp.route('/about')
+def about():
+    sources = DataSourceMeta.query.order_by(DataSourceMeta.name).all()
+    return render_template('about.html', sources=sources)
+
+
+@main_bp.route('/parents')
+def parents_info():
+    sources = DataSourceMeta.query.order_by(DataSourceMeta.name).all()
+    return render_template('parents.html', sources=sources)
+
+
+# ─────────────────────────────────────────────
+# Auth, Preferences & Kid-Safe Identity
+# ─────────────────────────────────────────────
+
+@main_bp.route('/api/shuffle-handle')
+def api_shuffle_handle():
+    return jsonify({'handle': game_logic.generate_kid_safe_handle()})
+
+
+@main_bp.route('/preferences', methods=['POST'])
+def update_preferences():
+    data = request.get_json(silent=True) or request.form
+    user = get_current_user()
+    theme = data.get('theme_pref')
+    level = data.get('reading_level')
+    reduced = data.get('reduced_motion')
+
+    if theme in ('dark', 'light', 'high-contrast'):
+        session['theme_pref'] = theme
+        if user:
+            user.theme_pref = theme
+    if level in ('explorer', 'navigator', 'scholar'):
+        session['reading_level'] = level
+        if user:
+            user.reading_level = level
+    if reduced is not None:
+        val = str(reduced).lower() in ('1', 'true', 'yes', 'on')
+        session['reduced_motion'] = val
+        if user:
+            user.reduced_motion = val
+    if user:
+        db.session.commit()
+
+    if request.is_json:
+        return jsonify({'ok': True})
+    return redirect(request.referrer or url_for('main.index'))
+
 
 @main_bp.route('/register', methods=['GET', 'POST'])
 def register():
-    if 'username' in session:
+    if get_current_user():
         return redirect(url_for('main.index'))
 
     error = None
+    suggested_handle = game_logic.generate_kid_safe_handle()
+
     if request.method == 'POST':
         username = request.form.get('username', '').strip()
         password = request.form.get('password', '')
+        chosen_handle = request.form.get('display_name', '').strip() or game_logic.generate_kid_safe_handle()
+        reading_level = request.form.get('reading_level', 'navigator')
+        if reading_level not in ('explorer', 'navigator', 'scholar'):
+            reading_level = 'navigator'
 
         if not username or not password:
-            error = "Please fill in all fields."
-        elif len(username) < 3:
-            error = "Username must be at least 3 characters."
-        elif len(password) < 4:
-            error = "Password must be at least 4 characters."
+            error = 'Please fill in all fields.'
+        elif len(username) < 3 or len(username) > 40:
+            error = 'Username must be between 3 and 40 characters.'
+        elif len(password) < 8:
+            error = 'Password must be at least 8 characters long.'
+        elif User.query.filter_by(username=username).first():
+            error = 'That username is already taken. Please try another.'
         else:
-            existing_user = User.query.filter_by(username=username).first()
-            if existing_user:
-                error = "Username is already taken."
-            else:
-                user = User(username=username, score=0)
-                user.set_password(password)
-                db.session.add(user)
-                db.session.commit()
+            if User.query.filter_by(display_name=chosen_handle).first():
+                chosen_handle = game_logic.generate_kid_safe_handle()
+            user = User(
+                username=username,
+                display_name=chosen_handle,
+                score=0,
+                xp=0,
+                show_on_leaderboard=False,
+                profile_public=False,
+                reading_level=reading_level,
+            )
+            user.set_password(password)
+            db.session.add(user)
+            db.session.commit()
 
-                session['username'] = user.username
-                session['user_id'] = user.id
-                return redirect(url_for('main.index'))
+            session.clear()
+            session['user_id'] = user.id
+            session['username'] = user.username
+            session['reading_level'] = user.reading_level
+            return redirect(url_for('main.index'))
 
-    return render_template('register.html', error=error)
+    return render_template('register.html', error=error, suggested_handle=suggested_handle)
 
 
 @main_bp.route('/login', methods=['GET', 'POST'])
 def login():
-    if 'username' in session:
+    if get_current_user():
         return redirect(url_for('main.index'))
 
     error = None
     if request.method == 'POST':
         username = request.form.get('username', '').strip()
         password = request.form.get('password', '')
+        ip = request.remote_addr
+
+        if _is_rate_limited(ip, username):
+            error = 'Too many failed attempts. Please wait a few minutes before trying again.'
+            return render_template('login.html', error=error), 429
 
         user = User.query.filter_by(username=username).first()
         if user and user.check_password(password):
-            session['username'] = user.username
+            _clear_login_failures(ip, username)
+            if not user.display_name:
+                user.display_name = game_logic.generate_kid_safe_handle()
+                db.session.commit()
+            session.clear()
             session['user_id'] = user.id
+            session['username'] = user.username
+            session['reading_level'] = user.reading_level
+            session['theme_pref'] = user.theme_pref
+            session['reduced_motion'] = user.reduced_motion
+            next_url = request.args.get('next', '')
+            if next_url.startswith('/') and not next_url.startswith('//'):
+                return redirect(next_url)
             return redirect(url_for('main.index'))
-        else:
-            error = "Invalid username or password."
+        _record_login_failure(ip, username)
+        error = 'Invalid username or password.'
 
     return render_template('login.html', error=error)
 
 
-@main_bp.route('/logout')
+@main_bp.route('/logout', methods=['POST'])
 def logout():
-    session.pop('username', None)
-    session.pop('user_id', None)
-    session.pop('lives', None)
-    session.pop('streak', None)
-    session.pop('streak_no_hints', None)
+    session.clear()
+    return redirect(url_for('main.index'))
+
+
+@main_bp.route('/settings', methods=['GET', 'POST'])
+@login_required
+def settings():
+    user = get_current_user()
+    message = None
+    error = None
+    if request.method == 'POST':
+        action = request.form.get('action', 'save')
+        if action == 'shuffle_handle':
+            user.display_name = game_logic.generate_kid_safe_handle()
+            db.session.commit()
+            message = f'Your new explorer handle is {user.display_name}!'
+        else:
+            user.show_on_leaderboard = request.form.get('show_on_leaderboard') == 'on'
+            user.profile_public = request.form.get('profile_public') == 'on'
+            level = request.form.get('reading_level', user.reading_level)
+            if level in ('explorer', 'navigator', 'scholar'):
+                user.reading_level = level
+                session['reading_level'] = level
+            theme = request.form.get('theme_pref', user.theme_pref)
+            if theme in ('dark', 'light', 'high-contrast'):
+                user.theme_pref = theme
+                session['theme_pref'] = theme
+            user.reduced_motion = request.form.get('reduced_motion') == 'on'
+            session['reduced_motion'] = user.reduced_motion
+            db.session.commit()
+            message = 'Settings saved!'
+
+    return render_template('settings.html', user=user, message=message, error=error)
+
+
+@main_bp.route('/account/export')
+@login_required
+def export_account():
+    user = get_current_user()
+    attempts = QuizAttempt.query.filter_by(user_id=user.id).order_by(QuizAttempt.created_at.desc()).all()
+    payload = {
+        'username': user.username,
+        'display_name': user.safe_display_name,
+        'xp': user.xp or 0,
+        'level': user.level,
+        'daily_streak': user.daily_streak or 0,
+        'reading_level': user.reading_level,
+        'show_on_leaderboard': user.show_on_leaderboard,
+        'profile_public': user.profile_public,
+        'attempts': [
+            {
+                'type': a.question_type,
+                'question': a.question_text,
+                'submitted': a.submitted_answer,
+                'correct': a.correct_answer,
+                'is_correct': a.is_correct,
+                'mode': a.quiz_mode,
+                'at': a.created_at.isoformat() if a.created_at else None,
+            }
+            for a in attempts
+        ],
+    }
+    import json
+    return Response(
+        json.dumps(payload, indent=2),
+        mimetype='application/json',
+        headers={'Content-Disposition': 'attachment; filename="geoquest-progress.json"'},
+    )
+
+
+@main_bp.route('/account/delete', methods=['POST'])
+@login_required
+def delete_account():
+    user = get_current_user()
+    password = request.form.get('confirm_password', '')
+    if not user.check_password(password):
+        return render_template(
+            'settings.html',
+            user=user,
+            error='Incorrect password. Account was not deleted.',
+        ), 400
+    db.session.delete(user)
+    db.session.commit()
+    session.clear()
     return redirect(url_for('main.index'))
 
 
 @main_bp.route('/profile')
+@login_required
 def my_profile():
-    if 'username' not in session:
-        return redirect(url_for('main.login'))
-    return redirect(url_for('main.profile', username=session['username']))
+    user = get_current_user()
+    return redirect(url_for('main.profile', username=user.username))
 
 
 @main_bp.route('/profile/<username>')
 def profile(username):
     user = User.query.filter_by(username=username).first_or_404()
+    viewer = get_current_user()
+    is_owner = viewer is not None and viewer.id == user.id
+    if not user.profile_public and not is_owner:
+        return render_template('private_profile.html', display_name=user.safe_display_name), 403
 
     accuracy = 0
     if user.total_questions_answered and user.total_questions_answered > 0:
         accuracy = round((user.correct_answers_count / user.total_questions_answered) * 100)
 
-    rank = user.rank_name
-
     unlocked_ids = {a.achievement_id for a in user.achievements}
-
     achievements_list = []
     for ach_id, data in game_logic.ACHIEVEMENTS.items():
         is_unlocked = ach_id in unlocked_ids
         unlocked_time = None
         if is_unlocked:
             record = next((a for a in user.achievements if a.achievement_id == ach_id), None)
-            if record:
+            if record and record.unlocked_at:
                 unlocked_time = record.unlocked_at.strftime('%Y-%m-%d %H:%M')
-
         achievements_list.append({
             'id': ach_id,
             'title': data['title'],
@@ -159,20 +518,20 @@ def profile(username):
             'icon': data['icon'],
             'bonus': data['bonus'],
             'unlocked': is_unlocked,
-            'unlocked_at': unlocked_time
+            'unlocked_at': unlocked_time,
         })
 
     collected_count = CollectedCountry.query.filter_by(user_id=user.id).count()
     total_countries = Country.query.count()
-
     skill_stats = game_logic.get_skill_stats(user.id)
     mastery_summary = game_logic.get_mastery_summary(user.id)
 
     return render_template(
         'profile.html',
         user=user,
+        is_owner=is_owner,
         accuracy=accuracy,
-        rank=rank,
+        rank=user.rank_name,
         achievements=achievements_list,
         collected_count=collected_count,
         total_countries=total_countries,
@@ -181,182 +540,269 @@ def profile(username):
     )
 
 
-# --- Quiz Routes ---
+# ─────────────────────────────────────────────
+# Quiz Routes (Server-Side ActiveChallenge)
+# ─────────────────────────────────────────────
+
 @main_bp.route('/quiz', methods=['GET', 'POST'])
 @main_bp.route('/quiz/<mode>', methods=['GET', 'POST'])
-def quiz(mode='classic'):
-    # Validate mode
+@login_required
+def quiz(mode='practice'):
+    user = get_current_user()
     if mode not in game_logic.QUIZ_MODES:
-        mode = 'classic'
+        mode = 'practice'
     mode_cfg = game_logic.QUIZ_MODES[mode]
 
     if request.method == 'POST':
         data = request.form
 
-        # 1. "Start Quiz" login POST
+        # 1. Start Quiz mode selection
         if 'start_quiz' in data:
-            if 'username' not in session or not session['username']:
-                session['username'] = data.get('username', '').strip() or 'Hero'
-            mode = data.get('mode', 'classic')
-            if mode not in game_logic.QUIZ_MODES:
-                mode = 'classic'
-            mode_cfg = game_logic.QUIZ_MODES[mode]
-            session['quiz_mode']     = mode
-            session['lives']         = mode_cfg['lives']
-            session['streak']        = 0
+            chosen_mode = data.get('mode', mode)
+            if chosen_mode not in game_logic.QUIZ_MODES:
+                chosen_mode = 'practice'
+            chosen_cfg = game_logic.QUIZ_MODES[chosen_mode]
+            _reset_round_session()
+            session['quiz_mode'] = chosen_mode
+            session['lives'] = chosen_cfg['lives']
+            session['streak'] = 0
+            session['round_score'] = 0
+            session['streak_no_hints'] = 0
+            session['session_speed_bonuses'] = 0
+            session['session_fast_answers'] = 0
             session['questions_answered_in_mode'] = 0
-            return redirect(url_for('main.quiz', mode=mode))
+            skill = data.get('skill', '').strip()
+            if skill in game_logic.TYPE_GEN_MAP:
+                session['quiz_skill'] = skill
+            return redirect(url_for('main.quiz', mode=chosen_mode))
 
-        # 2. Quiz Answer POST
-        mode = session.get('quiz_mode', 'classic')
-        if mode not in game_logic.QUIZ_MODES:
-            mode = 'classic'
-        mode_cfg = game_logic.QUIZ_MODES[mode]
-
-        username                  = session.get('username')
-        submitted_answer          = data.get('answer')
-        question_id_from_session  = session.get('current_question_id')
-        correct_answer_from_session = session.get('current_correct_answer')
-
-        try:
-            time_taken_ms = int(data.get('time_taken_ms', 0)) or None
-        except (ValueError, TypeError):
-            time_taken_ms = None
-
-        if not username or not submitted_answer or not question_id_from_session or correct_answer_from_session is None:
-            current_app.logger.warning(
-                f"Quiz POST missing data: user={username}, answer={submitted_answer}"
-            )
+        # 2. Answer submission validated strictly against server-side ActiveChallenge
+        token = data.get('challenge_token') or session.get('current_challenge_token')
+        submitted_answer = data.get('answer')
+        if not token or not submitted_answer:
             return jsonify({'error': 'Missing data or session expired. Please refresh.'}), 400
 
-        result = game_logic.check_answer_and_update_score(
-            username,
-            question_id_from_session,
-            submitted_answer,
-            correct_answer_from_session,
-            time_taken_ms=time_taken_ms,
-            xp_multiplier=mode_cfg['xp_multiplier'],
-            mode=mode,
-        )
+        ch = game_logic.get_valid_challenge(token, user.id, game_type='quiz')
+        if not ch:
+            return jsonify({'error': 'Question already answered or expired. Please load the next question.'}), 400
 
-        session.pop('current_question_id', None)
-        session.pop('current_correct_answer', None)
+        payload = dict(ch.payload_json or {})
+        ch.answered = True
+        active_mode = payload.get('mode', session.get('quiz_mode', 'practice'))
+        if active_mode not in game_logic.QUIZ_MODES:
+            active_mode = 'practice'
+        active_cfg = game_logic.QUIZ_MODES[active_mode]
 
-        # Track questions answered in mode for question_limit modes
-        session['questions_answered_in_mode'] = session.get('questions_answered_in_mode', 0) + 1
-        q_limit = mode_cfg['question_limit']
-        if q_limit and session['questions_answered_in_mode'] >= q_limit:
-            result['game_over'] = True
+        # Compute elapsed time strictly server-side
+        elapsed_ms = max(0, int((utcnow() - ch.issued_at).total_seconds() * 1000))
+        hint_used = bool(payload.get('hint_used', False))
 
-        # Build feedback string
-        if result['correct']:
-            parts = [f'Correct! +{result["base_points"]} pts']
-            if result['speed_bonus']:  parts.append(f'⚡ Speed +{result["speed_bonus"]}')
-            if result['streak_bonus']: parts.append(f'🔥 Streak ×{1 + result["streak_bonus"]//10} +{result["streak_bonus"]}')
-            feedback = '  '.join(parts)
-        else:
-            feedback = f'Oops! The answer was {result["correct_answer_was"]}.'
-
-        response_data = {
-            'correct':             result['correct'],
-            'points':              result['points_earned'],
-            'base_points':         result['base_points'],
-            'speed_bonus':         result['speed_bonus'],
-            'streak_bonus':        result['streak_bonus'],
-            'streak':              result['streak'],
-            'total_score':         result['total_score'],
-            'correct_answer_was':  result['correct_answer_was'],
-            'feedback':            feedback,
-            'lives':               result['lives'],
-            'game_over':           result['game_over'],
-            'newly_unlocked':      result.get('newly_unlocked', []),
+        session_state = {
+            'lives': session.get('lives', active_cfg['lives']),
+            'streak': session.get('streak', 0),
+            'round_score': session.get('round_score', 0),
+            'streak_no_hints': session.get('streak_no_hints', 0),
+            'session_speed_bonuses': session.get('session_speed_bonuses', 0),
+            'session_fast_answers': session.get('session_fast_answers', 0),
         }
 
-        if result['game_over']:
-            session.pop('lives', None)
-            session.pop('streak', None)
-            session.pop('streak_no_hints', None)
-            session.pop('quiz_mode', None)
-            session.pop('questions_answered_in_mode', None)
+        result = game_logic.check_answer_and_update_score(
+            user=user,
+            q_meta=payload,
+            submitted_answer=submitted_answer,
+            time_taken_ms=elapsed_ms,
+            mode=active_mode,
+            hint_used=hint_used,
+            session_state=session_state,
+        )
+
+        # Save counters back into session
+        session['lives'] = session_state['lives']
+        session['streak'] = session_state['streak']
+        session['round_score'] = session_state['round_score']
+        session['streak_no_hints'] = session_state['streak_no_hints']
+        session['session_speed_bonuses'] = session_state['session_speed_bonuses']
+        session['session_fast_answers'] = session_state['session_fast_answers']
+        session.pop('current_challenge_token', None)
+
+        answered_count = session.get('questions_answered_in_mode', 0) + 1
+        session['questions_answered_in_mode'] = answered_count
+        q_limit = active_cfg['question_limit']
+        round_complete = bool(q_limit and answered_count >= q_limit and not result['game_over'])
+        if round_complete:
+            user.games_played = (user.games_played or 0) + 1
+            db.session.commit()
+
+        if result['correct']:
+            parts = [f'Great job! +{result["points_earned"]} XP']
+            if result['speed_bonus']:
+                parts.append(f'⚡ Speed +{result["speed_bonus"]}')
+            if result['streak_bonus']:
+                parts.append(f'🔥 Streak +{result["streak_bonus"]}')
+            feedback = '  '.join(parts)
+        else:
+            feedback = f'Good try! The answer is {result["correct_answer_was"]}.'
+
+        response_data = {
+            'correct': result['correct'],
+            'points': result['points_earned'],
+            'base_points': result['base_points'],
+            'speed_bonus': result['speed_bonus'],
+            'streak_bonus': result['streak_bonus'],
+            'streak': result['streak'],
+            'round_score': result['round_score'],
+            'total_score': result['total_score'],
+            'xp': result['xp'],
+            'correct_answer_was': result['correct_answer_was'],
+            'feedback': feedback,
+            'lives': result['lives'],
+            'max_lives': active_cfg['lives'],
+            'game_over': result['game_over'],
+            'round_complete': round_complete,
+            'questions_answered': answered_count,
+            'question_limit': q_limit,
+            'newly_unlocked': result['newly_unlocked'],
+            'explanation': result['explanation'],
+        }
+
+        if result['game_over'] or round_complete:
+            _reset_round_session()
 
         return jsonify(response_data)
 
-    # GET — serve next question
-    if 'username' not in session:
-        return redirect(url_for('main.login'))
+    # GET — mode selector when no active mode in session
+    requested_skill = request.args.get('skill', '').strip()
+    if requested_skill in game_logic.TYPE_GEN_MAP:
+        _reset_round_session()
+        session['quiz_mode'] = mode
+        session['lives'] = mode_cfg['lives']
+        session['streak'] = 0
+        session['round_score'] = 0
+        session['streak_no_hints'] = 0
+        session['session_speed_bonuses'] = 0
+        session['session_fast_answers'] = 0
+        session['questions_answered_in_mode'] = 0
+        session['quiz_skill'] = requested_skill
 
-    if 'lives' not in session or session.get('lives', 0) <= 0:
+    if 'quiz_mode' not in session:
         return render_template('quiz_login.html', modes=game_logic.QUIZ_MODES)
 
-    # Check question limit for mode
-    active_mode = session.get('quiz_mode', 'classic')
-    active_cfg = game_logic.QUIZ_MODES.get(active_mode, game_logic.QUIZ_MODES['classic'])
+    active_mode = session.get('quiz_mode', 'practice')
+    if active_mode not in game_logic.QUIZ_MODES:
+        active_mode = 'practice'
+    active_cfg = game_logic.QUIZ_MODES[active_mode]
+
+    if active_cfg['lives'] is not None and (session.get('lives') or 0) <= 0:
+        _reset_round_session()
+        return render_template('quiz_login.html', modes=game_logic.QUIZ_MODES)
+
     q_limit = active_cfg['question_limit']
     if q_limit and session.get('questions_answered_in_mode', 0) >= q_limit:
-        session.pop('lives', None)
-        session.pop('quiz_mode', None)
-        session.pop('questions_answered_in_mode', None)
+        _reset_round_session()
         return render_template('quiz_login.html', modes=game_logic.QUIZ_MODES)
 
-    question_data = game_logic.get_quiz_question()
-    if not question_data:
-        current_app.logger.error('Failed to generate a quiz question.')
-        return render_template('quiz.html', question=None,
-                               error_message='Could not load a question. Please refresh!')
+    reading_level = _active_reading_level(user)
+    skill = session.get('quiz_skill')
+    if active_mode == 'smart_review':
+        question_data = game_logic.get_spaced_repetition_question(user.id, reading_level=reading_level)
+    else:
+        question_data = game_logic.get_quiz_question(skill=skill, reading_level=reading_level)
 
-    session['current_question_id']    = question_data['id']
-    session['current_correct_answer'] = question_data['correct_answer']
-    session['current_options']        = question_data['options']
-    session['current_question_text']  = question_data['question_text']
+    if not question_data:
+        return render_template(
+            'quiz.html', question=None, error_message='Could not load a question. Please refresh!',
+            mode=active_mode, mode_cfg=active_cfg, streak=0, round_score=0, lives=active_cfg['lives'],
+        )
+
+    payload = dict(question_data)
+    payload['mode'] = active_mode
+    payload['hint_used'] = False
+    payload['clue_stage'] = 0
+    payload['eliminated_options'] = []
+    ch = game_logic.create_challenge(user.id, 'quiz', payload)
+    session['current_challenge_token'] = ch.token
 
     question_for_template = {
-        'question':      question_data['question_text'],
-        'image_url':     question_data.get('image_url'),
-        'options':       question_data['options'],
+        'challenge_token': ch.token,
+        'question': question_data['question_text'],
+        'image_url': question_data.get('image_url'),
+        'image_alt': question_data.get('image_alt', 'Geography quiz visual clue'),
+        'options': question_data['options'],
         'question_type': question_data.get('type', ''),
-        'difficulty':    question_data.get('difficulty', 1),
+        'question_type_label': game_logic.QUESTION_TYPE_LABELS.get(question_data.get('type', ''), ''),
+        'difficulty': question_data.get('difficulty', 1),
+        'review_reason': question_data.get('review_reason'),
     }
+
     return render_template(
         'quiz.html',
         question=question_for_template,
         streak=session.get('streak', 0),
-        score=0,
+        round_score=session.get('round_score', 0),
+        user_xp=user.xp or 0,
+        lives=session.get('lives', active_cfg['lives']),
+        max_lives=active_cfg['lives'],
+        questions_answered=session.get('questions_answered_in_mode', 0),
+        question_limit=q_limit,
         mode=active_mode,
         mode_cfg=active_cfg,
     )
 
 
 @main_bp.route('/quiz/hint', methods=['POST'])
+@login_required
 def quiz_hint():
-    """Remove 2 wrong options. Costs HINT_COST points from the user's score."""
-    username = session.get('username')
-    correct  = session.get('current_correct_answer')
-    options  = session.get('current_options', [])
-
-    if not username or not correct or not options:
+    """Free 2-step scaffolded clue system:
+      Step 1: Reasoning clue (no score penalty).
+      Step 2: Eliminate 2 wrong options (only on 4-option questions).
+    """
+    user = get_current_user()
+    data = request.get_json(silent=True) or {}
+    token = data.get('challenge_token') or session.get('current_challenge_token')
+    ch = game_logic.get_valid_challenge(token, user.id, game_type='quiz')
+    if not ch:
         return jsonify({'error': 'No active question.'}), 400
 
-    user = User.query.filter_by(username=username).first()
-    if not user:
-        user = User(username=username, score=0)
-        db.session.add(user)
+    payload = dict(ch.payload_json or {})
+    stage = int(payload.get('clue_stage', 0))
+    options = payload.get('options', [])
+    correct = payload.get('correct_answer')
+
+    if stage == 0:
+        clue_text = game_logic.build_reasoning_clue(payload)
+        payload['clue_stage'] = 1
+        payload['hint_used'] = True
+        ch.payload_json = payload
         db.session.commit()
+        return jsonify({
+            'stage': 1,
+            'clue': clue_text,
+            'can_eliminate': len(options) >= 4,
+            'eliminate': [],
+            'cost': 0,
+        })
 
-    # Deduct hint cost (floor at 0)
-    cost = game_logic.HINT_COST
-    user.score = max(0, user.score - cost)
-    db.session.commit()
+    if stage == 1:
+        if len(options) < 4:
+            return jsonify({'error': 'No 50/50 elimination available for 2-choice questions.'}), 400
+        wrong = [o for o in options if o != correct]
+        import random
+        random.shuffle(wrong)
+        eliminate = wrong[:2]
+        payload['clue_stage'] = 2
+        payload['hint_used'] = True
+        payload['eliminated_options'] = eliminate
+        ch.payload_json = payload
+        db.session.commit()
+        return jsonify({
+            'stage': 2,
+            'clue': None,
+            'can_eliminate': False,
+            'eliminate': eliminate,
+            'cost': 0,
+        })
 
-    # Return the 2 options to ELIMINATE (wrong ones)
-    wrong = [o for o in options if o != correct]
-    random.shuffle(wrong)
-    eliminate = wrong[:2]
-
-    return jsonify({
-        'eliminate':   eliminate,
-        'cost':        cost,
-        'total_score': user.score,
-    })
+    return jsonify({'error': 'All clues already used for this question.'}), 400
 
 
 @main_bp.route('/leaderboard')
@@ -364,152 +810,115 @@ def leaderboard():
     top_users = game_logic.get_leaderboard()
     return render_template('leaderboard.html', users=top_users)
 
-# Helper to get model class dynamically (use with caution or define explicitly)
-def get_model_by_name(model_name_singular):
-    # This is a simplified example. Real-world usage might need more robust mapping
-    # or direct imports if the number of models is manageable.
-    # Ensure models are imported in models.py and accessible via db.Model._decl_class_registry
-    # or a custom registry.
-    # For now, direct mapping is safer.
-    from .models import Ocean, Mountain, River, Forest, Desert, Volcano, Wonder
-    model_map = {
-        "ocean": Ocean,
-        "mountain": Mountain,
-        "river": River,
-        "forest": Forest,
-        "desert": Desert,
-        "volcano": Volcano,
-        "wonder": Wonder,
-    }
-    return model_map.get(model_name_singular.lower())
 
+# ─────────────────────────────────────────────
+# Daily Challenge (Deterministic + Single Attempt)
+# ─────────────────────────────────────────────
 
-@main_bp.route('/explore/<feature_type>')
-def explore_feature(feature_type):
-    items = []
-    
-    # Handle plural-to-singular: "volcanoes" → "volcano", "wonders" → "wonder"
-    if feature_type.endswith('oes'):
-        singular_name = feature_type[:-2]  # strip "es" → "volcanoe" → "volcano"
-    elif feature_type.endswith('s'):
-        singular_name = feature_type[:-1]  # strip "s" → "wonder"
-    else:
-        singular_name = feature_type
-    ModelClass = get_model_by_name(singular_name)
-    
-    if ModelClass:
-        # Basic check for a 'name' attribute for ordering, adapt if models differ
-        if hasattr(ModelClass, 'name'):
-            items = ModelClass.query.order_by(ModelClass.name).all()
-        else:
-            items = ModelClass.query.all() # Fallback if no 'name' attribute
-    else:
-        current_app.logger.warning(f"No model found for feature type: {feature_type}")
-        # Optionally, render a specific "not found" or "coming soon" for this feature type
-        # For now, let explore.html handle it if items is empty.
-
-    # Capitalize feature_type for display in the template
-    display_feature_type = feature_type.capitalize()
-    return render_template('explore.html', items=items, feature_type=display_feature_type)
-
-@main_bp.route('/map')
-def world_map():
-    return render_template('map.html')
-
-
-# --- Daily Challenge ---
 @main_bp.route('/daily', methods=['GET', 'POST'])
+@login_required
 def daily_challenge():
-    if 'username' not in session:
-        return redirect(url_for('main.login'))
-
-    user = User.query.filter_by(username=session['username']).first()
-    if not user:
-        return redirect(url_for('main.login'))
-
+    user = get_current_user()
     today = date.today()
-    already_done = DailyCompletion.query.filter_by(user_id=user.id, completed_date=today).first() is not None
+    existing = DailyCompletion.query.filter_by(user_id=user.id, completed_date=today).first()
+    already_done = existing is not None
 
     if request.method == 'POST':
         if already_done:
-            return jsonify({'error': 'Already completed today\'s challenge!'}), 400
+            return jsonify({'error': "Already completed today's challenge!"}), 400
 
+        token = request.form.get('challenge_token')
         submitted_answer = request.form.get('answer')
-        correct_answer = session.get('daily_correct_answer')
-
-        if not submitted_answer or not correct_answer:
+        if not token or not submitted_answer:
             return jsonify({'error': 'Missing data. Please refresh.'}), 400
 
+        ch = game_logic.get_valid_challenge(token, user.id, game_type='daily')
+        if not ch:
+            return jsonify({'error': 'Daily challenge expired or already submitted.'}), 400
+
+        payload = ch.payload_json or {}
+        ch.answered = True
+        correct_answer = payload['correct_answer']
         is_correct = (submitted_answer == correct_answer)
-        bonus_info = {'bonus': 0, 'daily_streak': user.daily_streak or 0}
 
-        if is_correct:
-            bonus_info = game_logic.complete_daily_challenge(user)
-
-        session.pop('daily_correct_answer', None)
-        session.pop('daily_question_id', None)
+        _, country_id = game_logic._extract_question_info(payload.get('id'))
+        game_logic.record_learning_outcome(
+            user=user,
+            question_type=payload.get('type', 'daily'),
+            question_text=payload.get('question_text', 'Daily Challenge'),
+            submitted_answer=submitted_answer,
+            correct_answer=correct_answer,
+            is_correct=is_correct,
+            country_id=country_id,
+            quiz_mode='daily',
+            xp_delta=0,
+        )
+        bonus_info = game_logic.complete_daily_challenge(user, is_correct=is_correct, target_date=today)
+        explanation = game_logic.build_explanation(payload)
 
         return jsonify({
             'correct': is_correct,
             'correct_answer_was': correct_answer,
             'bonus': bonus_info.get('bonus', 0),
             'daily_streak': bonus_info.get('daily_streak', user.daily_streak or 0),
-            'total_score': user.score,
+            'total_score': user.xp or 0,
             'xp': user.xp or 0,
             'level': user.level,
+            'newly_unlocked': bonus_info.get('newly_unlocked', []),
+            'explanation': explanation,
         })
 
-    # GET
-    question = game_logic.get_daily_question()
-    if question:
-        session['daily_correct_answer'] = question['correct_answer']
-        session['daily_question_id'] = question['id']
+    question = None
+    challenge_token = None
+    if not already_done:
+        question = game_logic.get_daily_question(target_date=today)
+        if question:
+            ch = game_logic.create_challenge(user.id, 'daily', question)
+            challenge_token = ch.token
 
-    return render_template('daily.html', question=question, already_done=already_done,
-                           daily_streak=user.daily_streak or 0)
+    return render_template(
+        'daily.html',
+        question=question,
+        challenge_token=challenge_token,
+        already_done=already_done,
+        daily_record=existing,
+        daily_streak=user.daily_streak or 0,
+    )
 
 
-# --- Collection ---
+# ─────────────────────────────────────────────
+# Collection, Regions, Progress, History, Mastery
+# ─────────────────────────────────────────────
+
 @main_bp.route('/collection')
+@login_required
 def collection():
-    if 'username' not in session:
-        return redirect(url_for('main.login'))
-
-    user = User.query.filter_by(username=session['username']).first()
-    if not user:
-        return redirect(url_for('main.login'))
-
+    user = get_current_user()
     collected = CollectedCountry.query.filter_by(user_id=user.id).all()
     collected_ids = {c.country_id for c in collected}
-    collected_countries = Country.query.filter(Country.id.in_(collected_ids)).order_by(Country.name).all() if collected_ids else []
+    collected_countries = (
+        Country.query.filter(Country.id.in_(collected_ids)).order_by(Country.name).all()
+        if collected_ids else []
+    )
     total_countries = Country.query.count()
+    return render_template(
+        'collection.html',
+        collected=collected_countries,
+        total=total_countries,
+        count=len(collected_countries),
+    )
 
-    return render_template('collection.html',
-                           collected=collected_countries,
-                           total=total_countries,
-                           count=len(collected_countries))
 
-
-# --- Region Progress ---
 @main_bp.route('/regions')
+@login_required
 def region_progress():
-    if 'username' not in session:
-        return redirect(url_for('main.login'))
-
-    user = User.query.filter_by(username=session['username']).first()
-    if not user:
-        return redirect(url_for('main.login'))
-
+    user = get_current_user()
     all_continents = ['Africa', 'Antarctica', 'Asia', 'Europe', 'North America', 'Oceania', 'South America']
     continent_icons = {
         'Africa': '🌍', 'Antarctica': '🧊', 'Asia': '🏯', 'Europe': '🗼',
-        'North America': '🗽', 'Oceania': '🦘', 'South America': '🌿'
+        'North America': '🗽', 'Oceania': '🦘', 'South America': '🌿',
     }
-
-    progress_map = {}
-    for rp in user.region_progress:
-        progress_map[rp.region_name] = rp
-
+    progress_map = {rp.region_name: rp for rp in user.region_progress}
     regions = []
     for name in all_continents:
         rp = progress_map.get(name)
@@ -524,317 +933,383 @@ def region_progress():
             'unlocked': unlocked,
             'pct': pct,
         })
+    return render_template(
+        'region_progress.html',
+        regions=regions,
+        unlocked_count=sum(1 for r in regions if r['unlocked']),
+        total_count=len(regions),
+    )
 
-    return render_template('region_progress.html', regions=regions,
-                           unlocked_count=sum(1 for r in regions if r['unlocked']),
-                           total_count=len(regions))
 
-
-# --- Progress Report ---
 @main_bp.route('/progress')
+@login_required
 def progress_report():
-    if 'username' not in session:
-        return redirect(url_for('main.login'))
-
-    user = User.query.filter_by(username=session['username']).first()
-    if not user:
-        return redirect(url_for('main.login'))
-
+    user = get_current_user()
     report = game_logic.get_weekly_report(user.id)
     skill_stats = game_logic.get_skill_stats(user.id)
     mastery_summary = game_logic.get_mastery_summary(user.id)
+    return render_template(
+        'progress.html',
+        user=user,
+        report=report,
+        skill_stats=skill_stats,
+        mastery=mastery_summary,
+    )
 
-    return render_template('progress.html',
-                           user=user, report=report,
-                           skill_stats=skill_stats,
-                           mastery=mastery_summary)
 
-
-# --- Quiz History ---
 @main_bp.route('/history')
+@login_required
 def quiz_history():
-    if 'username' not in session:
-        return redirect(url_for('main.login'))
-
-    user = User.query.filter_by(username=session['username']).first()
-    if not user:
-        return redirect(url_for('main.login'))
-
-    show_filter = request.args.get('filter', 'all')  # all, wrong, correct
-    limit = request.args.get('limit', 50, type=int)
-
+    user = get_current_user()
+    show_filter = request.args.get('filter', 'all')
+    limit = min(200, max(1, request.args.get('limit', 50, type=int)))
     if show_filter == 'wrong':
-        attempts = QuizAttempt.query.filter_by(user_id=user.id, is_correct=False) \
+        attempts = (
+            QuizAttempt.query.filter_by(user_id=user.id, is_correct=False)
             .order_by(QuizAttempt.created_at.desc()).limit(limit).all()
+        )
     elif show_filter == 'correct':
-        attempts = QuizAttempt.query.filter_by(user_id=user.id, is_correct=True) \
+        attempts = (
+            QuizAttempt.query.filter_by(user_id=user.id, is_correct=True)
             .order_by(QuizAttempt.created_at.desc()).limit(limit).all()
+        )
     else:
         attempts = game_logic.get_quiz_history(user.id, limit=limit)
-
     return render_template('history.html', attempts=attempts, current_filter=show_filter)
 
 
-# --- Mastery Page ---
 @main_bp.route('/mastery')
+@login_required
 def mastery():
-    if 'username' not in session:
-        return redirect(url_for('main.login'))
-
-    user = User.query.filter_by(username=session['username']).first()
-    if not user:
-        return redirect(url_for('main.login'))
-
+    user = get_current_user()
     mastery_data = game_logic.get_mastery_summary(user.id)
-
-    # Group masteries by star level
     by_stars = {i: [] for i in range(6)}
     for m in mastery_data['masteries']:
-        country = Country.query.get(m.country_id)
+        country = db.session.get(Country, m.country_id)
         if country:
-            by_stars[m.stars].append({
-                'country': country,
-                'mastery': m,
-            })
-
+            by_stars[m.stars].append({'country': country, 'mastery': m})
     return render_template('mastery.html', mastery=mastery_data, by_stars=by_stars)
 
 
 # ─────────────────────────────────────────────
-# NEW CONTENT & MODES
+# Mini-Games (Two Truths, Comparison, Fact Match, Map Quiz)
 # ─────────────────────────────────────────────
 
-# --- Two Truths and a Lie ---
 @main_bp.route('/two-truths', methods=['GET', 'POST'])
+@login_required
 def two_truths():
-    if 'username' not in session:
-        return redirect(url_for('main.login'))
-
-    user = User.query.filter_by(username=session['username']).first()
-    if not user:
-        return redirect(url_for('main.login'))
-
+    user = get_current_user()
     if request.method == 'POST':
-        submitted_index = request.form.get('answer_index')
-        correct_index = session.get('ttal_correct_index')
-        lie_text = session.get('ttal_lie')
-
-        if submitted_index is None or correct_index is None:
+        token = request.form.get('challenge_token')
+        submitted_raw = request.form.get('answer_index')
+        if not token or submitted_raw is None:
             return jsonify({'error': 'Missing data. Please refresh.'}), 400
-
-        is_correct = (int(submitted_index) == int(correct_index))
-
-        if is_correct:
-            user.xp = (user.xp or 0) + 15
-            user.score += 15
-            user.correct_answers_count = (user.correct_answers_count or 0) + 1
-        user.total_questions_answered = (user.total_questions_answered or 0) + 1
-
         try:
-            db.session.commit()
-        except Exception:
-            db.session.rollback()
+            submitted_idx = int(submitted_raw)
+        except (ValueError, TypeError):
+            return jsonify({'error': 'Invalid choice.'}), 400
 
-        session.pop('ttal_correct_index', None)
-        session.pop('ttal_lie', None)
+        ch = game_logic.get_valid_challenge(token, user.id, game_type='two_truths')
+        if not ch:
+            return jsonify({'error': 'Question already answered or expired.'}), 400
+
+        payload = ch.payload_json or {}
+        statements = payload.get('statements', [])
+        if submitted_idx < 0 or submitted_idx >= len(statements):
+            return jsonify({'error': 'Choice out of range.'}), 400
+
+        ch.answered = True
+        correct_idx = int(payload['correct_index'])
+        is_correct = (submitted_idx == correct_idx)
+        xp_earned = 15 if is_correct else 0
+
+        game_logic.record_learning_outcome(
+            user=user,
+            question_type='two_truths',
+            question_text=f'Two Truths and a Lie: {payload.get("country_name", "")}',
+            submitted_answer=statements[submitted_idx],
+            correct_answer=payload['lie'],
+            is_correct=is_correct,
+            country_id=payload.get('country_id'),
+            quiz_mode='two_truths',
+            xp_delta=xp_earned,
+        )
+        newly_unlocked = game_logic.evaluate_achievements(user=user, is_correct=is_correct)
+        db.session.commit()
 
         return jsonify({
             'correct': is_correct,
-            'correct_index': correct_index,
-            'lie_text': lie_text,
+            'correct_index': correct_idx,
+            'lie_text': payload['lie'],
+            'explanation': payload.get('explanation_text', ''),
+            'xp_earned': xp_earned,
             'xp': user.xp or 0,
+            'newly_unlocked': newly_unlocked,
         })
 
-    # GET
     question = game_logic.generate_two_truths_question()
+    challenge_token = None
     if question:
-        session['ttal_correct_index'] = question['correct_index']
-        session['ttal_lie'] = question['lie']
+        ch = game_logic.create_challenge(user.id, 'two_truths', question)
+        challenge_token = ch.token
+    return render_template('two_truths.html', question=question, challenge_token=challenge_token)
 
-    return render_template('two_truths.html', question=question)
 
-
-# --- Comparison Quiz ---
 @main_bp.route('/comparison', methods=['GET', 'POST'])
+@login_required
 def comparison_quiz():
-    if 'username' not in session:
-        return redirect(url_for('main.login'))
-
-    user = User.query.filter_by(username=session['username']).first()
-    if not user:
-        return redirect(url_for('main.login'))
-
+    user = get_current_user()
     if request.method == 'POST':
+        token = request.form.get('challenge_token')
         submitted = request.form.get('answer')
-        correct = session.get('cmp_correct')
-
-        if not submitted or not correct:
+        if not token or not submitted:
             return jsonify({'error': 'Missing data. Please refresh.'}), 400
 
+        ch = game_logic.get_valid_challenge(token, user.id, game_type='comparison')
+        if not ch:
+            return jsonify({'error': 'Question already answered or expired.'}), 400
+
+        payload = ch.payload_json or {}
+        ch.answered = True
+        correct = payload['correct_answer']
         is_correct = (submitted == correct)
-        if is_correct:
-            user.xp = (user.xp or 0) + 12
-            user.score += 12
-            user.correct_answers_count = (user.correct_answers_count or 0) + 1
-        user.total_questions_answered = (user.total_questions_answered or 0) + 1
+        xp_earned = 12 if is_correct else 0
 
-        try:
-            db.session.commit()
-        except Exception:
-            db.session.rollback()
-
-        session.pop('cmp_correct', None)
+        game_logic.record_learning_outcome(
+            user=user,
+            question_type='comparison',
+            question_text=payload.get('question_text', 'Comparison'),
+            submitted_answer=submitted,
+            correct_answer=correct,
+            is_correct=is_correct,
+            country_id=payload.get('country_id'),
+            quiz_mode='comparison',
+            xp_delta=xp_earned,
+        )
+        newly_unlocked = game_logic.evaluate_achievements(user=user, is_correct=is_correct)
+        db.session.commit()
 
         return jsonify({
             'correct': is_correct,
             'correct_answer': correct,
+            'explanation': payload.get('explanation_text', ''),
+            'xp_earned': xp_earned,
             'xp': user.xp or 0,
+            'newly_unlocked': newly_unlocked,
         })
 
-    # GET
     question = game_logic.generate_comparison_question()
+    challenge_token = None
     if question:
-        session['cmp_correct'] = question['correct_answer']
+        ch = game_logic.create_challenge(user.id, 'comparison', question)
+        challenge_token = ch.token
+    return render_template('comparison.html', question=question, challenge_token=challenge_token)
 
-    return render_template('comparison.html', question=question)
 
-
-# --- Fact Match Mini-Game ---
 @main_bp.route('/fact-match')
+@login_required
 def fact_match():
-    if 'username' not in session:
-        return redirect(url_for('main.login'))
-
-    user = User.query.filter_by(username=session['username']).first()
-    if not user:
-        return redirect(url_for('main.login'))
-
+    user = get_current_user()
     round_data = game_logic.generate_fact_match_round(6)
-    return render_template('fact_match.html', round_data=round_data)
+    challenge_token = None
+    if round_data:
+        ch = game_logic.create_challenge(user.id, 'fact_match', round_data)
+        challenge_token = ch.token
+    return render_template('fact_match.html', round_data=round_data, challenge_token=challenge_token)
 
 
 @main_bp.route('/fact-match/complete', methods=['POST'])
+@login_required
 def fact_match_complete():
-    if 'username' not in session:
-        return jsonify({'error': 'Not logged in'}), 401
+    user = get_current_user()
+    data = request.get_json(silent=True) or {}
+    token = data.get('challenge_token')
+    submitted_matches = data.get('matches')
 
-    user = User.query.filter_by(username=session['username']).first()
-    if not user:
-        return jsonify({'error': 'Not logged in'}), 401
+    ch = game_logic.get_valid_challenge(token, user.id, game_type='fact_match')
+    if not ch:
+        return jsonify({'error': 'Round expired or already submitted.'}), 400
+    if not isinstance(submitted_matches, list):
+        return jsonify({'error': 'Invalid matches payload.'}), 400
 
-    data = request.get_json()
-    correct_count = data.get('correct', 0)
-    total = data.get('total', 0)
+    payload = ch.payload_json or {}
+    valid_pairs = {int(p['country_id']): str(p['fact']).strip().lower() for p in payload.get('pairs', [])}
+    total = len(valid_pairs)
+    ch.answered = True
 
+    seen_countries = set()
+    correct_count = 0
+    for m in submitted_matches:
+        if not isinstance(m, dict):
+            continue
+        try:
+            cid = int(m.get('country_id'))
+            fid = int(m.get('fact_id'))
+        except (TypeError, ValueError):
+            continue
+        if cid in seen_countries or cid not in valid_pairs or fid not in valid_pairs:
+            continue
+        seen_countries.add(cid)
+        if valid_pairs[cid] == valid_pairs[fid]:
+            correct_count += 1
+
+    # Mild penalty-free bonus: XP per matched country (1st-try accuracy bonus if provided)
     xp_earned = correct_count * 8
-    user.xp = (user.xp or 0) + xp_earned
-    user.score += xp_earned
-    user.correct_answers_count = (user.correct_answers_count or 0) + correct_count
-    user.total_questions_answered = (user.total_questions_answered or 0) + total
+    game_logic.record_learning_outcome(
+        user=user,
+        question_type='fact_match',
+        question_text=f'Fact Match ({payload.get("fact_label", "Facts")})',
+        submitted_answer=f'{correct_count}/{total} matched',
+        correct_answer=f'{total}/{total} matched',
+        is_correct=(correct_count == total and total > 0),
+        quiz_mode='fact_match',
+        xp_delta=xp_earned,
+    )
+    newly_unlocked = game_logic.evaluate_achievements(user=user, is_correct=(correct_count > 0))
+    db.session.commit()
 
-    try:
-        db.session.commit()
-    except Exception:
-        db.session.rollback()
+    return jsonify({
+        'correct': correct_count,
+        'total': total,
+        'xp_earned': xp_earned,
+        'total_xp': user.xp or 0,
+        'newly_unlocked': newly_unlocked,
+    })
 
-    return jsonify({'xp_earned': xp_earned, 'total_xp': user.xp or 0})
 
-
-# --- Map Quiz (Where in the World) ---
 @main_bp.route('/map-quiz')
+@login_required
 def map_quiz():
-    if 'username' not in session:
-        return redirect(url_for('main.login'))
     return render_template('map_quiz.html')
 
 
 @main_bp.route('/api/map-quiz-question')
+@login_required
 def api_map_quiz_question():
-    question = game_logic.generate_map_quiz_question()
+    user = get_current_user()
+    reading_level = _active_reading_level(user)
+    tier_max = game_logic.READING_LEVEL_MAX_TIER.get(reading_level, 2)
+    question = game_logic.generate_map_quiz_question(tier_max=tier_max)
     if not question:
         return jsonify({'error': 'Could not generate question'}), 500
-    # Don't send the exact answer location to the client
+
+    ch = game_logic.create_challenge(user.id, 'map_quiz', question)
+    # Never leak target coordinates to the browser before the user guesses!
     return jsonify({
+        'challenge_token': ch.token,
         'country_name': question['country_name'],
         'flag_url': question['flag_url'],
-        'target_lat': question['target_lat'],
-        'target_lng': question['target_lng'],
     })
 
 
 @main_bp.route('/api/map-quiz-answer', methods=['POST'])
+@login_required
 def api_map_quiz_answer():
-    if 'username' not in session:
-        return jsonify({'error': 'Not logged in'}), 401
+    user = get_current_user()
+    data = request.get_json(silent=True) or {}
+    token = data.get('challenge_token')
+    lat = data.get('lat')
+    lng = data.get('lng')
 
-    user = User.query.filter_by(username=session['username']).first()
-    if not user:
-        return jsonify({'error': 'Not logged in'}), 401
+    try:
+        lat = float(lat)
+        lng = float(lng)
+    except (TypeError, ValueError):
+        return jsonify({'error': 'Valid numeric lat and lng are required.'}), 400
+    if not (-90.0 <= lat <= 90.0 and -180.0 <= lng <= 180.0):
+        return jsonify({'error': 'Coordinates out of valid range.'}), 400
 
-    data = request.get_json()
-    distance_km = data.get('distance_km', 9999)
+    ch = game_logic.get_valid_challenge(token, user.id, game_type='map_quiz')
+    if not ch:
+        return jsonify({'error': 'Question expired or already answered.'}), 400
 
-    # Score based on distance: <500km = perfect, <1500km = good, <3000km = ok
-    is_correct = distance_km < 1500
-    xp = 0
-    if distance_km < 500:
+    payload = ch.payload_json or {}
+    ch.answered = True
+
+    eval_res = geo_shapes.evaluate_map_guess(
+        cca3=payload.get('cca3'),
+        guess_lat=lat,
+        guess_lng=lng,
+        fallback_lat=payload.get('target_lat'),
+        fallback_lng=payload.get('target_lng'),
+    )
+    inside = eval_res['inside']
+    distance_km = eval_res['distance_km']
+
+    is_correct = inside or distance_km < 1000
+    if inside:
+        xp = 25
+    elif distance_km < 500:
         xp = 20
     elif distance_km < 1500:
         xp = 12
     elif distance_km < 3000:
         xp = 5
+    else:
+        xp = 0
 
-    if xp:
-        user.xp = (user.xp or 0) + xp
-        user.score += xp
-    if is_correct:
-        user.correct_answers_count = (user.correct_answers_count or 0) + 1
-    user.total_questions_answered = (user.total_questions_answered or 0) + 1
+    country_name = payload.get('country_name', 'the country')
+    continent = payload.get('continent')
+    explanation = (
+        f'{country_name} is located in {continent}.'
+        if continent else f'{country_name} is highlighted on the map.'
+    )
 
-    try:
-        db.session.commit()
-    except Exception:
-        db.session.rollback()
+    game_logic.record_learning_outcome(
+        user=user,
+        question_type='map_quiz',
+        question_text=f'Locate {country_name} on the world map',
+        submitted_answer='Inside border' if inside else f'{distance_km} km away',
+        correct_answer=country_name,
+        is_correct=is_correct,
+        country_id=payload.get('country_id'),
+        quiz_mode='map_quiz',
+        xp_delta=xp,
+    )
+    newly_unlocked = game_logic.evaluate_achievements(user=user, is_correct=is_correct)
+    db.session.commit()
 
     return jsonify({
         'correct': is_correct,
-        'xp_earned': xp,
+        'inside': inside,
+        'used_polygon': eval_res['used_polygon'],
         'distance_km': round(distance_km),
+        'xp_earned': xp,
         'total_xp': user.xp or 0,
+        'target_lat': payload.get('target_lat'),
+        'target_lng': payload.get('target_lng'),
+        'target_geojson': geo_shapes.get_country_geojson(payload.get('cca3')),
+        'explanation': explanation,
+        'newly_unlocked': newly_unlocked,
     })
 
 
-# --- Story Mode / Missions ---
+# ─────────────────────────────────────────────
+# Story Mode / Themed Learning Journeys
+# ─────────────────────────────────────────────
+
 @main_bp.route('/missions')
+@login_required
 def missions():
-    if 'username' not in session:
-        return redirect(url_for('main.login'))
-
-    user = User.query.filter_by(username=session['username']).first()
-    if not user:
-        return redirect(url_for('main.login'))
-
+    user = get_current_user()
     mission_list = game_logic.get_mission_status(user.id)
     return render_template('missions.html', missions=mission_list)
 
 
 @main_bp.route('/mission/<mission_id>', methods=['GET', 'POST'])
+@login_required
 def mission_play(mission_id):
-    if 'username' not in session:
-        return redirect(url_for('main.login'))
-
-    user = User.query.filter_by(username=session['username']).first()
-    if not user:
-        return redirect(url_for('main.login'))
-
+    user = get_current_user()
     mission_cfg = game_logic.MISSIONS.get(mission_id)
     if not mission_cfg:
         return redirect(url_for('main.missions'))
 
     progress = MissionProgress.query.filter_by(user_id=user.id, mission_id=mission_id).first()
     if not progress:
-        progress = MissionProgress(user_id=user.id, mission_id=mission_id,
-                                    questions_completed=0, correct_count=0)
+        progress = MissionProgress(
+            user_id=user.id, mission_id=mission_id,
+            questions_completed=0, correct_count=0,
+        )
         db.session.add(progress)
         db.session.commit()
 
@@ -842,48 +1317,57 @@ def mission_play(mission_id):
         if progress.completed:
             return jsonify({'error': 'Mission already completed!'}), 400
 
+        token = request.form.get('challenge_token')
         submitted = request.form.get('answer')
-        correct = session.get('mission_correct_answer')
-        q_id = session.get('mission_question_id')
+        if not token or not submitted:
+            return jsonify({'error': 'Missing data.'}), 400
 
-        if not submitted or not correct:
-            return jsonify({'error': 'Missing data'}), 400
+        ch = game_logic.get_valid_challenge(token, user.id, game_type='mission')
+        if not ch or (ch.payload_json or {}).get('mission_id') != mission_id:
+            return jsonify({'error': 'Question expired or already submitted.'}), 400
 
+        payload = ch.payload_json or {}
+        ch.answered = True
+        correct = payload['correct_answer']
         is_correct = (submitted == correct)
-        progress.questions_completed += 1
-        if is_correct:
-            progress.correct_count += 1
-            user.xp = (user.xp or 0) + 15
-            user.score += 15
 
-        # Check if mission complete
+        progress.questions_completed = (progress.questions_completed or 0) + 1
+        xp_earned = 15 if is_correct else 0
+        if is_correct:
+            progress.correct_count = (progress.correct_count or 0) + 1
+
+        game_logic.record_learning_outcome(
+            user=user,
+            question_type=payload.get('type', 'mission'),
+            question_text=payload.get('question_text', mission_cfg['name']),
+            submitted_answer=submitted,
+            correct_answer=correct,
+            is_correct=is_correct,
+            country_id=payload.get('country_id'),
+            quiz_mode=f'mission:{mission_id}',
+            xp_delta=xp_earned,
+        )
+
         mission_done = progress.questions_completed >= mission_cfg['question_count']
+        min_correct = max(1, int(mission_cfg['question_count'] * game_logic.MISSION_PASS_RATIO))
+        mission_passed = mission_done and progress.correct_count >= min_correct
         newly_unlocked = []
-        if mission_done and not progress.completed:
+
+        if mission_passed and not progress.completed:
             progress.completed = True
-            progress.completed_at = datetime.now(timezone.utc)
-            # Award mission badge
+            progress.completed_at = utcnow()
             badge_id = mission_cfg['badge_id']
-            existing_badge = UserAchievement.query.filter_by(
-                user_id=user.id, achievement_id=badge_id).first()
+            existing_badge = UserAchievement.query.filter_by(user_id=user.id, achievement_id=badge_id).first()
             if not existing_badge:
-                ua = UserAchievement(user_id=user.id, achievement_id=badge_id)
-                db.session.add(ua)
-                bonus = mission_cfg['xp_reward']
-                user.xp = (user.xp or 0) + bonus
-                user.score += bonus
+                db.session.add(UserAchievement(user_id=user.id, achievement_id=badge_id))
+                game_logic._sync_xp(user, mission_cfg['xp_reward'])
                 newly_unlocked.append({
                     'title': f'{mission_cfg["icon"]} {mission_cfg["name"]}',
-                    'bonus': bonus,
+                    'bonus': mission_cfg['xp_reward'],
                 })
 
-        try:
-            db.session.commit()
-        except Exception:
-            db.session.rollback()
-
-        session.pop('mission_correct_answer', None)
-        session.pop('mission_question_id', None)
+        db.session.commit()
+        explanation = game_logic.build_explanation(payload)
 
         return jsonify({
             'correct': is_correct,
@@ -892,37 +1376,67 @@ def mission_play(mission_id):
             'correct_count': progress.correct_count,
             'total_questions': mission_cfg['question_count'],
             'mission_complete': mission_done,
+            'mission_passed': mission_passed,
+            'min_correct': min_correct,
             'newly_unlocked': newly_unlocked,
+            'explanation': explanation,
             'xp': user.xp or 0,
         })
 
-    # GET — serve mission question
     if progress.completed:
         return render_template('mission_complete.html', mission=mission_cfg, progress=progress)
 
-    question = game_logic.get_mission_question(mission_id)
-    if question:
-        session['mission_correct_answer'] = question['correct_answer']
-        session['mission_question_id'] = question['id']
+    # Allow retrying if player finished the round without reaching the pass threshold
+    if request.args.get('retry') == '1' or (progress.questions_completed or 0) >= mission_cfg['question_count']:
+        progress.questions_completed = 0
+        progress.correct_count = 0
+        ActiveChallenge.query.filter_by(user_id=user.id, game_type='mission', answered=False).update({'answered': True})
+        db.session.commit()
 
-    return render_template('mission_play.html',
-                           mission=mission_cfg,
-                           mission_id=mission_id,
-                           question=question,
-                           progress=progress)
+    # Reuse existing unanswered mission question so refreshing can't skip hard questions
+    open_ch = (
+        ActiveChallenge.query
+        .filter_by(user_id=user.id, game_type='mission', answered=False)
+        .order_by(ActiveChallenge.issued_at.desc())
+        .all()
+    )
+    existing_ch = next((c for c in open_ch if (c.payload_json or {}).get('mission_id') == mission_id), None)
+    if existing_ch:
+        question = existing_ch.payload_json
+        challenge_token = existing_ch.token
+    else:
+        question = game_logic.get_mission_question(mission_id)
+        challenge_token = None
+        if question:
+            payload = dict(question)
+            payload['mission_id'] = mission_id
+            ch = game_logic.create_challenge(user.id, 'mission', payload)
+            challenge_token = ch.token
 
+    return render_template(
+        'mission_play.html',
+        mission=mission_cfg,
+        mission_id=mission_id,
+        question=question,
+        challenge_token=challenge_token,
+        progress=progress,
+    )
+
+
+# ─────────────────────────────────────────────
+# JSON APIs & Error Handlers
+# ─────────────────────────────────────────────
 
 @main_bp.route('/api/countries')
 def api_countries():
-    """JSON endpoint: returns all countries that have coordinates, for the map."""
     countries = Country.query.filter(
         Country.latitude.isnot(None),
-        Country.longitude.isnot(None)
+        Country.longitude.isnot(None),
     ).all()
-    data = []
-    for c in countries:
-        data.append({
+    return jsonify([
+        {
             'name': c.name,
+            'cca3': c.cca3 or '',
             'capital': c.capital or '',
             'population': c.population or 0,
             'area': c.area or 0,
@@ -930,22 +1444,26 @@ def api_countries():
             'flag_svg': c.flag_url_svg or c.flag_url_png or '',
             'lat': c.latitude,
             'lng': c.longitude,
-            'url': url_for('main.country_detail', name=c.name)
-        })
-    return jsonify(data)
+            'url': url_for('main.country_detail', name=c.name),
+        }
+        for c in countries
+    ])
 
 
-@main_bp.route('/about')
-def about():
-    return render_template('about.html') # You'll need to create about.html
+@main_bp.route('/api/country-geojson/<cca3>')
+def api_country_geojson(cca3):
+    feat = geo_shapes.get_country_geojson(cca3)
+    if not feat:
+        return jsonify({'error': 'Polygon not found'}), 404
+    return jsonify(feat)
 
-# Error Handlers (Optional but good practice)
+
 @main_bp.app_errorhandler(404)
 def page_not_found(e):
     return render_template('404.html'), 404
 
+
 @main_bp.app_errorhandler(500)
 def internal_server_error(e):
-    # Log the error e
-    current_app.logger.error(f"Server Error: {e}", exc_info=True)
+    current_app.logger.error('Server Error: %s', e, exc_info=True)
     return render_template('500.html'), 500

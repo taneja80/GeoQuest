@@ -1,0 +1,972 @@
+{
+  "records": {
+    "AFG": {
+      "hdi": 0.496,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "AGO": {
+      "hdi": 0.616,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ALB": {
+      "hdi": 0.81,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "AND": {
+      "hdi": 0.913,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ARE": {
+      "hdi": 0.94,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ARG": {
+      "hdi": 0.865,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ARM": {
+      "hdi": 0.811,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ATG": {
+      "hdi": 0.851,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "AUS": {
+      "hdi": 0.958,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "AUT": {
+      "hdi": 0.93,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "AZE": {
+      "hdi": 0.789,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BDI": {
+      "hdi": 0.439,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BEL": {
+      "hdi": 0.951,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BEN": {
+      "hdi": 0.515,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BFA": {
+      "hdi": 0.459,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BGD": {
+      "hdi": 0.685,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BGR": {
+      "hdi": 0.845,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BHR": {
+      "hdi": 0.899,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BHS": {
+      "hdi": 0.82,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BIH": {
+      "hdi": 0.804,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BLR": {
+      "hdi": 0.824,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BLZ": {
+      "hdi": 0.721,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BOL": {
+      "hdi": 0.733,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BRA": {
+      "hdi": 0.786,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BRB": {
+      "hdi": 0.811,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BRN": {
+      "hdi": 0.837,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BTN": {
+      "hdi": 0.698,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "BWA": {
+      "hdi": 0.731,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "CAF": {
+      "hdi": 0.414,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "CAN": {
+      "hdi": 0.939,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "CHE": {
+      "hdi": 0.97,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "CHL": {
+      "hdi": 0.878,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "CHN": {
+      "hdi": 0.797,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "CIV": {
+      "hdi": 0.582,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "CMR": {
+      "hdi": 0.588,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "COD": {
+      "hdi": 0.522,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "COG": {
+      "hdi": 0.649,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "COL": {
+      "hdi": 0.788,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "COM": {
+      "hdi": 0.603,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "CPV": {
+      "hdi": 0.668,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "CRI": {
+      "hdi": 0.833,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "CUB": {
+      "hdi": 0.762,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "CYP": {
+      "hdi": 0.913,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "CZE": {
+      "hdi": 0.915,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "DEU": {
+      "hdi": 0.959,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "DJI": {
+      "hdi": 0.513,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "DMA": {
+      "hdi": 0.761,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "DNK": {
+      "hdi": 0.962,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "DOM": {
+      "hdi": 0.776,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "DZA": {
+      "hdi": 0.763,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ECU": {
+      "hdi": 0.777,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "EGY": {
+      "hdi": 0.754,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ERI": {
+      "hdi": 0.503,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ESP": {
+      "hdi": 0.918,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "EST": {
+      "hdi": 0.905,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ETH": {
+      "hdi": 0.497,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "FIN": {
+      "hdi": 0.948,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "FJI": {
+      "hdi": 0.731,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "FRA": {
+      "hdi": 0.92,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "FSM": {
+      "hdi": 0.615,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "GAB": {
+      "hdi": 0.733,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "GBR": {
+      "hdi": 0.946,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "GEO": {
+      "hdi": 0.844,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "GHA": {
+      "hdi": 0.628,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "GIN": {
+      "hdi": 0.5,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "GMB": {
+      "hdi": 0.524,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "GNB": {
+      "hdi": 0.514,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "GNQ": {
+      "hdi": 0.674,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "GRC": {
+      "hdi": 0.908,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "GRD": {
+      "hdi": 0.791,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "GTM": {
+      "hdi": 0.662,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "GUY": {
+      "hdi": 0.776,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "HKG": {
+      "hdi": 0.955,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "HND": {
+      "hdi": 0.645,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "HRV": {
+      "hdi": 0.889,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "HTI": {
+      "hdi": 0.554,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "HUN": {
+      "hdi": 0.87,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "IDN": {
+      "hdi": 0.728,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "IND": {
+      "hdi": 0.685,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "IRL": {
+      "hdi": 0.949,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "IRN": {
+      "hdi": 0.799,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "IRQ": {
+      "hdi": 0.695,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ISL": {
+      "hdi": 0.972,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ISR": {
+      "hdi": 0.919,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ITA": {
+      "hdi": 0.915,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "JAM": {
+      "hdi": 0.72,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "JOR": {
+      "hdi": 0.754,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "JPN": {
+      "hdi": 0.925,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "KAZ": {
+      "hdi": 0.837,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "KEN": {
+      "hdi": 0.628,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "KGZ": {
+      "hdi": 0.72,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "KHM": {
+      "hdi": 0.606,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "KIR": {
+      "hdi": 0.644,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "KNA": {
+      "hdi": 0.84,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "KOR": {
+      "hdi": 0.937,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "KWT": {
+      "hdi": 0.852,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "LAO": {
+      "hdi": 0.617,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "LBN": {
+      "hdi": 0.752,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "LBR": {
+      "hdi": 0.51,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "LBY": {
+      "hdi": 0.721,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "LCA": {
+      "hdi": 0.748,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "LIE": {
+      "hdi": 0.938,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "LKA": {
+      "hdi": 0.776,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "LSO": {
+      "hdi": 0.55,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "LTU": {
+      "hdi": 0.895,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "LUX": {
+      "hdi": 0.922,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "LVA": {
+      "hdi": 0.889,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MAR": {
+      "hdi": 0.71,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MDA": {
+      "hdi": 0.785,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MDG": {
+      "hdi": 0.487,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MDV": {
+      "hdi": 0.766,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MEX": {
+      "hdi": 0.789,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MHL": {
+      "hdi": 0.733,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MKD": {
+      "hdi": 0.815,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MLI": {
+      "hdi": 0.419,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MLT": {
+      "hdi": 0.924,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MMR": {
+      "hdi": 0.609,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MNE": {
+      "hdi": 0.862,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MNG": {
+      "hdi": 0.747,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MOZ": {
+      "hdi": 0.493,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MRT": {
+      "hdi": 0.563,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MUS": {
+      "hdi": 0.806,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MWI": {
+      "hdi": 0.517,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "MYS": {
+      "hdi": 0.819,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "NAM": {
+      "hdi": 0.665,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "NER": {
+      "hdi": 0.419,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "NGA": {
+      "hdi": 0.56,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "NIC": {
+      "hdi": 0.706,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "NLD": {
+      "hdi": 0.955,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "NOR": {
+      "hdi": 0.97,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "NPL": {
+      "hdi": 0.622,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "NRU": {
+      "hdi": 0.703,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "NZL": {
+      "hdi": 0.938,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "OMN": {
+      "hdi": 0.858,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "PAK": {
+      "hdi": 0.544,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "PAN": {
+      "hdi": 0.839,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "PER": {
+      "hdi": 0.794,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "PHL": {
+      "hdi": 0.72,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "PLW": {
+      "hdi": 0.786,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "PNG": {
+      "hdi": 0.576,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "POL": {
+      "hdi": 0.906,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "PRT": {
+      "hdi": 0.89,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "PRY": {
+      "hdi": 0.756,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "PSE": {
+      "hdi": 0.674,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "QAT": {
+      "hdi": 0.886,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ROU": {
+      "hdi": 0.845,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "RUS": {
+      "hdi": 0.832,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "RWA": {
+      "hdi": 0.578,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SAU": {
+      "hdi": 0.9,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SDN": {
+      "hdi": 0.511,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SEN": {
+      "hdi": 0.53,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SGP": {
+      "hdi": 0.946,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SLB": {
+      "hdi": 0.584,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SLE": {
+      "hdi": 0.467,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SLV": {
+      "hdi": 0.678,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SMR": {
+      "hdi": 0.915,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SOM": {
+      "hdi": 0.404,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SRB": {
+      "hdi": 0.833,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SSD": {
+      "hdi": 0.388,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "STP": {
+      "hdi": 0.637,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SUR": {
+      "hdi": 0.722,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SVK": {
+      "hdi": 0.88,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SVN": {
+      "hdi": 0.931,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SWE": {
+      "hdi": 0.959,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SWZ": {
+      "hdi": 0.695,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SYC": {
+      "hdi": 0.848,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "SYR": {
+      "hdi": 0.564,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "TCD": {
+      "hdi": 0.416,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "TGO": {
+      "hdi": 0.571,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "THA": {
+      "hdi": 0.798,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "TJK": {
+      "hdi": 0.691,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "TKM": {
+      "hdi": 0.764,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "TLS": {
+      "hdi": 0.634,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "TON": {
+      "hdi": 0.769,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "TTO": {
+      "hdi": 0.807,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "TUN": {
+      "hdi": 0.746,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "TUR": {
+      "hdi": 0.853,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "TUV": {
+      "hdi": 0.689,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "TZA": {
+      "hdi": 0.555,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "UGA": {
+      "hdi": 0.582,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "UKR": {
+      "hdi": 0.779,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "URY": {
+      "hdi": 0.862,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "USA": {
+      "hdi": 0.938,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "UZB": {
+      "hdi": 0.74,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "VCT": {
+      "hdi": 0.798,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "VEN": {
+      "hdi": 0.709,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "VNM": {
+      "hdi": 0.766,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "VUT": {
+      "hdi": 0.621,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "WSM": {
+      "hdi": 0.708,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "YEM": {
+      "hdi": 0.47,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ZAF": {
+      "hdi": 0.741,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ZMB": {
+      "hdi": 0.595,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    },
+    "ZWE": {
+      "hdi": 0.598,
+      "source": "UNDP Human Development Report 2025",
+      "year": 2023
+    }
+  },
+  "reference_year": "2023",
+  "source_name": "UNDP Human Development Report 2025",
+  "source_url": "https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Composite_indices_complete_time_series.csv"
+}
