@@ -196,10 +196,45 @@
             {% endif %}
 
             <!-- Economy, Resources & Agriculture (hidden when all country fields are NULL) -->
+            {% set has_gdp_quad = (country.gdp_billion_usd is not none or country.gdp_ppp_billion_usd is not none or country.gdp_per_capita_usd is not none or country.gdp_per_capita_ppp_usd is not none) %}
             {% set has_wb_sectors = (country.gdp_agri_pct is not none or country.gdp_industry_pct is not none or country.gdp_services_pct is not none) %}
-            {% if has_wb_sectors or country.arable_land_pct is not none or country.renewable_energy_pct is not none or country.natural_resource_rent_pct is not none or country.natural_resources or country.agricultural_products or country.economic_highlights or country.key_industries or country.key_cities or country.exports or country.imports or country.currencies %}
+            {% if has_gdp_quad or has_wb_sectors or country.arable_land_pct is not none or country.renewable_energy_pct is not none or country.natural_resource_rent_pct is not none or country.natural_resources or country.agricultural_products or country.economic_highlights or country.key_industries or country.key_cities or country.exports or country.imports or country.currencies %}
             <div class="detail-card mb-4">
                 <h2>{{ icon('briefcase', 20) }} Economy &amp; Money</h2>
+
+                {% if has_gdp_quad %}
+                <div style="margin-bottom:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem; margin-bottom:8px;">
+                        <strong>GDP &amp; Income Overview</strong>
+                        <span class="mono" style="font-size:0.74rem; color:var(--text-muted);">World Bank v2{% if country.gdp_year %} ({{ country.gdp_year }}){% endif %}</span>
+                    </div>
+                    <div class="kpi-strip-4" style="margin:0 0 8px;">
+                        <div class="kpi-card">
+                            <span class="kpi-label">GDP (Nominal)</span>
+                            <span class="kpi-value mono" style="font-size:1.08rem;">{% if country.gdp_billion_usd is not none %}${{ "{:,.2f}".format(country.gdp_billion_usd) }}B{% else %}N/A{% endif %}</span>
+                            <span class="kpi-sub">{% if country.gdp_ranking %}Rank #{{ country.gdp_ranking }}{% else %}USD{% endif %}</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">GDP (PPP)</span>
+                            <span class="kpi-value mono" style="font-size:1.08rem;">{% if country.gdp_ppp_billion_usd is not none %}${{ "{:,.2f}".format(country.gdp_ppp_billion_usd) }}B{% else %}N/A{% endif %}</span>
+                            <span class="kpi-sub">Intl. $</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">GDP per Capita (Nominal)</span>
+                            <span class="kpi-value mono" style="font-size:1.08rem;">{% if country.gdp_per_capita_usd is not none %}${{ "{:,}".format(country.gdp_per_capita_usd) }}{% else %}N/A{% endif %}</span>
+                            <span class="kpi-sub">Market FX</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">GDP per Capita (PPP)</span>
+                            <span class="kpi-value mono" style="font-size:1.08rem;">{% if country.gdp_per_capita_ppp_usd is not none %}${{ "{:,}".format(country.gdp_per_capita_ppp_usd) }}{% else %}N/A{% endif %}</span>
+                            <span class="kpi-sub">Intl. $ (Living Cost Adj.)</span>
+                        </div>
+                    </div>
+                    <p style="font-size:0.78rem; color:var(--text-muted); margin:0;">
+                        Nominal uses market exchange rates; PPP (Purchasing Power Parity) adjusts for local living costs.
+                    </p>
+                </div>
+                {% endif %}
 
                 {% if has_wb_sectors %}
                 {% set agri = country.gdp_agri_pct or 0 %}
@@ -337,6 +372,26 @@
                     {% endif %}
                 </div>
             </details>
+            {% endif %}
+
+            <!-- Government & Legal Structure (CIA World Factbook) -->
+            {% if country.government_type or country.legal_system %}
+            <div class="detail-card mb-4">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <h2 style="margin:0;">{{ icon('landmark', 20) }} Government &amp; Legal Structure</h2>
+                    <span class="source-chip mono">CIA World Factbook</span>
+                </div>
+                <dl class="inspector-dl" style="margin-top:0;">
+                    {% if country.government_type %}
+                    <dt>Government Type</dt>
+                    <dd><strong>{{ country.government_type }}</strong></dd>
+                    {% endif %}
+                    {% if country.legal_system %}
+                    <dt>Legal System</dt>
+                    <dd>{{ country.legal_system }}</dd>
+                    {% endif %}
+                </dl>
+            </div>
             {% endif %}
 
             <!-- Culture & Languages Card -->
@@ -501,6 +556,9 @@
         {% endif %}
         {% if country.hdi_year %}
         <span>· <a href="https://hdr.undp.org/" target="_blank" rel="noopener">UNDP HDR</a> ({{ country.hdi_year }})</span>
+        {% endif %}
+        {% if country.government_type or country.legal_system %}
+        <span>· <a href="https://www.cia.gov/the-world-factbook/" target="_blank" rel="noopener">CIA World Factbook</a></span>
         {% endif %}
         {% if country.facts_as_of %}
         <span>· Curated profile as of {{ country.facts_as_of }}</span>

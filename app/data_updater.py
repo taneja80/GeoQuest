@@ -62,6 +62,7 @@ WORLD_BANK_INDICATORS = {
     'NY.GDP.MKTP.CD': ('gdp_billion_usd', 'billion', 'gdp_year'),
     'NY.GDP.MKTP.PP.CD': ('gdp_ppp_billion_usd', 'billion', None),
     'NY.GDP.PCAP.CD': ('gdp_per_capita_usd', 'int', None),
+    'NY.GDP.PCAP.PP.CD': ('gdp_per_capita_ppp_usd', 'int', None),
     'AG.LND.TOTL.K2': ('area', 'float_if_missing', None),
     'AG.LND.FRST.ZS': ('forest_area_pct', 'float1', None),
     'SP.URB.TOTL.IN.ZS': ('urban_pop_pct', 'float1', None),
@@ -445,6 +446,46 @@ def seed_undp_hdi():
     return True
 
 
+def seed_cia_governments():
+    """Load official CIA World Factbook government type & legal system from data/cia_governments.json."""
+    payload = _load_json('cia_governments.json')
+    if not payload or 'records' not in payload:
+        current_app.logger.warning('data/cia_governments.json not found; skipping government seed.')
+        return False
+
+    records = payload['records']
+    updated = 0
+    for c in Country.query.filter(Country.cca3.isnot(None)).all():
+        entry = records.get(c.cca3.upper())
+        if not entry:
+            continue
+        gt = (entry.get('government_type') or '').strip()
+        ls = (entry.get('legal_system') or '').strip()
+        if gt:
+            c.government_type = gt[0].upper() + gt[1:] if len(gt) > 1 else gt.upper()
+        if ls:
+            c.legal_system = ls[0].upper() + ls[1:] if len(ls) > 1 else ls.upper()
+        if gt or ls:
+            updated += 1
+
+    try:
+        db.session.commit()
+    except Exception as exc:
+        db.session.rollback()
+        current_app.logger.error('Error committing CIA government data: %s', exc)
+        return False
+
+    _record_source_meta(
+        'cia_governments',
+        payload.get('source_name', 'CIA World Factbook (Government & Legal Systems)'),
+        payload.get('source_url', 'https://www.cia.gov/the-world-factbook/'),
+        payload.get('reference_year', '2025'),
+        updated, 'ok',
+        f'Matched {updated} sovereign countries by ISO-3.',
+    )
+    return True
+
+
 def seed_verified_curated_facts():
     """Load audited, source-cited curated facts from JSON — NEVER fabricates missing fields."""
     payload = _load_json('verified_country_facts.json')
@@ -645,6 +686,11 @@ def update_all_data(source='all'):
         cur_ok = seed_verified_curated_facts()
         if source == 'curated':
             ok = cur_ok
+
+    if source in ('all', 'curated', 'governments'):
+        gov_ok = seed_cia_governments()
+        if source == 'governments':
+            ok = gov_ok
 
     # Record Natural Earth GeoJSON metadata if bundled
     geo_path = os.path.join(DATA_DIR, 'countries.geojson')

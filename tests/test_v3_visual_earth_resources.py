@@ -9,6 +9,7 @@ from flask_migrate import upgrade
 from app import create_app, db, game_logic
 from app.data_updater import (
     fetch_world_bank_indicators,
+    seed_cia_governments,
     seed_verified_curated_facts,
     seed_verified_features,
     validate_no_fabricated_data,
@@ -33,6 +34,11 @@ class GeoQuestV3TestCase(unittest.TestCase):
                     name='Japan', cca3='JPN', capital='Tokyo', continent_name='Asia', subregion='East Asia',
                     latitude=36.2, longitude=138.25, population=124000000, area=377975, landlocked=False,
                     flag_url_svg='https://flagcdn.com/jp.svg',
+                    gdp_billion_usd=4435.16, gdp_ppp_billion_usd=6837.22,
+                    gdp_per_capita_usd=35951, gdp_per_capita_ppp_usd=55422, gdp_year=2025,
+                    currencies={'JPY': {'name': 'Japanese yen', 'symbol': '¥'}},
+                    government_type='Parliamentary constitutional monarchy',
+                    legal_system='Civil law system based on German model.',
                     gdp_agri_pct=1.0, gdp_industry_pct=29.0, gdp_services_pct=70.0,
                     arable_land_pct=11.7, renewable_energy_pct=8.5, natural_resource_rent_pct=0.1,
                     economy_data_year=2024,
@@ -123,8 +129,15 @@ class GeoQuestV3TestCase(unittest.TestCase):
         self.assertIn('hero-flag-rect', html)
         self.assertNotIn('border-radius: 50%', html)
         self.assertNotIn('flag-tooltip', html)
-        # Latitude ruler, World Bank sector bar, curated resources & Regional Context
+        # Latitude ruler, World Bank GDP quad + sector bar, curated resources, government/legal & Regional Context
         self.assertIn('Latitude Band Position', html)
+        self.assertIn('GDP (Nominal)', html)
+        self.assertIn('GDP (PPP)', html)
+        self.assertIn('GDP per Capita (Nominal)', html)
+        self.assertIn('GDP per Capita (PPP)', html)
+        self.assertIn('Official Currencies', html)
+        self.assertIn('Government &amp; Legal Structure', html)
+        self.assertIn('Parliamentary constitutional monarchy', html)
         self.assertIn('GDP Sector Breakdown', html)
         self.assertIn('Core Natural Resources', html)
         self.assertIn('Regional Context (East Asia)', html)
@@ -141,6 +154,7 @@ class GeoQuestV3TestCase(unittest.TestCase):
                 'AG.LND.ARBL.ZS': 11.7,
                 'EG.FEC.RNEW.ZS': 8.5,
                 'NY.GDP.TOTL.RT.ZS': 0.1,
+                'NY.GDP.PCAP.PP.CD': 55422.4,
             }
             rows = []
             for code, val in mapping.items():
@@ -160,7 +174,20 @@ class GeoQuestV3TestCase(unittest.TestCase):
             self.assertAlmostEqual(jp.arable_land_pct, 11.7, places=1)
             self.assertAlmostEqual(jp.renewable_energy_pct, 8.5, places=1)
             self.assertAlmostEqual(jp.natural_resource_rent_pct, 0.1, places=1)
+            self.assertEqual(jp.gdp_per_capita_ppp_usd, 55422)
             self.assertEqual(jp.economy_data_year, 2024)
+
+    def test_seed_cia_governments_real_codes_only(self):
+        with self.app.app_context():
+            ok = seed_cia_governments()
+            self.assertTrue(ok)
+            for code in ('JPN', 'AUS', 'BRA', 'CHL'):
+                c = Country.query.filter_by(cca3=code).first()
+                self.assertIsNotNone(c.government_type, f'Missing government_type for {code}')
+                self.assertIsNotNone(c.legal_system, f'Missing legal_system for {code}')
+            fic = Country.query.filter_by(cca3='FIC').first()
+            self.assertIsNone(fic.government_type)
+            self.assertIsNone(fic.legal_system)
 
     def test_zero_fabrication_on_v3_curated_fields(self):
         with self.app.app_context():

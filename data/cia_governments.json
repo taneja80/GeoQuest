@@ -1,0 +1,782 @@
+{
+  "source_name": "CIA World Factbook (via factbook/factbook.json)",
+  "source_url": "https://www.cia.gov/the-world-factbook/",
+  "reference_year": "2025",
+  "records": {
+    "AFG": {
+      "government_type": "theocratic; the United States does not recognize the Taliban Government",
+      "legal_system": "the Taliban is implementing its own interpretation of Islamic law, which is partially based on the Hanifi school of Islamic jurisprudence and have enforced strict punishments; before the Taliban takeover, Afghanistan had a mixed legal system of civil, customary, and Islamic law (2021)"
+    },
+    "AGO": {
+      "government_type": "presidential republic",
+      "legal_system": "civil legal system based on Portuguese civil law; no judicial review of legislation"
+    },
+    "ALB": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system except in the northern rural areas where customary law known as the \"Code of Leke\" is still present"
+    },
+    "AND": {
+      "government_type": "parliamentary democracy (since March 1993) that retains its chiefs of state in the form of a co-principality; the two princes are the President of France and Bishop of Seu d'Urgell, Spain",
+      "legal_system": "mixed legal system of civil and customary law with the influence of canon (religious) law"
+    },
+    "ARE": {
+      "government_type": "federation of monarchies",
+      "legal_system": "mixed system of Islamic (sharia) law and civil law"
+    },
+    "ARG": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system based on Western European legal systems"
+    },
+    "ARM": {
+      "government_type": "parliamentary democracy; note - constitutional changes adopted in December 2015 transformed the government to a parliamentary system",
+      "legal_system": "civil law system"
+    },
+    "ATG": {
+      "government_type": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "legal_system": "common law based on the English model"
+    },
+    "AUS": {
+      "government_type": "federal parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "legal_system": "common law system based on the English model"
+    },
+    "AUT": {
+      "government_type": "federal parliamentary republic",
+      "legal_system": "civil law system; Constitutional Court reviews legislative acts"
+    },
+    "AZE": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system"
+    },
+    "BDI": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed legal system of Belgian civil law and customary law"
+    },
+    "BEL": {
+      "government_type": "federal parliamentary democracy under a constitutional monarchy",
+      "legal_system": "civil law system based on the French Civil Code; judicial review of legislative acts"
+    },
+    "BEN": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system modeled largely on the French system and some customary law"
+    },
+    "BFA": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law based on the French model and customary law"
+    },
+    "BGD": {
+      "government_type": "parliamentary republic",
+      "legal_system": "common law, incorporating elements of English common law; since independence, statutory law has been the primary form of legislation; Islamic law applies to Muslims in family and inheritance laws, with Hindu personal law applying to Hindus and Buddhists"
+    },
+    "BGR": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law"
+    },
+    "BHR": {
+      "government_type": "constitutional monarchy",
+      "legal_system": "mixed legal system of Islamic (sharia) law, English common law, Egyptian civil, criminal, and commercial codes; customary law"
+    },
+    "BHS": {
+      "government_type": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "legal_system": "common-law system based on the English model"
+    },
+    "BIH": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system; Constitutional Court review of legislative acts"
+    },
+    "BLR": {
+      "government_type": "presidential republic in name, although in fact a dictatorship",
+      "legal_system": "civil law system"
+    },
+    "BLZ": {
+      "government_type": "parliamentary democracy (National Assembly) under a constitutional monarchy; a Commonwealth realm",
+      "legal_system": "English common law"
+    },
+    "BOL": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system with influences from Roman, Spanish, canon (religious), French, and ethnic groups' pre-colonial law"
+    },
+    "BRA": {
+      "government_type": "federal presidential republic",
+      "legal_system": "civil law"
+    },
+    "BRB": {
+      "government_type": "parliamentary republic; a Commonwealth realm",
+      "legal_system": "English common law; no judicial review of legislative acts"
+    },
+    "BRN": {
+      "government_type": "absolute monarchy or sultanate",
+      "legal_system": "mixed legal system based on English common law and Islamic law"
+    },
+    "BTN": {
+      "government_type": "constitutional monarchy",
+      "legal_system": "civil law based on Buddhist religious law"
+    },
+    "BWA": {
+      "government_type": "parliamentary republic",
+      "legal_system": "mixed legal system of civil law influenced by the Roman-Dutch model, including customary and common law"
+    },
+    "CAF": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system based on the French model"
+    },
+    "CAN": {
+      "government_type": "federal parliamentary democracy (Parliament of Canada) under a constitutional monarchy; a Commonwealth realm; federal and state authorities and responsibilities regulated in constitution",
+      "legal_system": "common law system except in Quebec, where civil law based on the French civil code prevails"
+    },
+    "CHE": {
+      "government_type": "federal republic (formally a confederation)",
+      "legal_system": "civil law system; judicial review of legislative acts, except federal decrees of a general obligatory character"
+    },
+    "CHL": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system influenced by several Western European civil legal systems; Constitutional Tribunal reviews legislative acts"
+    },
+    "CHN": {
+      "government_type": "communist party-led state",
+      "legal_system": "civil law influenced by Soviet and continental European civil law systems; legislature retains power to interpret statutes"
+    },
+    "CIV": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system based on the French civil code; Constitutional Chamber of the Supreme Court reviews legislation"
+    },
+    "CMR": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of English common law, French civil law, and customary law"
+    },
+    "COD": {
+      "government_type": "semi-presidential republic",
+      "legal_system": "civil law system primarily based on Belgian law, but also customary and tribal law"
+    },
+    "COG": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of French civil law and customary law"
+    },
+    "COL": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system influenced by the Spanish and French civil codes"
+    },
+    "COM": {
+      "government_type": "federal presidential republic",
+      "legal_system": "mixed legal system of Islamic religious law, the French civil code of 1975, and customary law"
+    },
+    "CPV": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system of Portugal"
+    },
+    "CRI": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system based on Spanish civil code; Supreme Court reviews legislative acts"
+    },
+    "CUB": {
+      "government_type": "communist state",
+      "legal_system": "civil law system based on Spanish civil code"
+    },
+    "CYP": {
+      "government_type": "Republic of Cyprus - presidential republic; self-declared \"Turkish Republic of Northern Cyprus\" (TRNC) - parliamentary republic with enhanced presidency",
+      "legal_system": "mixed system of English common law and civil law, with European law supremacy"
+    },
+    "CZE": {
+      "government_type": "parliamentary republic",
+      "legal_system": "new civil code enacted in 2014, replacing civil code of 1964 based on former Austro-Hungarian civil codes and socialist theory"
+    },
+    "DEU": {
+      "government_type": "federal parliamentary republic",
+      "legal_system": "civil law system"
+    },
+    "DJI": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system based primarily on the French civil code (as it existed in 1997), Islamic religious law (in matters of family law and successions), and customary law"
+    },
+    "DMA": {
+      "government_type": "parliamentary republic",
+      "legal_system": "common law based on the English model"
+    },
+    "DNK": {
+      "government_type": "parliamentary constitutional monarchy",
+      "legal_system": "civil law; judicial review of legislative acts"
+    },
+    "DOM": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system based on the French civil code; Criminal Procedures Code modified in 2004 to include important elements of an accusatory system"
+    },
+    "DZA": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of French civil law and Islamic law; judicial review of legislative acts in ad hoc Constitutional Council composed of various public officials including several Supreme Court justices"
+    },
+    "ECU": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law based on the Chilean civil code with modifications; traditional law in ethnic communities"
+    },
+    "EGY": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system based on Napoleonic civil and penal law, Islamic religious law, and vestiges of colonial-era laws; Supreme Constitutional Court reviews laws"
+    },
+    "ERI": {
+      "government_type": "authoritarian",
+      "legal_system": "mixed system of civil, customary, and Islamic religious law"
+    },
+    "ESP": {
+      "government_type": "parliamentary constitutional monarchy",
+      "legal_system": "civil law system with regional variations"
+    },
+    "EST": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system"
+    },
+    "ETH": {
+      "government_type": "federal parliamentary republic",
+      "legal_system": "civil law system"
+    },
+    "FIN": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system based on the Swedish model"
+    },
+    "FJI": {
+      "government_type": "parliamentary republic",
+      "legal_system": "common law system based on the English model"
+    },
+    "FRA": {
+      "government_type": "semi-presidential republic",
+      "legal_system": "civil law; review of administrative but not legislative acts"
+    },
+    "FSM": {
+      "government_type": "federal republic in free association with the US",
+      "legal_system": "mixed system of common and customary law"
+    },
+    "GAB": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of French civil law and customary law"
+    },
+    "GBR": {
+      "government_type": "parliamentary constitutional monarchy; a Commonwealth realm",
+      "legal_system": "common law system; has nonbinding judicial review of Acts of Parliament under the Human Rights Act of 1998"
+    },
+    "GEO": {
+      "government_type": "semi-presidential republic",
+      "legal_system": "civil law system"
+    },
+    "GHA": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of English common law and customary law"
+    },
+    "GIN": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system based on the French model"
+    },
+    "GMB": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of English common law, Islamic law, and customary law"
+    },
+    "GNB": {
+      "government_type": "semi-presidential republic",
+      "legal_system": "mixed system of civil law, which incorporated Portuguese law at independence; influenced by Economic Community of West African States (ECOWAS), West African Economic and Monetary Union (UEMOA), African Francophone Public Law, and customary law"
+    },
+    "GNQ": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of civil and customary law"
+    },
+    "GRC": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil legal system based on Roman law"
+    },
+    "GRD": {
+      "government_type": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "legal_system": "common law based on English model"
+    },
+    "GTM": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system; judicial review of legislative acts"
+    },
+    "GUY": {
+      "government_type": "parliamentary republic",
+      "legal_system": "common law system, based on the English model, with some Roman-Dutch civil law influence"
+    },
+    "HND": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system"
+    },
+    "HRV": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system influenced by legal heritage of Austria-Hungary"
+    },
+    "HTI": {
+      "government_type": "semi-presidential republic",
+      "legal_system": "civil law system strongly influenced by Napoleonic Code"
+    },
+    "HUN": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil system influenced by the German model"
+    },
+    "IDN": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system based on the Roman-Dutch model and influenced by customary law"
+    },
+    "IND": {
+      "government_type": "federal parliamentary republic",
+      "legal_system": "common law system based on the English model; separate personal law codes apply to Muslims, Christians, and Hindus; judicial review of legislative acts"
+    },
+    "IRL": {
+      "government_type": "parliamentary republic",
+      "legal_system": "common law system based on the English model but substantially modified by customary law; Supreme Court reviews legislative acts"
+    },
+    "IRN": {
+      "government_type": "theocratic republic",
+      "legal_system": "religious system based on secular and Islamic law"
+    },
+    "IRQ": {
+      "government_type": "federal parliamentary republic",
+      "legal_system": "mixed system of civil and Islamic law"
+    },
+    "ISL": {
+      "government_type": "unitary parliamentary republic",
+      "legal_system": "civil law system influenced by the Danish model"
+    },
+    "ISR": {
+      "government_type": "parliamentary democracy",
+      "legal_system": "mixed system of English common law, British Mandate regulations, and Jewish, Christian, and Muslim religious laws"
+    },
+    "ITA": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system; Constitutional Court reviews legislation under certain conditions"
+    },
+    "JAM": {
+      "government_type": "parliamentary democracy (Parliament) under a constitutional monarchy; a Commonwealth realm",
+      "legal_system": "common law system based on the English model"
+    },
+    "JOR": {
+      "government_type": "parliamentary constitutional monarchy",
+      "legal_system": "mixed system developed from Ottoman Empire codes (based on French law), British common law, and Islamic law"
+    },
+    "JPN": {
+      "government_type": "parliamentary constitutional monarchy",
+      "legal_system": "civil law system based on German model; also reflects Anglo-American influence and Japanese traditions; Supreme Court reviews legislative acts"
+    },
+    "KAZ": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system influenced by Roman-Germanic law and by the theory and practice of the Russian Federation"
+    },
+    "KEN": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of English common law, Islamic law, and customary law; Supreme Court reviews laws"
+    },
+    "KGZ": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system that includes features of French civil law and Russian Federation laws"
+    },
+    "KHM": {
+      "government_type": "parliamentary constitutional monarchy",
+      "legal_system": "civil law system (influenced by the UN Transitional Authority in Cambodia), customary law, Communist legal theory, and common law"
+    },
+    "KIR": {
+      "government_type": "presidential republic",
+      "legal_system": "English common law supplemented by customary law"
+    },
+    "KNA": {
+      "government_type": "federal parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "legal_system": "English common law"
+    },
+    "KOR": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system combining European civil law, Anglo-American law, and Chinese classical thought"
+    },
+    "KWT": {
+      "government_type": "constitutional monarchy (emirate)",
+      "legal_system": "mixed system consisting of English common law, French civil law, and Islamic sharia law"
+    },
+    "LAO": {
+      "government_type": "communist party-led state",
+      "legal_system": "civil law system similar in form to the French system"
+    },
+    "LBN": {
+      "government_type": "parliamentary democratic republic",
+      "legal_system": "mixed system of civil law based on the French civil code, Ottoman legal tradition, and religious laws covering personal status, marriage, divorce, and other family relations of the Jewish, Islamic, and Christian communities"
+    },
+    "LBR": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of common law, based on Anglo-American law and customary law"
+    },
+    "LBY": {
+      "government_type": "in transition",
+      "legal_system": "Libya's post-revolution system is in flux and driven by state and non-state entities"
+    },
+    "LCA": {
+      "government_type": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "legal_system": "English common law"
+    },
+    "LIE": {
+      "government_type": "constitutional monarchy",
+      "legal_system": "civil law system influenced by Swiss, Austrian, and German law"
+    },
+    "LKA": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of Roman-Dutch civil law, English common law, Jaffna Tamil customary law, and Muslim personal law"
+    },
+    "LSO": {
+      "government_type": "parliamentary constitutional monarchy",
+      "legal_system": "mixed system of English common law and Roman-Dutch law; High Court and Court of Appeal review legislative acts"
+    },
+    "LTU": {
+      "government_type": "semi-presidential republic",
+      "legal_system": "civil law system; legislative acts can be appealed to the Constitutional Court"
+    },
+    "LUX": {
+      "government_type": "constitutional monarchy",
+      "legal_system": "civil law system"
+    },
+    "LVA": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system with traces of socialist legal traditions and practices"
+    },
+    "MAR": {
+      "government_type": "parliamentary constitutional monarchy",
+      "legal_system": "mixed system of civil law based on French civil law and Islamic (sharia) law; Constitutional Court reviews legislative acts"
+    },
+    "MCO": {
+      "government_type": "constitutional monarchy",
+      "legal_system": "civil law system influenced by French legal tradition"
+    },
+    "MDA": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system with Germanic law influences; Constitutional Court reviews legislative acts"
+    },
+    "MDG": {
+      "government_type": "semi-presidential republic",
+      "legal_system": "civil law system based on the old French civil code and customary law in matters of marriage, family, and obligation"
+    },
+    "MDV": {
+      "government_type": "presidential republic",
+      "legal_system": "Islamic (sharia) legal system with English common law influences, primarily in commercial matters"
+    },
+    "MEX": {
+      "government_type": "federal presidential republic",
+      "legal_system": "civil law system with US constitutional law influence; judicial review of legislative acts"
+    },
+    "MHL": {
+      "government_type": "mixed presidential-parliamentary system in free association with the US",
+      "legal_system": "mixed system of US and English common law, customary law, and local statutes"
+    },
+    "MKD": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system; judicial review of legislative acts"
+    },
+    "MLI": {
+      "government_type": "semi-presidential republic",
+      "legal_system": "civil law system based on the French civil law model and influenced by customary law; Constitutional Court reviews legislative acts"
+    },
+    "MLT": {
+      "government_type": "parliamentary republic",
+      "legal_system": "mixed system of English common law and civil law based on the Roman and Napoleonic civil codes; subject to European Union law"
+    },
+    "MMR": {
+      "government_type": "military regime",
+      "legal_system": "mixed legal system of English common law (as introduced in codifications designed for colonial India) and customary law"
+    },
+    "MNE": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law"
+    },
+    "MNG": {
+      "government_type": "semi-presidential republic",
+      "legal_system": "civil law system influenced by Soviet and Romano-Germanic systems; constitution ambiguous on judicial review of legislative acts"
+    },
+    "MOZ": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of Portuguese civil law and customary law"
+    },
+    "MRT": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of Islamic and French civil law"
+    },
+    "MUS": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil system based on French civil law with some elements of English common law"
+    },
+    "MWI": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of English common law and customary law; Supreme Court of Appeal reviews legislative acts"
+    },
+    "MYS": {
+      "government_type": "federal parliamentary constitutional monarchy",
+      "legal_system": "mixed system of English common law, Islamic law (sharia), and customary law; the Federal Court can review legislative acts at the request of the supreme head of the federation"
+    },
+    "NAM": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of uncodified civil law based on Roman-Dutch law and customary law"
+    },
+    "NER": {
+      "government_type": "formerly, semi-presidential republic",
+      "legal_system": "note: following the 26 July 2023 military coup, the National Council for the Safeguard of the Homeland assumed control of all government institutions and rules by decree; formerly, mixed system of civil law, based on French civil law, Islamic law, and customary law"
+    },
+    "NGA": {
+      "government_type": "federal presidential republic",
+      "legal_system": "mixed system of English common law, Islamic law (in 12 northern states), and traditional law"
+    },
+    "NIC": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system; Supreme Court may review administrative acts"
+    },
+    "NLD": {
+      "government_type": "parliamentary constitutional monarchy; part of the Kingdom of the Netherlands",
+      "legal_system": "civil law system based on the French system; constitution does not permit judicial review of acts of the States General"
+    },
+    "NOR": {
+      "government_type": "parliamentary constitutional monarchy",
+      "legal_system": "mixed system of civil, common, and customary law; Supreme Court can advise on legislative acts"
+    },
+    "NPL": {
+      "government_type": "federal parliamentary republic",
+      "legal_system": "English common law and Hindu legal concepts"
+    },
+    "NRU": {
+      "government_type": "parliamentary republic",
+      "legal_system": "mixed system of common law based on the English model and customary law"
+    },
+    "NZL": {
+      "government_type": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "legal_system": "common law system, based on English model, with special legislation and land courts for the Maori"
+    },
+    "OMN": {
+      "government_type": "absolute monarchy",
+      "legal_system": "mixed system of Anglo-Saxon law and Islamic law"
+    },
+    "PAK": {
+      "government_type": "federal parliamentary republic",
+      "legal_system": "common law system with Islamic law influence"
+    },
+    "PAN": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system; Supreme Court of Justice reviews legislative acts"
+    },
+    "PER": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system"
+    },
+    "PHL": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of civil, common, Islamic (sharia), and customary law"
+    },
+    "PLW": {
+      "government_type": "presidential republic in free association with the US",
+      "legal_system": "mixed system of civil, common, and customary law"
+    },
+    "PNG": {
+      "government_type": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "legal_system": "mixed system of English common law and customary law"
+    },
+    "POL": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system; judicial review of legislative, administrative, and other governmental acts; constitutional law rulings of the Constitutional Tribunal are final"
+    },
+    "PRK": {
+      "government_type": "dictatorship, single-party communist state",
+      "legal_system": "civil law system based on the Prussian model; influenced by Japanese traditions and Communist legal theory"
+    },
+    "PRT": {
+      "government_type": "semi-presidential republic",
+      "legal_system": "civil law system; Constitutional Court reviews legislative acts"
+    },
+    "PRY": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system with influences from Argentine, Spanish, Roman, and French civil law models; Supreme Court of Justice reviews legislative acts"
+    },
+    "QAT": {
+      "government_type": "absolute monarchy",
+      "legal_system": "mixed system of civil law and Islamic (sharia) law (in family and personal matters)"
+    },
+    "ROU": {
+      "government_type": "semi-presidential republic",
+      "legal_system": "civil law system"
+    },
+    "RUS": {
+      "government_type": "semi-presidential federation",
+      "legal_system": "civil law system; judicial review of legislative acts"
+    },
+    "RWA": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of civil law, based on German and Belgian models, and customary law; Supreme Court reviews legislative acts"
+    },
+    "SAU": {
+      "government_type": "absolute monarchy",
+      "legal_system": "Islamic (sharia) system with some elements of Egyptian, French, and customary law; commercial disputes handled by special committees"
+    },
+    "SDN": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of Islamic law and English common law"
+    },
+    "SEN": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system based on French law; Constitutional Council reviews legislative acts"
+    },
+    "SGP": {
+      "government_type": "parliamentary republic",
+      "legal_system": "English common law"
+    },
+    "SLB": {
+      "government_type": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "legal_system": "mixed system of English common law and customary law"
+    },
+    "SLE": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of English common law and customary law"
+    },
+    "SLV": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system with minor common law influence; Supreme Court reviews legislative acts"
+    },
+    "SMR": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system with Italian civil law influences"
+    },
+    "SOM": {
+      "government_type": "federal parliamentary republic",
+      "legal_system": "mixed system of civil law, Islamic (sharia) law, and customary law (referred to as Xeer)"
+    },
+    "SRB": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system"
+    },
+    "SSD": {
+      "government_type": "presidential republic"
+    },
+    "STP": {
+      "government_type": "semi-presidential republic",
+      "legal_system": "mixed system of civil law based on the Portuguese model and customary law"
+    },
+    "SUR": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system influenced by Dutch civil law"
+    },
+    "SVK": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system based on Austro-Hungarian codes"
+    },
+    "SVN": {
+      "government_type": "parliamentary republic",
+      "legal_system": "civil law system"
+    },
+    "SWE": {
+      "government_type": "parliamentary constitutional monarchy",
+      "legal_system": "civil law system influenced by Roman-Germanic law and customary law"
+    },
+    "SWZ": {
+      "government_type": "absolute monarchy",
+      "legal_system": "mixed system of civil, common, and customary law"
+    },
+    "SYC": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of English common law, French civil law, and customary law"
+    },
+    "SYR": {
+      "government_type": "transitional presidential republic",
+      "legal_system": "mixed system of civil and Islamic (sharia) law (for family courts)"
+    },
+    "TCD": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of civil and customary law"
+    },
+    "TGO": {
+      "government_type": "presidential republic",
+      "legal_system": "customary law system"
+    },
+    "THA": {
+      "government_type": "constitutional monarchy",
+      "legal_system": "civil law system with common law influences"
+    },
+    "TJK": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system"
+    },
+    "TKM": {
+      "government_type": "presidential republic; authoritarian",
+      "legal_system": "civil law system with Islamic (sharia) law influences"
+    },
+    "TLS": {
+      "government_type": "semi-presidential republic",
+      "legal_system": "civil law system based on the Portuguese model"
+    },
+    "TON": {
+      "government_type": "constitutional monarchy",
+      "legal_system": "English common law"
+    },
+    "TTO": {
+      "government_type": "parliamentary republic",
+      "legal_system": "English common law; Supreme Court reviews legislative acts"
+    },
+    "TUN": {
+      "government_type": "parliamentary republic",
+      "legal_system": "mixed system of civil law, based on the French civil code and Islamic (sharia) law; Supreme Court reviews some legislative acts in joint session"
+    },
+    "TUR": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system based on various European systems, notably the Swiss civil code"
+    },
+    "TUV": {
+      "government_type": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "legal_system": "mixed system of English common law and local customary law"
+    },
+    "TZA": {
+      "government_type": "presidential republic",
+      "legal_system": "English common law; judicial review of legislative acts limited to matters of interpretation"
+    },
+    "UGA": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of English common law and customary law"
+    },
+    "UKR": {
+      "government_type": "semi-presidential republic",
+      "legal_system": "civil law system; judicial review of legislative acts"
+    },
+    "URY": {
+      "government_type": "presidential republic",
+      "legal_system": "civil law system based on the Spanish civil code"
+    },
+    "USA": {
+      "government_type": "constitutional federal republic",
+      "legal_system": "common law system based on English common law at the federal level; state legal systems based on common law, except Louisiana, where state law is based on Napoleonic civil code; judicial review of legislative acts"
+    },
+    "UZB": {
+      "government_type": "presidential republic; highly authoritarian",
+      "legal_system": "civil law system"
+    },
+    "VAT": {
+      "government_type": "ecclesiastical elective monarchy; self-described as an \"absolute monarchy\"",
+      "legal_system": "religious system based on canon (religious) law"
+    },
+    "VCT": {
+      "government_type": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "legal_system": "English common law"
+    },
+    "VEN": {
+      "government_type": "federal presidential republic",
+      "legal_system": "civil law system based on the Spanish civil code"
+    },
+    "VNM": {
+      "government_type": "communist party-led state",
+      "legal_system": "civil law system with European influences"
+    },
+    "VUT": {
+      "government_type": "parliamentary republic",
+      "legal_system": "mixed system of English common law, French law, and customary law"
+    },
+    "WSM": {
+      "government_type": "parliamentary republic",
+      "legal_system": "mixed system of English common law and customary law; judicial review of legislative acts involving fundamental citizen rights"
+    },
+    "YEM": {
+      "government_type": "in transition",
+      "legal_system": "mixed system of Islamic (sharia) law, Napoleonic law, English common law, and customary law"
+    },
+    "ZAF": {
+      "government_type": "parliamentary republic",
+      "legal_system": "mixed system of Roman-Dutch civil law, English common law, and customary law"
+    },
+    "ZMB": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of English common law and customary law"
+    },
+    "ZWE": {
+      "government_type": "presidential republic",
+      "legal_system": "mixed system of English common law, Roman-Dutch civil law, and customary law"
+    }
+  }
+}
